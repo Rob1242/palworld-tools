@@ -120,7 +120,7 @@ function render(){
     return `<div class="rank-row">
       <div class="rnum">#${i+1}</div>
       <div class="icon-wrap"><img src="${p.icon}" loading="lazy" alt=""></div>
-      <div><a href="palworld_dex.html?id=${p.id}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;"><span class="pname" style="border-bottom:1px dashed var(--parchment-dim);">${p.name}</span></a><span class="pname-en">${p.en_name||''}</span>${s.hasEnv ? ' <span class="env-badge">環境補正中</span>' : ''}</div>
+      <div><a href="palworld_pal_${p.id}.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;"><span class="pname" style="border-bottom:1px dashed var(--parchment-dim);">${p.name}</span></a><span class="pname-en">${p.en_name||''}</span>${s.hasEnv ? ' <span class="env-badge">環境補正中</span>' : ''}</div>
       <div class="stat-bar-wrap">
         <div class="stat-bar-label"><span>${s.runLabel}</span><span>${s.run}</span></div>
         <div class="stat-bar"><div class="stat-bar-fill run" style="width:${runPct}%"></div></div>

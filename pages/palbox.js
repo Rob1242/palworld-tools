@@ -364,7 +364,7 @@ function buildDetailInnerHtml(inst, p){
       <span class="rivet nw"></span><span class="rivet ne"></span><span class="rivet sw"></span><span class="rivet se"></span>
     </div>
     <div class="detail-info">
-      <div class="dname"><a href="palworld_dex.html?id=${p.id}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px dashed var(--parchment-dim);">${escapeHtml(inst.nickname) || p.name}</a></div>
+      <div class="dname"><a href="palworld_pal_${p.id}.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px dashed var(--parchment-dim);">${escapeHtml(inst.nickname) || p.name}</a></div>
       <div class="dname-en">${inst.nickname ? p.name + ' ・ ' : ''}${p.en_name || ""}</div>
       <div class="badge-row">${(p.types||[]).map(typeBadge).join("")}${timeBadge}${sexBadge(inst.sex)}${inst.isAlpha ? alphaBadge() : ""}${inst.level ? `<span class="badge">Lv.${escapeHtml(String(inst.level))}</span>` : ""}${inst.rank ? `<span class="badge">★${Math.max(0, inst.rank - 1)}</span>` : ""}</div>
       ${ivHtml}

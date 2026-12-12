@@ -86,7 +86,7 @@ function eligibleEntries(){
 }
 
 function palCell(e){
-  return `<div><a href="palworld_dex.html?id=${e.id}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;"><span class="pname" style="border-bottom:1px dashed var(--parchment-dim);">${e.name}</span></a><span class="pname-en">${e.en_name||''}</span>${obtainBadge(e.obtainTier)}</div>`;
+  return `<div><a href="palworld_pal_${e.id}.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;"><span class="pname" style="border-bottom:1px dashed var(--parchment-dim);">${e.name}</span></a><span class="pname-en">${e.en_name||''}</span>${obtainBadge(e.obtainTier)}</div>`;
 }
 
 // ★のレベルごとに束ねる。見出しに★と体数を出すので、行の側では★を繰り返さない。

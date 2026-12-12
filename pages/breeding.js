@@ -162,7 +162,7 @@ async function renderForwardResult(){
   const childInner = `${iconOf(child) ? `<img src="${iconOf(child)}" alt="">` : ""}<strong style="font-family:var(--font-display);font-size:20px;">${nameOf(child)}</strong>`;
   box.innerHTML = `
     <div class="picked-pal" style="display:inline-flex;">
-      ${childDexId ? `<a href="palworld_dex.html?id=${childDexId}" class="pair-pal-link">${childInner}</a>` : childInner}
+      ${childDexId ? `<a href="palworld_pal_${childDexId}.html" class="pair-pal-link">${childInner}</a>` : childInner}
     </div>
     <p style="margin-top:10px;color:var(--parchment-dim);font-size:13px;">が生まれます</p>
     ${mutationBlock(forwardState.a, forwardState.b)}
@@ -185,7 +185,7 @@ function mutationBlock(a, b){
   const top = list.slice(0, 6).map(c => {
     const dex = dexIdOf(c.id);
     const inner = `${iconOf(c.id) ? `<img src="${iconOf(c.id)}" alt="">` : ""}<span>${nameOf(c.id)}</span><i>${(c.probability*100).toFixed(1)}%</i>`;
-    return `<span class="mut-chip">${dex ? `<a href="palworld_dex.html?id=${dex}">${inner}</a>` : inner}</span>`;
+    return `<span class="mut-chip">${dex ? `<a href="palworld_pal_${dex}.html">${inner}</a>` : inner}</span>`;
   }).join("");
   const more = list.length > 6 ? `<span class="mut-more">ほか${list.length - 6}体</span>` : "";
 
@@ -215,7 +215,7 @@ function palLink(asset){
   const inner = `${iconOf(asset) ? `<img src="${iconOf(asset)}" alt="">` : ""}${nameOf(asset)}`;
   const dexId = dexIdOf(asset);
   return dexId
-    ? `<a href="palworld_dex.html?id=${dexId}" class="pair-pal-link">${inner}</a>`
+    ? `<a href="palworld_pal_${dexId}.html" class="pair-pal-link">${inner}</a>`
     : `<span class="pair-pal-link" style="cursor:default;">${inner}</span>`;
 }
 

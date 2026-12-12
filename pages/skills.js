@@ -80,7 +80,7 @@ async function openModal(asset){
     learners = [];
   }
   const learnersHtml = learners.length
-    ? learners.map(l => `<a class="drop-item" href="palworld_dex.html?id=${encodeURIComponent(l.dex_id)}">
+    ? learners.map(l => `<a class="drop-item" href="${l.dex_id ? `palworld_pal_${encodeURIComponent(l.dex_id)}.html` : "palworld_dex.html"}">
         <img class="drop-icon" src="${l.icon}" data-onerror="hide" alt="">
         <span class="drop-name">${l.name_jp}</span>
         <span class="drop-qty">${l.source === "levelup" && l.level ? `Lv.${l.level}` : "卵"}</span>

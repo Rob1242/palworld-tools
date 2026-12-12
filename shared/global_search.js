@@ -368,7 +368,7 @@
   function renderDropperResult(asset, info){
     const rows = REVERSE_DROPS[asset] || [];
     const headTag = info.isPal && info.dex_id
-      ? `<a class="gsearch-row gsearch-head gsearch-link" href="palworld_dex.html?id=${encodeURIComponent(info.dex_id)}">`
+      ? `<a class="gsearch-row gsearch-head gsearch-link" href="palworld_pal_${encodeURIComponent(info.dex_id)}.html">`
       : `<div class="gsearch-row gsearch-head">`;
     const headClose = info.isPal && info.dex_id ? "</a>" : "</div>";
     let html = `${headTag}
@@ -383,7 +383,7 @@
 
   function renderPalResult(entry){
     const p = entry.pal;
-    return `<a class="gsearch-row gsearch-head gsearch-link" href="palworld_dex.html?id=${encodeURIComponent(p.id)}">
+    return `<a class="gsearch-row gsearch-head gsearch-link" href="palworld_pal_${encodeURIComponent(p.id)}.html">
       <img class="gsearch-icon" src="${p.icon}" data-onerror="hide" alt="">
       <span class="gsearch-name">${esc(p.name)}<span class="gsearch-en">${esc(p.en_name || "")}</span></span>
       <span class="gsearch-tag">パル図鑑を開く</span>

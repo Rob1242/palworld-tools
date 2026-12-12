@@ -332,6 +332,7 @@ async function openDetail(id){
     ${dropsHtml}
     ${obtainHtml}
     <div style="text-align:center;margin-top:6px;">
+      <a href="palworld_pal_${p.id}.html" class="back-btn" style="display:inline-flex;text-decoration:none;margin-bottom:0;margin-right:8px;">このパルの個別ページ →</a>
       <a href="palworld_breeding.html?target=${p.id}" class="back-btn" style="display:inline-flex;text-decoration:none;margin-bottom:0;">${ico("dna")} 配合を調べる →</a>
     </div>
   `;

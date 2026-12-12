@@ -37,7 +37,7 @@ PALDB = {"tech": "https://paldb.cc/ja/Technologies", "mission": "https://paldb.c
 BUILD_ORDER = ["build_collab_pals", "build_breeding_data", "build_spawn_data", "build_spawn_flags", "build_spawn_index_data",
                "build_worldtree_data", "build_breeding_split_data", "build_dex_data", "build_collab_pals", "build_pal_data",
                "build_combat_data", "build_palbox_data", "build_items_data", "build_technology_data", "build_building_items",
-               "build_missions_data"]
+               "build_missions_data", "build_pal_pages", "build_sitemap"]  # 個別ページは図鑑データの後、sitemap はページが出揃った後
 PAL_FIELDS = [("hp", "hp"), ("shot_attack", "attack"), ("defense", "defense"), ("run_speed", "runSpeed"), ("food_amount", "food")]
 ITEM_FIELDS = [("price", "price"), ("max_stack", "maxStack"), ("rank", "rank"), ("rarity", "rarity")]
 

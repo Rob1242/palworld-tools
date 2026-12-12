@@ -27,7 +27,7 @@ function palChip(name, role, reason, showObtain){
       <img src="${dp.icon}" alt="">
       <div>
         <div class="squad-role">${role}</div>
-        <div class="squad-name"><a href="palworld_dex.html?id=${dp.id}" style="color:inherit;text-decoration:none;border-bottom:1px dashed var(--parchment-dim);" target="_blank" rel="noopener">${dp.name}</a> ${dp.types.map(t=>`<span class="type-badge type-${t}">${t}</span>`).join(" ")}${showObtain ? obtainBadge(dp.tier) : ""}</div>
+        <div class="squad-name"><a href="palworld_pal_${dp.id}.html" style="color:inherit;text-decoration:none;border-bottom:1px dashed var(--parchment-dim);" target="_blank" rel="noopener">${dp.name}</a> ${dp.types.map(t=>`<span class="type-badge type-${t}">${t}</span>`).join(" ")}${showObtain ? obtainBadge(dp.tier) : ""}</div>
         <div class="squad-reason">${reason}</div>
       </div>
     </div>`;
