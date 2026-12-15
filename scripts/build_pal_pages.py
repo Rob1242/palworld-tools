@@ -26,7 +26,7 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://palworkbench.com"
-SITE_NAME = "Palworld攻略ツール"
+SITE_NAME = "Palworkbench"
 LIST_NAME = "palworld_pal_list.html"
 ACTIVE = {"昼": "昼行性", "夜": "夜行性", "両方": "昼夜どちらも"}
 # (表示名, stats のキー)。dex.js の種族値表示と同じ呼び方に揃えている
@@ -198,7 +198,7 @@ def main():
     for i, p in enumerate(pals):
         prev, nxt = (pals[i - 1] if i else None), (pals[i + 1] if i + 1 < len(pals) else None)
         out[f"palworld_pal_{p['id']}.html"] = page(
-            sh, title=f"{p['name']}({p.get('en_name') or ''})の作業適性・パートナースキル・ステータス | {SITE_NAME}",
+            sh, title=f"パルワールド {p['name']}の作業適性・スキル・ステータス | {SITE_NAME}",
             desc=description(p), path=f"palworld_pal_{p['id']}.html", og_image=icon_url(p),
             body=pal_body(p, prev, nxt, bool(spawn.get(p["id"])),
                           extra["299"]["obtain"]["notes"] if p["id"] == "299" else ""))
@@ -208,7 +208,7 @@ def main():
         f'<span>{esc(p["name"])}<small>{no_label(p)}</small></span></a></li>' for p in pals)
     n = len(pals)
     out[LIST_NAME] = page(
-        sh, title=f"パル一覧(全{n}体)| {SITE_NAME}",
+        sh, title=f"パルワールド パル一覧 全{n}体 | {SITE_NAME}",
         desc=f"パルワールドの全{n}体のパルを図鑑No.順に一覧表示。パルごとの作業適性・パートナースキル・ステータスのページへ移動できます。",
         path=LIST_NAME, og_image=f"{SITE_URL}/game_data/art/hero_sphere_2.webp",
         body=f"""  <p class="crumbs"><a href="palworld_home.html">ホーム</a> › <a href="palworld_dex.html">パル図鑑</a> › 全パル一覧</p>

@@ -12,19 +12,19 @@
 const BASE_URL = "https://palworkbench.com/palworld_map.html";
 const VIEW_META = {
   map: {
-    title: "出現マップ | Palworld攻略ツール",
+    title: "パルワールド マップ(パルの出現場所・ボス) | Palworkbench",
     desc: "パルワールドの出現マップ。パルの出現場所を昼夜・野生/ボス別に地図表示。塔ボス・商人・ファストトラベル・おすすめ拠点なども重ねて確認できます。",
   },
   statues: {
-    title: "パル像コンプリート | Palworld攻略ツール",
+    title: "パルワールド パル像の場所マップ | Palworkbench",
     desc: "パルワールドのパル像(エフィジー)コンプリートチェックリスト。本土・世界樹エリア合わせて全12種407体の位置を地図で確認し、回収済みを記録できます。",
   },
   missions: {
-    title: "ミッション一覧 | Palworld攻略ツール",
+    title: "パルワールド ミッション一覧・攻略手順 | Palworkbench",
     desc: "パルワールドのミッション一覧。メイン・サブミッションの内容と場所を地図と合わせて確認できます。",
   },
   basespots: {
-    title: "拠点おすすめ | Palworld攻略ツール",
+    title: "パルワールド 拠点おすすめ場所 | Palworkbench",
     desc: "パルワールドのおすすめ拠点位置ガイド。座標付きで地図上に表示し、各拠点の推奨理由もあわせて確認できます。",
   },
 };
