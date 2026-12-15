@@ -1,7 +1,7 @@
 [
   {
     "name": "悪魔の手",
-    "effect_text": "作業速度+90%SAN値が減りやすい+15%世界樹の木・岩に近づいても消滅しない",
+    "effect_text": "作業速度 +90%\nSAN値が減りやすい +15.0%\n世界樹の木・岩に近づいても消滅しない",
     "parsed": {
       "work_speed_pct": 90.0,
       "san_decay_pct": 15.0,
@@ -12,7 +12,7 @@
   },
   {
     "name": "次元跳躍",
-    "effect_text": "移動速度上昇+50%満腹度が減りやすい+15%世界樹の木・岩に近づいても消滅しない",
+    "effect_text": "移動速度上昇 +50%\n満腹度が減りやすい +15.0%\n世界樹の木・岩に近づいても消滅しない",
     "parsed": {
       "move_speed_pct": 50.0,
       "hunger_decay_pct": 15.0,
@@ -23,7 +23,7 @@
   },
   {
     "name": "諸刃の聖剣",
-    "effect_text": "攻撃+50%防御-30%世界樹の木・岩に近づいても消滅しない",
+    "effect_text": "攻撃+50%\n防御-30%\n世界樹の木・岩に近づいても消滅しない",
     "parsed": {
       "attack_pct": 50.0,
       "defense_pct": -30.0,
@@ -34,7 +34,7 @@
   },
   {
     "name": "神樹の苗床",
-    "effect_text": "満腹度が減りにくい+50%HP-20%世界樹の木・岩に近づいても消滅しない",
+    "effect_text": "満腹度が減りにくい +50.0%\n最大HP -20%\n世界樹の木・岩に近づいても消滅しない",
     "parsed": {
       "hunger_decay_pct": -50.0,
       "hp_pct": -20.0,
@@ -45,7 +45,7 @@
   },
   {
     "name": "聖域の肉壁",
-    "effect_text": "防御+50%攻撃-30%世界樹の木・岩に近づいても消滅しない",
+    "effect_text": "防御+50%\n攻撃-30%\n世界樹の木・岩に近づいても消滅しない",
     "parsed": {
       "attack_pct": -30.0,
       "defense_pct": 50.0,
@@ -56,7 +56,7 @@
   },
   {
     "name": "仙人",
-    "effect_text": "SAN値が減りにくい+50%作業速度-20%世界樹の木・岩に近づいても消滅しない",
+    "effect_text": "SAN値が減りにくい +50.0%\n作業速度 -20%\n世界樹の木・岩に近づいても消滅しない",
     "parsed": {
       "work_speed_pct": -20.0,
       "san_decay_pct": -50.0,
@@ -67,7 +67,7 @@
   },
   {
     "name": "破壊神",
-    "effect_text": "攻撃+40%防御+20%HP -50%世界樹の木・岩に近づいても消滅しない",
+    "effect_text": "攻撃+40%\n防御+20%\n最大HP-50%\n世界樹の木・岩に近づいても消滅しない",
     "parsed": {
       "attack_pct": 40.0,
       "defense_pct": 20.0,
@@ -79,7 +79,7 @@
   },
   {
     "name": "ダイヤモンドボディ",
-    "effect_text": "防御+30%ひるみ無効吹き飛び無効",
+    "effect_text": "防御+30%\nひるみ無効\n吹き飛び無効",
     "parsed": {
       "defense_pct": 30.0,
       "worldtree_despawn_immune": false
@@ -89,7 +89,7 @@
   },
   {
     "name": "ヌシ",
-    "effect_text": "水属性攻撃ダメージ増加20%氷属性攻撃ダメージ増加20%防御+20%",
+    "effect_text": "水属性攻撃ダメージ増加20%\n氷属性攻撃ダメージ増加20%\n防御+20%",
     "parsed": {
       "defense_pct": 20.0,
       "worldtree_despawn_immune": false
@@ -99,7 +99,7 @@
   },
   {
     "name": "ベビーシッター",
-    "effect_text": "拠点にいる間、配合牧場にアサインしたパルのタマゴ生成速度+30%拠点にいる間、孵化速度+30%",
+    "effect_text": "拠点にいる間、配合牧場にアサインしたパルの\nタマゴ生成速度+30%、孵化速度+30%",
     "parsed": {
       "worldtree_despawn_immune": false
     },
@@ -108,7 +108,7 @@
   },
   {
     "name": "永炎",
-    "effect_text": "炎属性攻撃ダメージ増加30%雷属性攻撃ダメージ増加30%",
+    "effect_text": "炎属性攻撃ダメージ増加30%\n雷属性攻撃ダメージ増加30%",
     "parsed": {
       "worldtree_despawn_immune": false
     },
@@ -117,7 +117,7 @@
   },
   {
     "name": "永久機関",
-    "effect_text": "最大スタミナ+75% ※ライドパルのみ有効",
+    "effect_text": "最大スタミナ+75%\n※ライド可能なパルのみ有効",
     "parsed": {
       "worldtree_despawn_immune": false
     },
@@ -126,7 +126,7 @@
   },
   {
     "name": "希少",
-    "effect_text": "攻撃+15%防御+15%作業速度+20%",
+    "effect_text": "攻撃+15%\n防御+15%\n作業速度+20%",
     "parsed": {
       "work_speed_pct": 20.0,
       "attack_pct": 15.0,
@@ -138,7 +138,7 @@
   },
   {
     "name": "鬼神",
-    "effect_text": "攻撃+30%防御+5%",
+    "effect_text": "攻撃+30%\n防御+5%",
     "parsed": {
       "attack_pct": 30.0,
       "defense_pct": 5.0,
@@ -149,7 +149,7 @@
   },
   {
     "name": "吸血鬼",
-    "effect_text": "ダメージの5%を吸収し回復夜でも眠らず働く",
+    "effect_text": "与えたダメージの5%を吸収し、HPを回復する。\n夜になっても眠らず、働き続ける。",
     "parsed": {
       "grants_night_active": true,
       "worldtree_despawn_immune": false
@@ -159,7 +159,7 @@
   },
   {
     "name": "救世主",
-    "effect_text": "無属性攻撃ダメージ増加30%草属性攻撃ダメージ増加30%",
+    "effect_text": "無属性攻撃ダメージ増加30%\n草属性攻撃ダメージ増加30%",
     "parsed": {
       "worldtree_despawn_immune": false
     },
@@ -186,7 +186,7 @@
   },
   {
     "name": "重装甲",
-    "effect_text": "爆破ダメージ無効",
+    "effect_text": "爆発ダメージ無効",
     "parsed": {
       "worldtree_despawn_immune": false
     },
@@ -195,7 +195,7 @@
   },
   {
     "name": "侵略者",
-    "effect_text": "闇属性攻撃ダメージ増加30%竜属性攻撃ダメージ増加30%",
+    "effect_text": "闇属性攻撃ダメージ増加30%\n竜属性攻撃ダメージ増加30%",
     "parsed": {
       "worldtree_despawn_immune": false
     },
@@ -204,7 +204,7 @@
   },
   {
     "name": "神速",
-    "effect_text": "移動速度上昇30%",
+    "effect_text": "移動速度上昇+30%",
     "parsed": {
       "move_speed_pct": 30.0,
       "worldtree_despawn_immune": false
@@ -214,7 +214,7 @@
   },
   {
     "name": "絶食の極み",
-    "effect_text": "満腹度が減りにくい+20.0%",
+    "effect_text": "満腹度が減りにくい +20.0%",
     "parsed": {
       "hunger_decay_pct": -20.0,
       "worldtree_despawn_immune": false
@@ -224,7 +224,7 @@
   },
   {
     "name": "大盤振る舞い",
-    "effect_text": "自身のドロップアイテム+100%",
+    "effect_text": "このパルのドロップアイテム+100%",
     "parsed": {
       "worldtree_despawn_immune": false
     },
@@ -243,7 +243,7 @@
   },
   {
     "name": "伝説",
-    "effect_text": "攻撃+20%防御+20%移動速度上昇20%",
+    "effect_text": "攻撃+20%\n防御+20%\n移動速度上昇+20%",
     "parsed": {
       "move_speed_pct": 20.0,
       "attack_pct": 20.0,
@@ -255,7 +255,7 @@
   },
   {
     "name": "特異体質",
-    "effect_text": "パルとプレイヤーのHP自然回復量+50%防御+25%毒状態異常ダメージ無効炎上状態異常ダメージ無効",
+    "effect_text": "パルとプレイヤーのHP自然回復量+50%\n防御+25%\n毒状態異常ダメージ無効\n炎上状態異常ダメージ無効",
     "parsed": {
       "defense_pct": 25.0,
       "worldtree_despawn_immune": false
@@ -265,7 +265,7 @@
   },
   {
     "name": "波乗り王",
-    "effect_text": "水上の移動速度上昇50%",
+    "effect_text": "水上の移動速度上昇+50%",
     "parsed": {
       "move_speed_pct": 50.0,
       "worldtree_despawn_immune": false
@@ -275,7 +275,7 @@
   },
   {
     "name": "不死身",
-    "effect_text": "ライフスティール+5.0%パルのHP自然回復量+100%攻撃+15%",
+    "effect_text": "与えたダメージの5%を吸収し、HPを回復する。\nパルのHP自然回復量+100%\n攻撃+15%",
     "parsed": {
       "attack_pct": 15.0,
       "worldtree_despawn_immune": false
@@ -285,7 +285,7 @@
   },
   {
     "name": "不動明王の心",
-    "effect_text": "SAN値が減りにくい+20.0%",
+    "effect_text": "SAN値が減りにくい +20.0%",
     "parsed": {
       "san_decay_pct": -20.0,
       "worldtree_despawn_immune": false
@@ -305,7 +305,7 @@
   },
   {
     "name": "魔女",
-    "effect_text": "闇属性攻撃ダメージ増加30%氷属性攻撃ダメージ増加30%",
+    "effect_text": "闇属性攻撃ダメージ増加30%\n氷属性攻撃ダメージ増加30%",
     "parsed": {
       "worldtree_despawn_immune": false
     },
@@ -314,7 +314,7 @@
   },
   {
     "name": "サービス精神",
-    "effect_text": "自身のドロップアイテム+50%",
+    "effect_text": "このパルのドロップアイテム+50%",
     "parsed": {
       "worldtree_despawn_immune": false
     },
@@ -323,7 +323,7 @@
   },
   {
     "name": "ダイエットマスター",
-    "effect_text": "満腹度が減りにくい+15.0%",
+    "effect_text": "満腹度が減りにくい +15.0%",
     "parsed": {
       "hunger_decay_pct": -15.0,
       "worldtree_despawn_immune": false
@@ -342,7 +342,7 @@
   },
   {
     "name": "ヒーリングコーチ",
-    "effect_text": "プレイヤーのHP自然回復量+5.0%",
+    "effect_text": "プレイヤーのHP自然回復量+5%",
     "parsed": {
       "worldtree_despawn_immune": false
     },
@@ -351,7 +351,7 @@
   },
   {
     "name": "ヘビー級",
-    "effect_text": "防御+20%吹き飛び無効",
+    "effect_text": "防御+20%\n吹き飛び無効",
     "parsed": {
       "defense_pct": 20.0,
       "worldtree_despawn_immune": false
@@ -370,7 +370,7 @@
   },
   {
     "name": "リロードマスター",
-    "effect_text": "プレイヤーのリロード速度上昇+4.0%",
+    "effect_text": "プレイヤーのリロード速度上昇+4%",
     "parsed": {
       "worldtree_despawn_immune": false
     },
@@ -379,7 +379,7 @@
   },
   {
     "name": "ワーカーホリック",
-    "effect_text": "SAN値が減りにくい+15.0%",
+    "effect_text": "SAN値が減りにくい +15.0%",
     "parsed": {
       "san_decay_pct": -15.0,
       "worldtree_despawn_immune": false
@@ -389,7 +389,7 @@
   },
   {
     "name": "泳ぐのが得意",
-    "effect_text": "水上の移動速度上昇40%",
+    "effect_text": "水上の移動速度上昇+40%",
     "parsed": {
       "move_speed_pct": 40.0,
       "worldtree_despawn_immune": false
@@ -417,7 +417,7 @@
   },
   {
     "name": "屈強な肉体",
-    "effect_text": "防御+20%ひるみ無効",
+    "effect_text": "防御+20%\nひるみ無効",
     "parsed": {
       "defense_pct": 20.0,
       "worldtree_despawn_immune": false
@@ -492,7 +492,7 @@
   },
   {
     "name": "走るのが得意",
-    "effect_text": "移動速度上昇20%",
+    "effect_text": "移動速度上昇+20%",
     "parsed": {
       "move_speed_pct": 20.0,
       "worldtree_despawn_immune": false
@@ -502,7 +502,7 @@
   },
   {
     "name": "大物",
-    "effect_text": "水属性攻撃ダメージ増加5%氷属性攻撃ダメージ増加5%防御+5%",
+    "effect_text": "水属性攻撃ダメージ増加5%\n氷属性攻撃ダメージ増加5%\n防御+5%",
     "parsed": {
       "defense_pct": 5.0,
       "worldtree_despawn_immune": false
@@ -530,7 +530,7 @@
   },
   {
     "name": "脳筋",
-    "effect_text": "攻撃+30%作業速度 -50%",
+    "effect_text": "攻撃+30%\n作業速度 -50%",
     "parsed": {
       "work_speed_pct": -50.0,
       "attack_pct": 30.0,
@@ -541,7 +541,7 @@
   },
   {
     "name": "博愛主義者",
-    "effect_text": "配合牧場配置中タマゴ生成速度が100%増加",
+    "effect_text": "配合牧場にアサインされてる間、タマゴ生成速度が100%増加する",
     "parsed": {
       "worldtree_despawn_immune": false
     },
@@ -578,7 +578,7 @@
   },
   {
     "name": "無限のスタミナ",
-    "effect_text": "最大スタミナ+50% ※ライド可能なパルのみ有効",
+    "effect_text": "最大スタミナ+50%\n※ライド可能なパルのみ有効",
     "parsed": {
       "worldtree_despawn_immune": false
     },
@@ -605,7 +605,7 @@
   },
   {
     "name": "冷静沈着",
-    "effect_text": "クールタイム短縮30%攻撃+10%",
+    "effect_text": "アクティブスキルのクールタイム短縮30%\n攻撃+10%",
     "parsed": {
       "attack_pct": 10.0,
       "worldtree_despawn_immune": false
@@ -634,7 +634,7 @@
   },
   {
     "name": "うぬぼれ屋",
-    "effect_text": "作業速度+10%防御 -10%",
+    "effect_text": "作業速度+10%\n防御 -10%",
     "parsed": {
       "work_speed_pct": 10.0,
       "defense_pct": -10.0,
@@ -645,7 +645,7 @@
   },
   {
     "name": "オラオラ系",
-    "effect_text": "攻撃+10%防御 -10%",
+    "effect_text": "攻撃+10%\n防御 -10%",
     "parsed": {
       "attack_pct": 10.0,
       "defense_pct": -10.0,
@@ -665,7 +665,7 @@
   },
   {
     "name": "サディスト",
-    "effect_text": "攻撃+15%防御 -15%",
+    "effect_text": "攻撃+15%\n防御 -15%",
     "parsed": {
       "attack_pct": 15.0,
       "defense_pct": -15.0,
@@ -676,7 +676,7 @@
   },
   {
     "name": "しなやかスイム",
-    "effect_text": "水上の移動速度上昇30%",
+    "effect_text": "水上の移動速度上昇+30%",
     "parsed": {
       "move_speed_pct": 30.0,
       "worldtree_despawn_immune": false
@@ -686,7 +686,7 @@
   },
   {
     "name": "すばしこい",
-    "effect_text": "移動速度上昇10%",
+    "effect_text": "移動速度上昇+10%",
     "parsed": {
       "move_speed_pct": 10.0,
       "worldtree_despawn_immune": false
@@ -714,7 +714,7 @@
   },
   {
     "name": "ポジティブ思考",
-    "effect_text": "SAN値が減りにくい+10.0%",
+    "effect_text": "SAN値が減りにくい +10.0%",
     "parsed": {
       "san_decay_pct": -10.0,
       "worldtree_despawn_immune": false
@@ -734,7 +734,7 @@
   },
   {
     "name": "マゾヒスト",
-    "effect_text": "防御+15%攻撃 -15%",
+    "effect_text": "防御+15%\n攻撃 -15%",
     "parsed": {
       "attack_pct": -15.0,
       "defense_pct": 15.0,
@@ -754,7 +754,7 @@
   },
   {
     "name": "健康優良児",
-    "effect_text": "最大スタミナ+25% ※ライドパルのみ有効",
+    "effect_text": "最大スタミナ+25%\n※ライド可能なパルのみ有効",
     "parsed": {
       "worldtree_despawn_immune": false
     },
@@ -782,7 +782,7 @@
   },
   {
     "name": "社畜",
-    "effect_text": "作業速度+30%攻撃 -30%",
+    "effect_text": "作業速度+30%\n攻撃 -30%",
     "parsed": {
       "work_speed_pct": 30.0,
       "attack_pct": -30.0,
@@ -793,7 +793,7 @@
   },
   {
     "name": "小食",
-    "effect_text": "満腹度が減りにくい+10.0%",
+    "effect_text": "満腹度が減りにくい +10.0%",
     "parsed": {
       "hunger_decay_pct": -10.0,
       "worldtree_despawn_immune": false
@@ -821,7 +821,7 @@
   },
   {
     "name": "粗暴",
-    "effect_text": "攻撃+15%作業速度 -10%",
+    "effect_text": "攻撃+15%\n作業速度 -10%",
     "parsed": {
       "work_speed_pct": -10.0,
       "attack_pct": 15.0,
@@ -868,7 +868,7 @@
   },
   {
     "name": "不眠",
-    "effect_text": "夜になっても眠らず働き続ける",
+    "effect_text": "夜になっても眠らず、働き続ける。",
     "parsed": {
       "grants_night_active": true,
       "worldtree_despawn_immune": false
@@ -896,7 +896,7 @@
   },
   {
     "name": "未知の生体細胞",
-    "effect_text": "攻撃+10%炎属性ダメージ軽減15%属性ダメージ軽減15%",
+    "effect_text": "攻撃+10%\n炎属性ダメージ軽減15%\n雷属性ダメージ軽減15%",
     "parsed": {
       "attack_pct": 10.0,
       "worldtree_despawn_immune": false
@@ -1011,7 +1011,7 @@
   },
   {
     "name": "のんびり屋さん",
-    "effect_text": "アクティブスキルのクールタイム延長 -15%",
+    "effect_text": "アクティブスキルのクールタイム延長-15%",
     "parsed": {
       "worldtree_despawn_immune": false
     },
@@ -1039,7 +1039,7 @@
   },
   {
     "name": "引きこもり",
-    "effect_text": "最大スタミナ-25% ※ライドパルのみ有効",
+    "effect_text": "最大スタミナ-25%\n※ライド可能なパルのみ有効",
     "parsed": {
       "worldtree_despawn_immune": false
     },
@@ -1048,7 +1048,7 @@
   },
   {
     "name": "手加減",
-    "effect_text": "平和主義者（攻撃対象のHPを1未満にできない）",
+    "effect_text": "平和主義者。\n攻撃対象のHPを1未満にできない。",
     "parsed": {
       "worldtree_despawn_immune": false
     },
@@ -1057,7 +1057,7 @@
   },
   {
     "name": "食いしんぼ",
-    "effect_text": "満腹度が減りやすい+10.0%",
+    "effect_text": "満腹度が減りやすい +10.0%",
     "parsed": {
       "hunger_decay_pct": 10.0,
       "worldtree_despawn_immune": false
@@ -1067,7 +1067,7 @@
   },
   {
     "name": "精神が不安定",
-    "effect_text": "SAN値が減りやすい+10.0%",
+    "effect_text": "SAN値が減りやすい +10.0%",
     "parsed": {
       "san_decay_pct": 10.0,
       "worldtree_despawn_immune": false
@@ -1077,7 +1077,7 @@
   },
   {
     "name": "破滅願望",
-    "effect_text": "SAN値が減りやすい+15.0%",
+    "effect_text": "SAN値が減りやすい +15.0%",
     "parsed": {
       "san_decay_pct": 15.0,
       "worldtree_despawn_immune": false
@@ -1097,7 +1097,7 @@
   },
   {
     "name": "無限の胃袋",
-    "effect_text": "満腹度が減りやすい+15.0%",
+    "effect_text": "満腹度が減りやすい +15.0%",
     "parsed": {
       "hunger_decay_pct": 15.0,
       "worldtree_despawn_immune": false

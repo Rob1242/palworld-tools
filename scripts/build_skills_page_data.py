@@ -89,7 +89,7 @@ def main():
             "element": s["element"],
             "element_jp": ELEMENT_JP.get(s["element"], s["element"]),
             "element_color": el.get("color", "#9CA3AF"),
-            "element_icon": "game_data/icons/elements/" + icon_stem(el.get("icons", {}).get("large", "T_icon_unknown.webp")) + ".webp",
+            "element_icon": ("game_data/icons/elements/" + icon_stem(el["icons"]["large"]) + ".webp") if el.get("icons", {}).get("large") else "game_data/icons/T_icon_unknown.webp",
             "power": s["display_power"],
             "cooldown": s["cooldown"],
             "min_range": s["min_range"],

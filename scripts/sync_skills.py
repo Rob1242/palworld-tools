@@ -233,9 +233,28 @@ def sync_learnset():
     doc.save()
 
 
-# ===================================================================== 3. パッシブのランク
+# ===================================================================== 3. パッシブのランクと効果文
+def passive_fill(text, row):
+    """{EffectValue2} は自分の行、{Group_<別のパッシブ>_EffectValue3} はその別のパッシブの行の値"""
+    raw = G.low(G.table("PassiveSkill/DT_PassiveSkill_Main"))
+
+    def f(m):
+        src = raw.get(m.group(1).lower()) if m.group(1) else row
+        return num(src[f"EffectValue{m.group(2)}"]) if src else m.group(0)
+    return re.sub(r"\{(?:Group_(.+?)_)?EffectValue(\d)\}", f, text)
+
+
+def passive_text(asset, row, old):
+    """ゲームの効果文。文の無いパッシブ(希少・鬼神など)は今の文のまま、つながった行だけ分ける"""
+    key = row["OverrideDescMsgID"] if row["OverrideDescMsgID"] != "None" else f"PASSIVE_{asset}_DESC"
+    t = G.text("DT_SkillDescText_Common").get(key.lower())
+    if usable(t):
+        return jp(passive_fill(t, row)).replace("\r\n", "\n").strip()
+    return re.sub(r"%(?=[ぁ-んァ-ヶ一-龠A-Z])", "%\n", old)
+
+
 def sync_passive_rank():
-    print("== パッシブのランク")
+    print("== パッシブのランクと効果文")
     merged, sk = Doc("palworld_passives_merged.json", 2), Doc("game_data/skills.json", 4)
     raw = G.low(G.table("PassiveSkill/DT_PassiveSkill_Main"))
     for p in merged.data:
@@ -243,6 +262,18 @@ def sync_passive_rank():
         if r and p["rank"] != r["Rank"]:
             chg("passive", p["asset"], p["name"], "rank", p["rank"], r["Rank"])
             p["rank"] = r["Rank"]
+    src = Doc("palworld_passives.json", 2)
+    text_of = {}
+    for p in merged.data:
+        r = raw.get(p["asset"].lower())
+        t = passive_text(p["asset"], r, p["effect_text_jp"]) if r else p["effect_text_jp"]
+        if t != p["effect_text_jp"]:
+            chg("passive", p["asset"], p["name"], "effect", p["effect_text_jp"], t)
+            p["effect_text_jp"] = t
+        text_of[p["name"]] = t
+    for p in src.data:  # 下の skills.json と同じ理由でそろえる
+        p["effect_text"] = text_of.get(p["name"], p["effect_text"])
+    src.save()
     for p in sk.data["passives"]:  # build_passives.py がここから merged を作り直すので、そろえておく
         r = raw.get(p["asset"].lower())
         if r and p["rank"] != r["Rank"]:
@@ -251,82 +282,79 @@ def sync_passive_rank():
 
 
 # ===================================================================== 4. ミッション
-KIND = re.compile(r"^Sub_(BossCapture|BossRejoin|TowerBossAwaken|TowerBossRejoin_Awaken|TowerBossRejoin|SkinChange)(?:_(.+))?$")
+def quest_asset(ref):
+    """クエスト表が指すブループリントの値。無い項目は親クラスの値を使う"""
+    path, cls = ref["AssetPathName"].split(".")
+    exports = json.load(open(G.CONTENT / (path.replace("/Game/", "") + ".json"), encoding="utf-8"))
+    out = next((e.get("Properties") or {} for e in exports if e["Type"] == cls), {})
+    if cls.startswith("BP_SubQuest_PalDisplay_"):
+        out = {**quest_asset({"AssetPathName": "/Game/Pal/Blueprint/Quest/SubQuest/BP_SubQuest_PalDisplayBase"
+                                               ".BP_SubQuest_PalDisplayBase_C"}), **out}
+    return out
 
 
 def sync_missions():
     print("== ミッション")
     doc = Doc("game_data/missions_raw.json", 2)
-    have = {m["id"].lower() for m in doc.data}
-    quests = G.table("Quest/DT_PalQuestData")
-    ui, npc = G.text("DT_UI_Common_Text_Common"), G.text("DT_NpcTalkText_Common")
-    tb = {k.lower(): (v["TextData"].get("LocalizedString") or v["TextData"].get("SourceString") or "")
-          for k, v in rows_of(G.CONTENT / "Pal/Blueprint/Quest/TowerBossBase/Data/DT_TowerBossBase_Text.json").items()}
-    human_en = G.text("DT_HumanNameText_Common", True)
+    texts = {**G.text("DT_UI_Common_Text_Common"), **G.text("DT_NpcTalkText_Common")}
+    spawner = {r["SpawnerName"]: r["Pal_1"] for r in G.table("Spawner/DT_PalWildSpawner").values()}
+    quests = {q: quest_asset(r["QuestData"]) | {"cat": "メインミッション" if G.short(r["QuestType"]) == "Main" else "サブミッション"}
+              for q, r in G.table("Quest/DT_PalQuestData").items() if not q.startswith(("Hidden_", "Test_"))}
 
-    # 既存の 119 件で、「キー名の規則で引いた題・本文」が今の値と合うかを数える
-    exist = {"題": [0, 0], "本文": [0, 0]}  # [キーが見つかった数, そのうち一致]
-    diff_examples = []
-    for m in doc.data:
-        cat, tail = m["id"].lower().split("_", 1)
-        t = next((ui[k] for k in (f"quest_{cat}_title_{tail}", f"quest_{cat}_questname_{tail}") if k in ui), None)
-        d = next((npc[k] for k in sorted(npc) if re.fullmatch(rf"quest_{cat}_desc_{re.escape(tail)}(_\d+)?", k)), None)
-        if t is not None:
-            exist["題"][0] += 1
-            exist["題"][1] += jp(t) == m["title"]
-        if d is not None:
-            exist["本文"][0] += 1
-            ok = re.sub(r"[\s「」]", "", jp(d)) == re.sub(r"[\s「」]", "", m["desc"])
-            exist["本文"][1] += ok
-            if not ok and len(diff_examples) < 3:
-                diff_examples.append(m["id"])
-    say(f"既存 {len(doc.data)} 件のうち、キー名の規則で生の題が引けた {exist['題'][0]} 件(一致 {exist['題'][1]})、"
-        f"本文が引けた {exist['本文'][0]} 件(一致 {exist['本文'][1]}。不一致は {', '.join(diff_examples)} など: 今の本文は paldb 由来でアイテム名が"
-        "英語や欠けになっている)。報酬(Exp)と次のミッションは生の表に無いので照合できない。値は直していない")
+    def target(q):
+        """本文の {targetpal} / {PalName} に入るパル。クエストの中身(数える相手・ボスの出現枠・渡す肉)から取る"""
+        for ref in (b for g in q["QuestBlockGroupList"] for b in g["BlockList"]):
+            b = quest_asset(ref)
+            cid = b.get("CountPalName", {}).get("Key") or spawner.get(b.get("BossSpawnerName"))
+            if not cid:
+                cid = next((i["Key"]["Key"][5:] for i in b.get("RequireItemMap", []) if i["Key"]["Key"].startswith("Meat_")), None)
+            if cid:
+                return owner_name(cid)
+        return None
 
-    def human(x):
-        return human_en.get("name_" + x.lower(), x)
+    def message(q, field):
+        t = texts.get(str(q.get(field)).lower())
+        if t is None:
+            return None
+        t = jp(re.sub(r"<keyGuideIcon[^>]*>で", "", t)).replace("\r\n", "\n").strip()  # 操作キーの絵は出せない
+        return re.sub(r"\{(?:targetpal|PalName)\}", lambda m: target(q) or "指定されたパル", t)
 
-    def resolve(qid):
-        m = KIND.match(qid)
-        if not m:
-            return None, "名前の規則に合わない"
-        kind, x = m.group(1), m.group(2)
-        h = human(x) if x else None
-        tail = f"{kind}_{h}" if h else kind
-        t_ui, d_ui = ui.get("quest_sub_title_" + tail.lower()), npc.get("quest_sub_desc_" + tail.lower())
-        t_tb = d_tb = None
-        if x:
-            found = lambda suf: [v for k, v in tb.items() if re.fullmatch(rf"towerbase_\d+_{x.lower()}_{kind.lower()}_{suf}", k)]
-            t_tb, d_tb = (found("title") or [None])[0], (found("description") or [None])[0]
-        title, desc = [a if a is not None else b for a, b in ((t_ui, t_tb), (d_ui, d_tb))]
-        if title is None or desc is None:
-            return None, "題か本文が生の表に無い"
-        for a, b in ((t_ui, t_tb), (d_ui, d_tb)):
-            if a is not None and b is not None and norm(jp(a)) != norm(jp(b)):
-                return None, "2つの表で題か本文が食い違う"
-        return (jp(title), jp(desc).replace("\r\n", "\n")), None
+    def reward(q):
+        r = q.get("CommonRewardData", {})
+        out = [f"Exp +{r['Exp']:,}"] if r.get("Exp") else []
+        out += [f"{G.item_name(i['Key']['Key'].lower())} ×{i['Value']}" for i in r.get("Items", [])]
+        out += [G.item_name(e["ItemId"]["Key"].lower()) for e in r.get("Eggs", [])]
+        mates = [owner_name(x["Key"]) for x in q.get("DisplayRewardNPCs", [])]  # 「ゾーイ＆エレパンダ」のように相棒の名前を含む物がある
+        mates += [n for n in (owner_name(x["Key"]) for x in q.get("DisplayRewardPals", [])) if n not in "".join(mates)]
+        out += ["仲間: " + "＆".join(mates)] if mates else []
+        assert "None" not in " ".join(out), out
+        return "、".join(out) or None
 
-    icon_of = {}
-    for m in doc.data:
-        icon_of.setdefault(m["category"], m["icon"])
-    skipped = []
-    for qid, q in quests.items():
-        if qid.lower() in have:
+    texts["paldisplay_desc"] = texts["quest_sub_questobject_paldisplay"]
+    icon_of = {m["category"]: m["icon"] for m in reversed(doc.data)}
+    old = {m["id"].lower(): m for m in doc.data}
+    ids = {q.lower(): q for q in quests}
+    skipped, data = [], []
+    for qid in [m["id"] for m in doc.data if m["id"].lower() in ids] + [q for q in quests if q.lower() not in old]:
+        q = quests[ids[qid.lower()]]
+        if qid.startswith("Sub_PalDisplay_"):
+            q["QuestDescriptionMsgId"] = "paldisplay_desc"
+        m = {"id": qid, "title": message(q, "QuestTitleMsgId"), "category": q["cat"], "desc": message(q, "QuestDescriptionMsgId"),
+             "reward": reward(q), "next": [ids[n.lower()] for n in q.get("AutoOrderQuests", []) if n.lower() in ids] or None,
+             "icon": icon_of[q["cat"]]}
+        if not m["title"] or not m["desc"]:
+            skipped.append(qid)
             continue
-        if qid.startswith("Hidden"):
-            continue
-        got, why = resolve(qid)
-        if not got:
-            skipped.append(f"{qid}({why})")
-            continue
-        cat = "メインミッション" if G.short(q["QuestType"]) == "Main" else "サブミッション"
-        doc.data.append({"id": qid, "title": got[0], "category": cat, "desc": got[1],
-                         "reward": None, "next": None, "icon": icon_of[cat]})
-        chg("mission", qid, got[0], "new", None, cat)
-    if skipped:
-        say(f"ミッションを足せなかった {len(skipped)} 件(題か本文が確実に取れない): " + " / ".join(skipped))
-    say("新しく足したミッションの報酬(Exp)と次のミッションは、生の表に無いので null")
+        data.append(m)
+        was = old.get(qid.lower())
+        if was is None:
+            chg("mission", qid, m["title"], "new", None, q["cat"])
+        else:
+            for f in ("title", "category", "desc", "reward", "next"):
+                if was[f] != m[f]:
+                    chg("mission", qid, m["title"], f, was[f], m[f])
+    say(f"ミッション {len(data)} 件。題か本文が無くて載せない: {skipped}。表に無くて外した: {[i for i in old if i not in ids]}")
+    doc.data = data
     doc.save()
 
 
@@ -433,13 +461,6 @@ def sync_passive_page():
                 if r.get(f"PassiveSkill{i}", "None") != "None":
                     owners[r[f"PassiveSkill{i}"].lower()].append(cid)
 
-    def fill(text, row):
-        """{EffectValue2} は自分の行、{Group_<別のパッシブ>_EffectValue3} はその別のパッシブの行の値"""
-        def f(m):
-            src = P.get(m.group(1)) if m.group(1) else row
-            return num(src[f"EffectValue{m.group(2)}"]) if src else m.group(0)
-        return re.sub(r"\{(?:Group_(.+?)_)?EffectValue(\d)\}", f, text)
-
     page = G.load_js("game_data/passives_page_data.js")
     page = [p for p in page if p["asset"].lower() in merged]  # 前回足した分は外して作り直す
     added, skipped = [], []
@@ -457,7 +478,7 @@ def sync_passive_page():
         if not usable(name) or not usable(text) or not who:
             skipped.append(f"{asset}(名前・効果文・持ち主のどれかが取れない)")
             continue
-        effect = "".join(jp(fill(text, r)).splitlines())  # 既存の効果文は行をつなげた形
+        effect = jp(passive_fill(text, r)).replace("\r\n", "\n").strip()
         if re.search(r"\{[^}]*\}", effect):
             skipped.append(f"{asset}(効果文の {{...}} が値に置き換わらない)")
             continue
