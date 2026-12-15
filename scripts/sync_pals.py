@@ -4,7 +4,7 @@
 使い方(リポジトリの直下で):  python3 scripts/sync_pals.py
 直す物:
   1. palworld_combat_stats.json / game_data/characters.json の種族値ほか(生の表に行がある物だけ。無い行は触らない)
-  2. palworld_pals_clean.json の active_time(Nocturnal)と meal_amount(FoodAmount)
+  2. palworld_pals_clean.json の active_time(Nocturnal)・meal_amount(FoodAmount)・types・is_dark_type
   3. palworld_name_jp_en_map.json の en_name(公式英語名)と zukan(図鑑番号)
   4. game_data/movement_raw_0_386.json の移動速度
   5. palworld_combat_stats.json の WorldTreeDragon の説明文(仮文なら公式英語文に)
@@ -145,10 +145,13 @@ def main():
         r = raw[a.lower()]
         set_field(p, "active_time", "夜" if r["Nocturnal"] else "昼", "pals_clean", p["id"], p["name"])
         set_field(p, "meal_amount", val(r["FoodAmount"]), "pals_clean", p["id"], p["name"])
-        # types と work_suitability は直さず、食い違いだけ出す
+        # 属性は生の ElementType1/2 に合わせる(並びだけの違いは直さない)。is_dark_type は闇を含むか
         types = [JP_ELEM[short(r[x])] for x in ("ElementType1", "ElementType2") if short(r[x]) != "None"]
-        if p["types"] != types:
-            print(f"  [報告] types が違う {p['id']} {p['name']}: {p['types']} / 生 {types}")
+        if set(p["types"]) != set(types):
+            note("pals_clean", p["id"], p["name"], "types", p["types"], types)
+            p["types"] = types
+        set_field(p, "is_dark_type", "闇" in p["types"], "pals_clean", p["id"], p["name"])
+        # work_suitability は直さず、食い違いだけ出す
         work = {j: r["WorkSuitability_" + w] for j, w in JP_WORK.items()}
         if p["work_suitability"] != work:
             print(f"  [報告] work_suitability が違う {p['id']} {p['name']}")

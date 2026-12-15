@@ -4357,10 +4357,10 @@
     "icon": "game_data/icons/pals/T_PinkLizard_icon_normal.webp",
     "tier": "mid",
     "types": [
-      "無"
+      "闇"
     ],
     "active_time": "夜",
-    "is_dark_type": false,
+    "is_dark_type": true,
     "ride": {
       "rideable": false,
       "fly": false,

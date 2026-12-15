@@ -3187,10 +3187,10 @@
     "name": "ラブマンダー",
     "detail_url": "https://gamewith.jp/palworld/433735",
     "types": [
-      "無"
+      "闇"
     ],
     "active_time": "夜",
-    "is_dark_type": false,
+    "is_dark_type": true,
     "ride": {
       "rideable": false,
       "fly": false,
