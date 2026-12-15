@@ -55,6 +55,15 @@ function renderChips(){
   });
 }
 
+// 図鑑番号(zukan は "5" や "5B" の文字列。コラボは null)。内部の id(URL用)とは別物
+const numLabel = p => p.zukan ? `#${p.zukan}` : "コラボ";
+// 番号順は 数字 → B(亜種)の順、番号の無いコラボは最後
+function zukanKey(p){ return p.zukan ? [parseInt(p.zukan, 10), p.zukan.replace(/^\d+/, "")] : [Infinity, ""]; }
+function byZukan(a, b){
+  const x = zukanKey(a), y = zukanKey(b);
+  return (x[0] - y[0]) || x[1].localeCompare(y[1]) || (Number(a.id) - Number(b.id));
+}
+
 function filteredSorted(){
   let list = PAL_DEX_DATA.filter(p => {
     if(state.query){
@@ -71,7 +80,7 @@ function filteredSorted(){
   if(state.sort === "name") list = list.slice().sort((a,b)=>a.name.localeCompare(b.name,'ja'));
   else if(state.sort === "rarity_desc") list = list.slice().sort((a,b)=>(b.stats&&b.stats.rarity||0)-(a.stats&&a.stats.rarity||0));
   else if(state.sort === "rarity_asc") list = list.slice().sort((a,b)=>(a.stats&&a.stats.rarity||0)-(b.stats&&b.stats.rarity||0));
-  else list = list.slice().sort((a,b)=>Number(a.id)-Number(b.id));
+  else list = list.slice().sort(byZukan);
   return list;
 }
 
@@ -85,7 +94,7 @@ function renderGrid(){
   }
   grid.innerHTML = list.map(p => `
     <div class="card" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.name}の詳細">
-      <span class="num-badge">#${p.id}</span>
+      <span class="num-badge">${numLabel(p)}</span>
       <span class="night-badge">${p.active_time==="夜"?ico("moon"):p.active_time==="両方"?ico("sun")+ico("moon"):ico("sun")}</span>
       <div class="icon-wrap">${p.icon ? `<img src="${p.icon}" alt="${p.name}" loading="lazy">` : ""}</div>
       <div class="pname">${p.name}</div>
@@ -202,7 +211,7 @@ async function openDetail(id){
         <span class="badge">サイズ ${(p.stats.size||"").replace("EPalSizeType::","")}</span>
         <span class="badge">走行速度 ${p.stats.run_speed ?? "?"}${statRankText(id,"run_speed") ? `(${statRankText(id,"run_speed")})` : ''}</span>
         <span class="badge">ライド疾走速度 ${p.stats.ride_sprint_speed ?? "?"}${statRankText(id,"ride_sprint_speed") ? `(${statRankText(id,"ride_sprint_speed")})` : ''}</span>
-        ${p.meal_amount != null ? `<span class="badge">食事量 ${p.meal_amount}/11</span>` : ''}
+        ${p.meal_amount != null ? `<span class="badge">食事量 ${p.meal_amount}</span>` : ''}
         ${p.stats.max_full_stomach != null ? `<span class="badge">満腹度上限 ${p.stats.max_full_stomach}</span>` : ''}
         ${(() => {
           const captureAsset = palAssetFromIcon(p.icon);
@@ -306,7 +315,7 @@ async function openDetail(id){
       </div>
       <div class="detail-info">
         <div class="dname">${p.name}</div>
-        <div class="dname-en">${p.en_name || ""} ・ #${p.id}</div>
+        <div class="dname-en">${p.en_name || ""} ・ ${numLabel(p)}</div>
         <div class="badge-row">${p.types.map(typeBadge).join("")}${timeBadge}${darkBadge}</div>
         ${rideBadges ? `<div class="badge-row">${rideBadges}</div>` : ""}
       </div>

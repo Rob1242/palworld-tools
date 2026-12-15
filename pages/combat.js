@@ -26,7 +26,7 @@ function renderSummary(){
   const s = currentStats();
   document.getElementById("sumIcon").innerHTML = p.icon ? `<img src="${p.icon}" alt="">` : "";
   document.getElementById("sumName").textContent = p.name;
-  document.getElementById("sumNameEn").textContent = `${p.en_name || ""} ・ #${p.dex_id}`;
+  document.getElementById("sumNameEn").textContent = `${p.en_name || ""} ・ ${p.zukan ? "#" + p.zukan : "コラボ"}`;
   document.getElementById("sumTypes").innerHTML = p.types.map(typeBadge).join("");
   document.getElementById("sumHp").textContent = Math.round(s.hp).toLocaleString();
   document.getElementById("sumAtk").textContent = Math.round(s.atk).toLocaleString();

@@ -135,13 +135,13 @@
  },
  "WorldTreeDragon": {
   "movement": {
-   "SlowWalkSpeed": "-1",
+   "SlowWalkSpeed": "100",
    "WalkSpeed": "400",
-   "RunSpeed": "-1",
+   "RunSpeed": "800",
    "RideSprintSpeed": "-1",
    "TransportSpeed": "-1",
-   "SwimSpeed": "-1",
-   "SwimDashSpeed": "-1",
+   "SwimSpeed": "800",
+   "SwimDashSpeed": "800",
    "Stamina": "100"
   },
   "level80": {
@@ -1946,8 +1946,8 @@
   "movement": {
    "SlowWalkSpeed": "83",
    "WalkSpeed": "83",
-   "RunSpeed": "700",
-   "RideSprintSpeed": "1000",
+   "RunSpeed": "630",
+   "RideSprintSpeed": "800",
    "TransportSpeed": "456",
    "SwimSpeed": "189",
    "SwimDashSpeed": "240",
@@ -1972,8 +1972,8 @@
   "movement": {
    "SlowWalkSpeed": "83",
    "WalkSpeed": "83",
-   "RunSpeed": "700",
-   "RideSprintSpeed": "1000",
+   "RunSpeed": "630",
+   "RideSprintSpeed": "800",
    "TransportSpeed": "456",
    "SwimSpeed": "1134",
    "SwimDashSpeed": "1440",
@@ -3881,8 +3881,8 @@
    "RunSpeed": "600",
    "RideSprintSpeed": "700",
    "TransportSpeed": "100",
-   "SwimSpeed": "600",
-   "SwimDashSpeed": "600",
+   "SwimSpeed": "180",
+   "SwimDashSpeed": "210",
    "Stamina": "100"
   },
   "level80": {
@@ -5570,8 +5570,8 @@
   "movement": {
    "SlowWalkSpeed": "120",
    "WalkSpeed": "240",
-   "RunSpeed": "900",
-   "RideSprintSpeed": "1400",
+   "RunSpeed": "800",
+   "RideSprintSpeed": "950",
    "TransportSpeed": "470",
    "SwimSpeed": "240",
    "SwimDashSpeed": "285",
@@ -5596,8 +5596,8 @@
   "movement": {
    "SlowWalkSpeed": "120",
    "WalkSpeed": "240",
-   "RunSpeed": "900",
-   "RideSprintSpeed": "1400",
+   "RunSpeed": "800",
+   "RideSprintSpeed": "950",
    "TransportSpeed": "470",
    "SwimSpeed": "240",
    "SwimDashSpeed": "285",
@@ -6156,8 +6156,8 @@
   "movement": {
    "SlowWalkSpeed": "80",
    "WalkSpeed": "80",
-   "RunSpeed": "1100",
-   "RideSprintSpeed": "1600",
+   "RunSpeed": "850",
+   "RideSprintSpeed": "1200",
    "TransportSpeed": "465",
    "JumpZVelocity": "700",
    "SwimSpeed": "255",
@@ -7850,8 +7850,8 @@
   "movement": {
    "SlowWalkSpeed": "100",
    "WalkSpeed": "200",
-   "RunSpeed": "1700",
-   "RideSprintSpeed": "2700",
+   "RunSpeed": "550",
+   "RideSprintSpeed": "660",
    "TransportSpeed": "-1",
    "SwimSpeed": "165",
    "SwimDashSpeed": "198",

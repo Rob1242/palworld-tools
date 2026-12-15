@@ -4,7 +4,8 @@ import urllib.request
 from js_data_writer import write_js_consts
 
 # ===== 世界樹エリア(Ver1.0新エリア)出現マップ用データ生成 =====
-# データ元: https://github.com/Awy64/palworld-atlas-data (MITライセンス、本編マップと同じソース)。
+# データ元: https://github.com/Rob1242/palworld-data-extract (本編マップと同じソース。
+# Awy64/palworld-atlas-data (MITライセンス)の道具で、専用サーバーから自分で取り出したデータ)。
 # "tree"リージョンのspawns.jsonレスポンス自体に含まれる`extent`フィールド
 # ([minWorldY, minWorldX, maxWorldY, maxWorldX])を使い、線形正規化だけで
 # 0〜1のスキーマティック座標に変換する(本編マップのような回転済み画像へのフィッティングではない)。
@@ -14,8 +15,8 @@ from js_data_writer import write_js_consts
 # そのため本ツールでは画像を使わず、ファストトラベル地点(game_data/fast_travel_points.json、
 # ユーザー提供の内部データ)を固定アンカーとした「路線図」的なスキーマティック表示にする。
 
-MANIFEST_URL = "https://awy64.github.io/palworld-atlas-data/v1/latest.json"
-SPAWN_URL_TEMPLATE = "https://awy64.github.io/palworld-atlas-data/v1/builds/{build}/maps/tree/spawns.json"
+MANIFEST_URL = "https://raw.githubusercontent.com/Rob1242/palworld-data-extract/main/published/v1/latest.json"
+SPAWN_URL_TEMPLATE = "https://raw.githubusercontent.com/Rob1242/palworld-data-extract/main/published/v1/builds/{build}/maps/tree/spawns.json"
 
 BREEDING_PATH = "palworld_breeding_data.json"
 FAST_TRAVEL_PATH = "game_data/fast_travel_points.json"

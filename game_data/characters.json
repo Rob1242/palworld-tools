@@ -10273,7 +10273,7 @@
                 "defense": 70,
                 "support": 100,
                 "craft_speed": 100,
-                "max_full_stomach": 450,
+                "max_full_stomach": 140,
                 "food_amount": 2,
                 "element_type1": "Dark",
                 "element_type2": "None",
@@ -30299,13 +30299,13 @@
                 "support": 100,
                 "craft_speed": 100,
                 "max_full_stomach": 600,
-                "food_amount": 9,
+                "food_amount": 0,
                 "element_type1": "None",
                 "element_type2": "None",
                 "zukan_index": 204,
                 "rarity": 10,
                 "size": "EPalSizeType::XL",
-                "run_speed": -1,
+                "run_speed": 800,
                 "ride_sprint_speed": -1
             },
             "scaling": {
@@ -33104,8 +33104,8 @@
                 "zukan_index": -1,
                 "rarity": 5,
                 "size": "EPalSizeType::M",
-                "run_speed": -1,
-                "ride_sprint_speed": -1
+                "run_speed": 350,
+                "ride_sprint_speed": 500
             },
             "scaling": {
                 "hp": 120,
@@ -37733,8 +37733,8 @@
                 "defense": 70,
                 "support": 100,
                 "craft_speed": 100,
-                "max_full_stomach": 450,
-                "food_amount": 6,
+                "max_full_stomach": 140,
+                "food_amount": 2,
                 "element_type1": "Dark",
                 "element_type2": "None",
                 "zukan_index": -1,
@@ -42742,7 +42742,7 @@
                 "zukan_index": -1,
                 "rarity": 5,
                 "size": "EPalSizeType::M",
-                "run_speed": -1,
+                "run_speed": 260,
                 "ride_sprint_speed": -1
             },
             "scaling": {
@@ -43084,8 +43084,8 @@
                 "zukan_index": -1,
                 "rarity": 5,
                 "size": "EPalSizeType::M",
-                "run_speed": -1,
-                "ride_sprint_speed": -1
+                "run_speed": 450,
+                "ride_sprint_speed": 600
             },
             "scaling": {
                 "hp": 120,
@@ -50532,13 +50532,13 @@
                 "support": 100,
                 "craft_speed": 100,
                 "max_full_stomach": 600,
-                "food_amount": 9,
+                "food_amount": 0,
                 "element_type1": "None",
                 "element_type2": "None",
                 "zukan_index": -1,
                 "rarity": 8,
                 "size": "EPalSizeType::XL",
-                "run_speed": -1,
+                "run_speed": 800,
                 "ride_sprint_speed": -1
             },
             "scaling": {
@@ -50942,8 +50942,8 @@
                 "zukan_index": -1,
                 "rarity": 3,
                 "size": "EPalSizeType::S",
-                "run_speed": -1,
-                "ride_sprint_speed": -1
+                "run_speed": 350,
+                "ride_sprint_speed": 500
             },
             "scaling": {
                 "hp": 100,
@@ -52350,13 +52350,13 @@
                 "support": 100,
                 "craft_speed": 100,
                 "max_full_stomach": 600,
-                "food_amount": 9,
+                "food_amount": 0,
                 "element_type1": "None",
                 "element_type2": "None",
                 "zukan_index": -1,
                 "rarity": 8,
                 "size": "EPalSizeType::XL",
-                "run_speed": -1,
+                "run_speed": 800,
                 "ride_sprint_speed": -1
             },
             "scaling": {
@@ -52398,13 +52398,13 @@
                 "support": 100,
                 "craft_speed": 100,
                 "max_full_stomach": 600,
-                "food_amount": 9,
+                "food_amount": 0,
                 "element_type1": "None",
                 "element_type2": "None",
                 "zukan_index": -1,
                 "rarity": 8,
                 "size": "EPalSizeType::XL",
-                "run_speed": -1,
+                "run_speed": 800,
                 "ride_sprint_speed": -1
             },
             "scaling": {
@@ -52984,7 +52984,7 @@
                 "zukan_index": -1,
                 "rarity": 3,
                 "size": "EPalSizeType::S",
-                "run_speed": -1,
+                "run_speed": 260,
                 "ride_sprint_speed": -1
             },
             "scaling": {
@@ -53161,8 +53161,8 @@
                 "zukan_index": -1,
                 "rarity": 3,
                 "size": "EPalSizeType::S",
-                "run_speed": -1,
-                "ride_sprint_speed": -1
+                "run_speed": 450,
+                "ride_sprint_speed": 600
             },
             "scaling": {
                 "hp": 100,

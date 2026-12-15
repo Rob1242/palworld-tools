@@ -42,7 +42,8 @@ def main():
 
     with open(DEX_PATH, encoding="utf-8") as f:
         dex = json.load(f)
-    by_en = {p["en_name"]: p for p in dex if p.get("en_name")}
+    # 表の名前は空白を下線にした形(Eikthyrdeer_Terra)。図鑑の en_name は公式表記(空白)なので合わせる
+    by_en = {p["en_name"].replace(" ", "_"): p for p in dex if p.get("en_name")}
 
     out = []
     missing = []

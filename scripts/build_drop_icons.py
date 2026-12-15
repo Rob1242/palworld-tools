@@ -3,7 +3,6 @@ import json
 from js_data_writer import write_js_consts
 
 DEX_PATH = "palworld_dex_data.json"
-BREEDING_PATH = "game_data/breedingdata.json"
 ITEMS_PATH = "game_data/items.json"
 EXTRA_PATH = "game_data/paldb_extra.json"
 OUTPUT_PATH = "game_data/item_icons.json"
@@ -125,25 +124,14 @@ def build_asset_lookup(items):
     return by_asset
 
 
-def build_en_to_pal_asset(pal_info):
-    lookup = {}
-    for asset_key, info in pal_info.items():
-        name = info.get("name", "")
-        lookup.setdefault(name, asset_key)
-        lookup.setdefault(name.replace(" ", "_"), asset_key)
-    return lookup
+def build_jp_to_asset(dex):
+    """日本語名 → アイコン名の asset。英語名は亜種で下線や空白が揺れるので使わない"""
+    return {p["name"]: p["icon"].rsplit("/T_", 1)[1].removesuffix("_icon_normal.webp") for p in dex if p.get("icon")}
 
 
-def build_jp_to_en(dex):
-    return {p["name"]: p["en_name"] for p in dex}
-
-
-def try_pal_specific_match(jp_item_name, jp_to_en, en_to_pal_asset, items_by_asset):
-    for jp_pal_name, en_name in jp_to_en.items():
+def try_pal_specific_match(jp_item_name, jp_to_asset, items_by_asset):
+    for jp_pal_name, pal_asset in jp_to_asset.items():
         if not jp_item_name.startswith(jp_pal_name):
-            continue
-        pal_asset = en_to_pal_asset.get(en_name)
-        if not pal_asset:
             continue
         for prefix in PAL_ITEM_PREFIXES:
             candidate = f"{prefix}{pal_asset}"
@@ -154,16 +142,14 @@ def try_pal_specific_match(jp_item_name, jp_to_en, en_to_pal_asset, items_by_ass
 
 def main():
     dex = json.load(open(DEX_PATH, encoding="utf-8"))
-    bd = json.load(open(BREEDING_PATH, encoding="utf-8"))
     items_data = json.load(open(ITEMS_PATH, encoding="utf-8"))
     extra = json.load(open(EXTRA_PATH, encoding="utf-8"))
 
     items = items_data["items"]
     items_by_asset = build_asset_lookup(items)
-    en_to_pal_asset = build_en_to_pal_asset(bd["pal_info"])
-    jp_to_en = build_jp_to_en(dex)
+    jp_to_asset = build_jp_to_asset(dex)
     # 長い名前から順にマッチさせる(短い名前が別パル名の接頭辞になるのを防ぐ)
-    jp_to_en_sorted = dict(sorted(jp_to_en.items(), key=lambda kv: -len(kv[0])))
+    jp_to_asset_sorted = dict(sorted(jp_to_asset.items(), key=lambda kv: -len(kv[0])))
 
     unique_items = set()
     for pid, info in extra.items():
@@ -186,7 +172,7 @@ def main():
             else:
                 unresolved.append((name, f"asset '{asset}' not in items.json"))
                 continue
-        icon = try_pal_specific_match(name, jp_to_en_sorted, en_to_pal_asset, items_by_asset)
+        icon = try_pal_specific_match(name, jp_to_asset_sorted, items_by_asset)
         if icon:
             icon_map[name] = to_game_data_path(icon)
         else:

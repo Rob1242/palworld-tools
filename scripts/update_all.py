@@ -6,13 +6,16 @@
     python3 scripts/update_all.py --apply    # 差分を反映して、データを作り直す
 
 やること:
-  1. 最新ビルドを確認(GitHub: Awy64/palworld-atlas-data)
+  1. 最新ビルドを確認(GitHub: Rob1242/palworld-data-extract。Awy64/palworld-atlas-data の道具で、専用サーバーから自分で取り出したデータ)
   2. 生データと突き合わせて差分を出す
        - パルの種族値・作業適性・属性 / アイテムの価格・スタック数・ランク ← atlas の最新ビルド
        - テクノロジー・ミッション ← paldb.cc
      ※ アイテムの重量は atlas 側が全件0で取れていないため見ない(2026-10-02確認)
   3. (--apply のとき) 退避 → 反映 → build_*.py を正しい順番で実行 → 構文チェック
   4. 更新履歴の下書きを出す
+
+生の表(専用サーバーから取り出したゲーム本体の表)が手元にある時は、先に scripts/sync_pals.py / sync_items.py /
+sync_skills.py を流して元のデータを直してから、このスクリプト(build_*.py の流れ)を回す。
 
 **やらないこと(人間が決める)**:
   - フッターのバージョン表記(scripts/inject_data_version.py の GAME_VERSION / DATA_TAKEN_ON)。
@@ -27,16 +30,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
-ATLAS_RAW = "https://raw.githubusercontent.com/Awy64/palworld-atlas-data/main/published/v1"
-ATLAS_API = "https://api.github.com/repos/Awy64/palworld-atlas-data/contents/published/v1/builds/{b}/pals"
-MANIFEST = "https://awy64.github.io/palworld-atlas-data/v1/latest.json"
+ATLAS_RAW = "https://raw.githubusercontent.com/Rob1242/palworld-data-extract/main/published/v1"
+ATLAS_API = "https://api.github.com/repos/Rob1242/palworld-data-extract/contents/published/v1/builds/{b}/pals"
+MANIFEST = f"{ATLAS_RAW}/latest.json"
 PALDB = {"tech": "https://paldb.cc/ja/Technologies", "mission": "https://paldb.cc/ja/Mission"}
 
-# 実行順。依存: 図鑑(コラボ込み)→配合→出現→…。build_dex_data は図鑑JSONを作り直してコラボのパルを消すので、
-# 必ず build_collab_pals を直後に流す(2026-10-02に配合が約3,500組欠けた原因)。
+# 実行順。依存: 図鑑(コラボ込み)→配合→出現→…。
+# split_* は直前の build_* が作り直した「分ける前」のファイルを読んで分ける(分けた後に流すと止まる)ので、必ず build_* の直後に置く。
+# build_passives_page_data は build_palbox_data が書く passives_data.js を、build_skills_page_data は build_breeding_data が書く breeding_data.js を読む。
+# build_dex_data は図鑑JSONを作り直してコラボのパルを消すので、必ず build_collab_pals を直後に流す(2026-10-02に配合が約3,500組欠けた原因)。
 BUILD_ORDER = ["build_collab_pals", "build_breeding_data", "build_spawn_data", "build_spawn_flags", "build_spawn_index_data",
-               "build_worldtree_data", "build_breeding_split_data", "build_dex_data", "build_collab_pals", "build_pal_data",
-               "build_combat_data", "build_palbox_data", "build_items_data", "build_technology_data", "build_building_items",
+               "build_worldtree_data", "build_breeding_split_data", "build_dex_data", "build_collab_pals", "build_movement_data", "build_pal_data",
+               "build_combat_data", "build_palbox_data", "build_skills_page_data", "split_skills_learners", "build_passives_page_data",
+               "build_items_data", "split_item_descriptions", "build_material_items_data", "build_technology_data", "build_building_items",
                "build_missions_data", "build_pal_pages", "build_sitemap"]  # 個別ページは図鑑データの後、sitemap はページが出揃った後
 PAL_FIELDS = [("hp", "hp"), ("shot_attack", "attack"), ("defense", "defense"), ("run_speed", "runSpeed"), ("food_amount", "food")]
 ITEM_FIELDS = [("price", "price"), ("max_stack", "maxStack"), ("rank", "rank"), ("rarity", "rarity")]

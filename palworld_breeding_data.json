@@ -46,7 +46,7 @@
       "icon": "game_data/icons/pals/T_TentacleTurtle_Ground_icon_normal.webp",
       "dex_id": "204",
       "combi_rank": 1330,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "Anubis": {
       "jp_name": "アヌビス",
@@ -70,7 +70,7 @@
       "icon": "game_data/icons/pals/T_Baphomet_Dark_icon_normal.webp",
       "dex_id": "131",
       "combi_rank": 1310,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "Bastet": {
       "jp_name": "ニャオテト",
@@ -86,7 +86,7 @@
       "icon": "game_data/icons/pals/T_Bastet_Ice_icon_normal.webp",
       "dex_id": "26",
       "combi_rank": 2750,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "Boar": {
       "jp_name": "イノボウ",
@@ -126,7 +126,7 @@
       "icon": "game_data/icons/pals/T_Deer_Ground_icon_normal.webp",
       "dex_id": "130",
       "combi_rank": 2580,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "DrillGame": {
       "jp_name": "ドリタス",
@@ -182,7 +182,7 @@
       "icon": "game_data/icons/pals/T_Gorilla_Ground_icon_normal.webp",
       "dex_id": "140",
       "combi_rank": 1880,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "Hedgehog": {
       "jp_name": "パチグリ",
@@ -198,7 +198,7 @@
       "icon": "game_data/icons/pals/T_Hedgehog_Ice_icon_normal.webp",
       "dex_id": "13",
       "combi_rank": 2850,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "Kirin": {
       "jp_name": "ライコーン",
@@ -214,7 +214,7 @@
       "icon": "game_data/icons/pals/T_Kirin_Ice_icon_normal.webp",
       "dex_id": "217",
       "combi_rank": 540,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "Kitsunebi": {
       "jp_name": "キツネビ",
@@ -254,7 +254,7 @@
       "icon": "game_data/icons/pals/T_Penguin_Electric_icon_normal.webp",
       "dex_id": "190",
       "combi_rank": 2490,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "RaijinDaughter": {
       "jp_name": "カミナラシ",
@@ -278,7 +278,7 @@
       "icon": "game_data/icons/pals/T_SharkKid_Fire_icon_normal.webp",
       "dex_id": "34",
       "combi_rank": 2430,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "SheepBall": {
       "jp_name": "モコロン",
@@ -302,7 +302,7 @@
       "icon": "game_data/icons/pals/T_Umihebi_Fire_icon_normal.webp",
       "dex_id": "114",
       "combi_rank": 170,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "Werewolf": {
       "jp_name": "ツキカゲ",
@@ -326,7 +326,7 @@
       "icon": "game_data/icons/pals/T_WindChimes_Ice_icon_normal.webp",
       "dex_id": "129",
       "combi_rank": 2510,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "Suzaku": {
       "jp_name": "スザク",
@@ -342,7 +342,7 @@
       "icon": "game_data/icons/pals/T_Suzaku_Water_icon_normal.webp",
       "dex_id": "136",
       "combi_rank": 740,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "FireKirin": {
       "jp_name": "サラブレイズ",
@@ -358,7 +358,7 @@
       "icon": "game_data/icons/pals/T_FireKirin_Dark_icon_normal.webp",
       "dex_id": "65",
       "combi_rank": 1870,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "FairyDragon": {
       "jp_name": "シルフィア",
@@ -374,7 +374,7 @@
       "icon": "game_data/icons/pals/T_FairyDragon_Water_icon_normal.webp",
       "dex_id": "133",
       "combi_rank": 1640,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "SweetsSheep": {
       "jp_name": "メリポップ",
@@ -390,7 +390,7 @@
       "icon": "game_data/icons/pals/T_SweetsSheep_Ground_icon_normal.webp",
       "dex_id": "216",
       "combi_rank": 2030,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "WhiteTiger": {
       "jp_name": "ツンドラー",
@@ -422,7 +422,7 @@
       "icon": "game_data/icons/pals/T_Serpent_Ground_icon_normal.webp",
       "dex_id": "132",
       "combi_rank": 1840,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "DarkCrow": {
       "jp_name": "マスクロウ",
@@ -446,7 +446,7 @@
       "icon": "game_data/icons/pals/T_BlueDragon_Ice_icon_normal.webp",
       "dex_id": "188",
       "combi_rank": 1220,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "PinkCat": {
       "jp_name": "ツッパニャン",
@@ -486,7 +486,7 @@
       "icon": "game_data/icons/pals/T_VolcanicMonster_Ice_icon_normal.webp",
       "dex_id": "128",
       "combi_rank": 600,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "GhostBeast": {
       "jp_name": "ソルレイス",
@@ -510,7 +510,7 @@
       "icon": "game_data/icons/pals/T_RobinHood_Ground_icon_normal.webp",
       "dex_id": "54",
       "combi_rank": 2050,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "LazyDragon": {
       "jp_name": "ペコドン",
@@ -526,7 +526,7 @@
       "icon": "game_data/icons/pals/T_LazyDragon_Electric_icon_normal.webp",
       "dex_id": "96",
       "combi_rank": 770,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "AmaterasuWolf": {
       "jp_name": "シラヌイ",
@@ -550,7 +550,7 @@
       "icon": "game_data/icons/pals/T_LizardMan_Fire_icon_normal.webp",
       "dex_id": "50",
       "combi_rank": 2640,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "BluePlatypus": {
       "jp_name": "カモノスケ",
@@ -566,7 +566,7 @@
       "icon": "game_data/icons/pals/T_BluePlatypus_Fire_icon_normal.webp",
       "dex_id": "189",
       "combi_rank": 2300,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "BirdDragon": {
       "jp_name": "カバネドリ",
@@ -582,7 +582,7 @@
       "icon": "game_data/icons/pals/T_BirdDragon_Ice_icon_normal.webp",
       "dex_id": "126",
       "combi_rank": 1430,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "ChickenPal": {
       "jp_name": "タマコッコ",
@@ -606,7 +606,7 @@
       "icon": "game_data/icons/pals/T_FlowerDinosaur_Electric_icon_normal.webp",
       "dex_id": "72",
       "combi_rank": 1890,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "ElecCat": {
       "jp_name": "ボルトラ",
@@ -630,7 +630,7 @@
       "icon": "game_data/icons/pals/T_IceHorse_Dark_icon_normal.webp",
       "dex_id": "137",
       "combi_rank": 110,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "GrassMammoth": {
       "jp_name": "グランモス",
@@ -646,7 +646,7 @@
       "icon": "game_data/icons/pals/T_GrassMammoth_Ice_icon_normal.webp",
       "dex_id": "103",
       "combi_rank": 1070,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "CatVampire": {
       "jp_name": "ヤミトバリ",
@@ -670,7 +670,7 @@
       "icon": "game_data/icons/pals/T_SakuraSaurus_Water_icon_normal.webp",
       "dex_id": "98",
       "combi_rank": 1080,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "Horus": {
       "jp_name": "ホルス",
@@ -694,7 +694,7 @@
       "icon": "game_data/icons/pals/T_KingBahamut_Dragon_icon_normal.webp",
       "dex_id": "146",
       "combi_rank": 100,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "BerryGoat": {
       "jp_name": "ベリゴート",
@@ -734,7 +734,7 @@
       "icon": "game_data/icons/pals/T_WhiteMoth_Neutral_icon_normal.webp",
       "dex_id": "220",
       "combi_rank": 650,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "CuteFox": {
       "jp_name": "タマモ",
@@ -758,7 +758,7 @@
       "icon": "game_data/icons/pals/T_FoxMage_Dark_icon_normal.webp",
       "dex_id": "144",
       "combi_rank": 1490,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "PinkLizard": {
       "jp_name": "ラブマンダー",
@@ -790,7 +790,7 @@
       "icon": "game_data/icons/pals/T_Kelpie_Fire_icon_normal.webp",
       "dex_id": "90",
       "combi_rank": 2470,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "NegativeOctopus": {
       "jp_name": "ヤミイカ",
@@ -806,7 +806,7 @@
       "icon": "game_data/icons/pals/T_NegativeOctopus_Neutral_icon_normal.webp",
       "dex_id": "192",
       "combi_rank": 2540,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "CowPal": {
       "jp_name": "ミルカルビ",
@@ -830,7 +830,7 @@
       "icon": "game_data/icons/pals/T_Yeti_Grass_icon_normal.webp",
       "dex_id": "105",
       "combi_rank": 610,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "VioletFairy": {
       "jp_name": "ヴィオレッタ",
@@ -870,7 +870,7 @@
       "icon": "game_data/icons/pals/T_LilyQueen_Dark_icon_normal.webp",
       "dex_id": "118",
       "combi_rank": 220,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "QueenBee": {
       "jp_name": "クインビーナ",
@@ -910,7 +910,7 @@
       "icon": "game_data/icons/pals/T_GrassPanda_Electric_icon_normal.webp",
       "dex_id": "37",
       "combi_rank": 1440,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "FlameBuffalo": {
       "jp_name": "ブルフェルノ",
@@ -934,7 +934,7 @@
       "icon": "game_data/icons/pals/T_ThunderDog_Ice_icon_normal.webp",
       "dex_id": "218",
       "combi_rank": 1600,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "CuteMole": {
       "jp_name": "モグルン",
@@ -998,7 +998,7 @@
       "icon": "game_data/icons/pals/T_Monkey_Fire_icon_normal.webp",
       "dex_id": "215",
       "combi_rank": 2830,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "Manticore": {
       "jp_name": "ゴクエンオ",
@@ -1014,7 +1014,7 @@
       "icon": "game_data/icons/pals/T_Manticore_Dark_icon_normal.webp",
       "dex_id": "94",
       "combi_rank": 1270,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "KingAlpaca": {
       "jp_name": "アルパオー",
@@ -1030,7 +1030,7 @@
       "icon": "game_data/icons/pals/T_KingAlpaca_Ice_icon_normal.webp",
       "dex_id": "127",
       "combi_rank": 1530,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "PlantSlime": {
       "jp_name": "ナエモチ",
@@ -1046,7 +1046,7 @@
       "icon": "game_data/icons/pals/T_PlantSlime_icon_normal.webp",
       "dex_id": "14",
       "combi_rank": 2950,
-      "match_status": "exact"
+      "match_status": "name_fallback"
     },
     "MopBaby": {
       "jp_name": "コモップ",
@@ -1078,7 +1078,7 @@
       "icon": "game_data/icons/pals/T_CatMage_Fire_icon_normal.webp",
       "dex_id": "143",
       "combi_rank": 1800,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "PinkRabbit": {
       "jp_name": "ヒメウサ",
@@ -1102,7 +1102,7 @@
       "icon": "game_data/icons/pals/T_ThunderBird_Ice_icon_normal.webp",
       "dex_id": "219",
       "combi_rank": 580,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "HerculesBeetle": {
       "jp_name": "グラクレス",
@@ -1118,7 +1118,7 @@
       "icon": "game_data/icons/pals/T_HerculesBeetle_Ground_icon_normal.webp",
       "dex_id": "185",
       "combi_rank": 630,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "SaintCentaur": {
       "jp_name": "セイントール",
@@ -1150,7 +1150,7 @@
       "icon": "game_data/icons/pals/T_CaptainPenguin_Black_icon_normal.webp",
       "dex_id": "191",
       "combi_rank": 1850,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "WeaselDragon": {
       "jp_name": "オコチョ",
@@ -1166,7 +1166,7 @@
       "icon": "game_data/icons/pals/T_WeaselDragon_Fire_icon_normal.webp",
       "dex_id": "141",
       "combi_rank": 1950,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "SkyDragon": {
       "jp_name": "フェスキー",
@@ -1182,7 +1182,7 @@
       "icon": "game_data/icons/pals/T_SkyDragon_Grass_icon_normal.webp",
       "dex_id": "145",
       "combi_rank": 1300,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "HadesBird": {
       "jp_name": "ヘルガルダ",
@@ -1198,7 +1198,7 @@
       "icon": "game_data/icons/pals/T_HadesBird_Electric_icon_normal.webp",
       "dex_id": "147",
       "combi_rank": 960,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "RedArmorBird": {
       "jp_name": "イグニクス",
@@ -1222,7 +1222,7 @@
       "icon": "game_data/icons/pals/T_Ronin_Dark_icon_normal.webp",
       "dex_id": "142",
       "combi_rank": 840,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "FlyingManta": {
       "jp_name": "ルミカイト",
@@ -1238,7 +1238,7 @@
       "icon": "game_data/icons/pals/T_FlyingManta_Thunder_icon_normal.webp",
       "dex_id": "193",
       "combi_rank": 2380,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "BlackCentaur": {
       "jp_name": "ベイントール",
@@ -1262,7 +1262,7 @@
       "icon": "game_data/icons/pals/T_FlowerDoll_Fire_icon_normal.webp",
       "dex_id": "221",
       "combi_rank": 820,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "NaughtyCat": {
       "jp_name": "ニャンギマリ",
@@ -1294,7 +1294,7 @@
       "icon": "game_data/icons/pals/T_DarkScorpion_Ground_icon_normal.webp",
       "dex_id": "148",
       "combi_rank": 640,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "ThunderDragonMan": {
       "jp_name": "ボルゼクス",
@@ -1326,7 +1326,7 @@
       "icon": "game_data/icons/pals/T_LazyCatfish_Gold_icon_normal.webp",
       "dex_id": "194",
       "combi_rank": 1620,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "LavaGirl": {
       "jp_name": "ラヴィ",
@@ -1358,7 +1358,7 @@
       "icon": "game_data/icons/pals/T_NightLady_Dark_icon_normal.webp",
       "dex_id": "139",
       "combi_rank": 130,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "MoonQueen": {
       "jp_name": "セレムーン",
@@ -1382,7 +1382,7 @@
       "icon": "game_data/icons/pals/T_KendoFrog_Dark_icon_normal.webp",
       "dex_id": "195",
       "combi_rank": 1860,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "LeafPrincess": {
       "jp_name": "フワフラワ",
@@ -1406,7 +1406,7 @@
       "icon": "game_data/icons/pals/T_MushroomDragon_Dark_icon_normal.webp",
       "dex_id": "153",
       "combi_rank": 1450,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "SmallArmadillo": {
       "jp_name": "コロマジロ",
@@ -1438,7 +1438,7 @@
       "icon": "game_data/icons/pals/T_ScorpionMan_Electric_icon_normal.webp",
       "dex_id": "222",
       "combi_rank": 850,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "WingGolem": {
       "jp_name": "テラナイト",
@@ -1454,7 +1454,7 @@
       "icon": "game_data/icons/pals/T_WingGolem_Fire_icon_normal.webp",
       "dex_id": "223",
       "combi_rank": 210,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "GuardianDog": {
       "jp_name": "ヤクモマル",
@@ -1518,7 +1518,7 @@
       "icon": "game_data/icons/pals/T_VolcanoDragon_Ice_icon_normal.webp",
       "dex_id": "243",
       "combi_rank": 380,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "DarkMechaDragon": {
       "jp_name": "ゼノドラン",
@@ -1542,7 +1542,7 @@
       "icon": "game_data/icons/pals/T_GhostRabbit_Grass_icon_normal.webp",
       "dex_id": "224",
       "combi_rank": 1320,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "NightBlueHorse": {
       "jp_name": "ナイトロット",
@@ -1558,7 +1558,7 @@
       "icon": "game_data/icons/pals/T_NightBlueHorse_Neutral_icon_normal.webp",
       "dex_id": "225",
       "combi_rank": 430,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "WhiteShieldDragon": {
       "jp_name": "アイギルガ",
@@ -1582,7 +1582,7 @@
       "icon": "game_data/icons/pals/T_BlackPuppy_Ice_icon_normal.webp",
       "dex_id": "226",
       "combi_rank": 1610,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "WhiteDeer": {
       "jp_name": "セレスディア",
@@ -1598,7 +1598,7 @@
       "icon": "game_data/icons/pals/T_WhiteDeer_Dark_icon_normal.webp",
       "dex_id": "227",
       "combi_rank": 270,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "KingWhale": {
       "jp_name": "グランジーラ",
@@ -1678,7 +1678,7 @@
       "icon": "game_data/icons/pals/T_RockBeast_Ice_icon_normal.webp",
       "dex_id": "249",
       "combi_rank": 460,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "OctopusGirl": {
       "jp_name": "ヒメンダコ",
@@ -1694,7 +1694,7 @@
       "icon": "game_data/icons/pals/T_OctopusGirl_Neutral_icon_normal.webp",
       "dex_id": "229",
       "combi_rank": 1630,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "IceNarwhal": {
       "jp_name": "コゴエール",
@@ -1710,7 +1710,7 @@
       "icon": "game_data/icons/pals/T_IceNarwhal_Fire_icon_normal.webp",
       "dex_id": "213",
       "combi_rank": 370,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "JellyfishFairy": {
       "jp_name": "クララン",
@@ -1726,7 +1726,7 @@
       "icon": "game_data/icons/pals/T_Kitsunebi_Ice_icon_normal.webp",
       "dex_id": "178",
       "combi_rank": 2500,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "BerryGoat_Dark": {
       "jp_name": "ベノゴート",
@@ -1734,7 +1734,7 @@
       "icon": "game_data/icons/pals/T_BerryGoat_Dark_icon_normal.webp",
       "dex_id": "179",
       "combi_rank": 1940,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "PinkRabbit_Grass": {
       "jp_name": "ヨモギウサ",
@@ -1742,7 +1742,7 @@
       "icon": "game_data/icons/pals/T_PinkRabbit_Grass_icon_normal.webp",
       "dex_id": "180",
       "combi_rank": 2460,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "Werewolf_Ice": {
       "jp_name": "ユキカゲ",
@@ -1750,7 +1750,7 @@
       "icon": "game_data/icons/pals/T_Werewolf_Ice_icon_normal.webp",
       "dex_id": "181",
       "combi_rank": 1290,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "AmaterasuWolf_Dark": {
       "jp_name": "カゲヌイ",
@@ -1758,7 +1758,7 @@
       "icon": "game_data/icons/pals/T_AmaterasuWolf_Dark_icon_normal.webp",
       "dex_id": "182",
       "combi_rank": 800,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "RaijinDaughter_Water": {
       "jp_name": "ヤミナラシ",
@@ -1766,7 +1766,7 @@
       "icon": "game_data/icons/pals/T_RaijinDaughter_Water_icon_normal.webp",
       "dex_id": "183",
       "combi_rank": 1910,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "WhiteTiger_Ground": {
       "jp_name": "グランドラー",
@@ -1774,7 +1774,7 @@
       "icon": "game_data/icons/pals/T_WhiteTiger_Ground_icon_normal.webp",
       "dex_id": "184",
       "combi_rank": 470,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "FengyunDeeper_Electric": {
       "jp_name": "ムラサメ",
@@ -1782,7 +1782,7 @@
       "icon": "game_data/icons/pals/T_FengyunDeeper_Electric_icon_normal.webp",
       "dex_id": "186",
       "combi_rank": 900,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "Horus_Water": {
       "jp_name": "イシス",
@@ -1790,7 +1790,7 @@
       "icon": "game_data/icons/pals/T_Horus_Water_icon_normal.webp",
       "dex_id": "187",
       "combi_rank": 450,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "SnowTigerBeastman": {
       "jp_name": "ヒョウガオー",
@@ -1822,7 +1822,7 @@
       "icon": "game_data/icons/pals/T_GhostAnglerfish_Fire_icon_normal.webp",
       "dex_id": "211",
       "combi_rank": 720,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "IceWitch": {
       "jp_name": "チルウィッチ",
@@ -1886,7 +1886,7 @@
       "icon": "game_data/icons/pals/T_CactusDoll_Dark_icon_normal.webp",
       "dex_id": "241",
       "combi_rank": 1580,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "MushroomLady": {
       "jp_name": "マシュリー",
@@ -1910,7 +1910,7 @@
       "icon": "game_data/icons/pals/T_StuffedShark_Fire_icon_normal.webp",
       "dex_id": "209",
       "combi_rank": 2240,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "FoxExorcist": {
       "jp_name": "センコ",
@@ -1934,7 +1934,7 @@
       "icon": "game_data/icons/pals/T_IceSeal_Ground_icon_normal.webp",
       "dex_id": "228",
       "combi_rank": 1100,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "CloverFairy": {
       "jp_name": "ポワワ",
@@ -2006,7 +2006,7 @@
       "icon": "game_data/icons/pals/T_GrassGolem_Dark_icon_normal.webp",
       "dex_id": "253",
       "combi_rank": 250,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "SnowPeafowl": {
       "jp_name": "クジャンナ",
@@ -2030,7 +2030,7 @@
       "icon": "game_data/icons/pals/T_CubeTurtle_Neutral_icon_normal.webp",
       "dex_id": "256",
       "combi_rank": 200,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "LongCat": {
       "jp_name": "ニャルル",
@@ -2094,7 +2094,7 @@
       "icon": "game_data/icons/pals/T_SwordCutlassfish_Fire_icon_normal.webp",
       "dex_id": "247",
       "combi_rank": 1590,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "YakushimaMonster001": {
       "jp_name": "グリーンスライム",
@@ -2206,7 +2206,7 @@
       "icon": "game_data/icons/pals/T_KingSunfish_Thunder_icon_normal.webp",
       "dex_id": "267",
       "combi_rank": 1000,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "MonochromeQueen": {
       "jp_name": "モノクローナ",
@@ -2342,7 +2342,7 @@
       "icon": "game_data/icons/pals/T_GrassMinotaur_Ice_icon_normal.webp",
       "dex_id": "238",
       "combi_rank": 440,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "Mothman": {
       "jp_name": "モスローン",
@@ -2366,7 +2366,7 @@
       "icon": "game_data/icons/pals/T_GhostDragon_Fire_icon_normal.webp",
       "dex_id": "270",
       "combi_rank": 140,
-      "match_status": "variant_fallback"
+      "match_status": "exact"
     },
     "FlowerPrince": {
       "jp_name": "ノクサージュ",
@@ -5958,7 +5958,7 @@
     "LeafMomonga|SakuraSaurus_Water": "BlueDragon",
     "AmaterasuWolf|LeafPrincess": "BlueDragon",
     "BirdDragon|LeafPrincess": "BlueDragon",
-    "FlowerDoll|LeafPrincess": "BlueDragon",
+    "FlowerDoll|LeafPrincess": "LilyQueen",
     "GhostBeast|LeafPrincess": "BlueDragon",
     "IceSeal|LeafPrincess": "BlueDragon",
     "LeafPrincess|PurpleSpider": "BlueDragon",
@@ -7547,7 +7547,7 @@
     "MonochromeQueen|VenusFlytrap": "CandleGhost",
     "AmaterasuWolf_Dark|MoonChild": "CandleGhost",
     "CubeTurtle|MoonChild": "CandleGhost",
-    "GrimGirl|MoonChild": "CandleGhost",
+    "GrimGirl|MoonChild": "MoonQueen",
     "LazyDragon_Electric|MoonChild": "CandleGhost",
     "BlackPuppy_Ice|MoonQueen": "CandleGhost",
     "LazyCatfish_Gold|MoonQueen": "CandleGhost",
@@ -12149,6 +12149,7 @@
     "IceHorse_Dark|KingWhale": "DomeArmorDragon",
     "JetDragon|KingWhale": "DomeArmorDragon",
     "KingBahamut_Dragon|KingWhale": "DomeArmorDragon",
+    "KingWhale|KingWhale": "KingWhale",
     "KingWhale|LegendDeer": "DomeArmorDragon",
     "KingWhale|LilyQueen_Dark": "DomeArmorDragon",
     "KingWhale|LotusDragon": "DomeArmorDragon",
@@ -25728,7 +25729,6 @@
     "RaijinDaughter_Water|Yeti": "KingSunfish",
     "ElecLizard|KingSunfish": "KingSunfish_Thunder",
     "KingSunfish_Thunder|KingSunfish_Thunder": "KingSunfish_Thunder",
-    "KingWhale|KingWhale": "KingWhale",
     "AmaterasuWolf|FlameBambi": "Kirin",
     "AmaterasuWolf|PinkRabbit": "Kirin",
     "Baphomet|CuteFox": "Kirin",
@@ -26480,7 +26480,7 @@
     "KingSunfish_Thunder|SleeveRabbit": "LanternButler",
     "Plesiosaur|SleeveRabbit": "LanternButler",
     "SleeveRabbit|WhiteAlienDragon": "LanternButler",
-    "SleeveRabbit|WhiteTiger": "LanternButler",
+    "SleeveRabbit|WhiteTiger": "SnowTigerBeastman",
     "AmaterasuWolf_Dark|SnakeGirl": "LanternButler",
     "FlowerDoll_Fire|SnakeGirl": "LanternButler",
     "GhostAnglerfish|SnakeGirl": "LanternButler",
@@ -28359,7 +28359,7 @@
     "GrassMinotaur|QueenBee": "LongCat",
     "FlowerDoll|GrassPanda": "LongCat",
     "GrassPanda|PurpleSpider": "LongCat",
-    "GrassPanda|ThunderBird": "LongCat",
+    "GrassPanda|ThunderBird": "ElecPanda",
     "BerryGoat|GrassRabbitMan": "LongCat",
     "CuteButterfly|GrassRabbitMan": "LongCat",
     "Deer_Ground|GrassRabbitMan": "LongCat",
@@ -32412,7 +32412,7 @@
     "RockBeast_Ice|WhiteMoth": "MysteryMask",
     "WhiteMoth|WhiteTiger_Ground": "MysteryMask",
     "FlowerDoll|WhiteShieldDragon": "MysteryMask",
-    "GhostBeast|WhiteShieldDragon": "MysteryMask",
+    "GhostBeast|WhiteShieldDragon": "BlackGriffon",
     "TropicalOstrich|WhiteTiger": "MysteryMask",
     "GrassMinotaur|WingGolem": "MysteryMask",
     "Mutant|WingGolem": "MysteryMask",
@@ -34367,6 +34367,7 @@
     "Hedgehog|PinkRabbit": "PlantSlime",
     "PlantSlime|PlantSlime": "PlantSlime",
     "PlantSlime|PlantSlime_Flower": "PlantSlime",
+    "PlantSlime_Flower|PlantSlime_Flower": "PlantSlime_Flower",
     "Hedgehog_Ice|SheepBall": "PlantSlime",
     "ChickenPal|SweetsSheep": "PlantSlime",
     "Ganesha|SweetsSheep": "PlantSlime",
@@ -34395,7 +34396,6 @@
     "CuteMole|YakushimaMonster003": "PlantSlime",
     "CowPal|YakushimaMonster003_Purple": "PlantSlime",
     "CuteMole|YakushimaMonster003_Purple": "PlantSlime",
-    "PlantSlime_Flower|PlantSlime_Flower": "PlantSlime_Flower",
     "AmaterasuWolf|IceNarwhal_Fire": "Plesiosaur",
     "AmaterasuWolf|VolcanoDragon_Ice": "Plesiosaur",
     "Anubis|CactusDoll_Dark": "Plesiosaur",
@@ -38683,7 +38683,7 @@
     "BlueSkyDragon|CatVampire": "SleeveRabbit",
     "BlueSkyDragon|Ronin": "SleeveRabbit",
     "BlueSkyDragon|SwordCutlassfish_Fire": "SleeveRabbit",
-    "BlueThunderHorse|SkyDragon": "SleeveRabbit",
+    "BlueThunderHorse|SkyDragon": "ThunderDragonMan",
     "BlueThunderHorse|SumoDog": "SleeveRabbit",
     "BlueThunderHorse|Suzaku": "SleeveRabbit",
     "CandleGhost|DarkScorpion_Ground": "SleeveRabbit",
@@ -39988,7 +39988,7 @@
     "GrassMammoth_Ice|SnowPeafowl": "SnakeGirl",
     "KingSunfish_Thunder|SnowPeafowl": "SnakeGirl",
     "Plesiosaur|SnowPeafowl": "SnakeGirl",
-    "RedArmorBird|SnowPeafowl": "SnakeGirl",
+    "RedArmorBird|SnowPeafowl": "Horus",
     "SakuraSaurus_Water|SnowPeafowl": "SnakeGirl",
     "BlueDragon|SnowTigerBeastman": "SnakeGirl",
     "CaptainPenguin_Black|SnowTigerBeastman": "SnakeGirl",
@@ -46112,7 +46112,7 @@
     "LilyQueen|MonochromeQueen": "WingGolem",
     "LilyQueen|WhiteDeer_Dark": "WingGolem",
     "LilyQueen|WingGolem": "WingGolem",
-    "GhostDragon|LotusDragon": "WingGolem",
+    "GhostDragon|LotusDragon": "BlueSkyDragon",
     "LotusDragon|WhiteDeer_Dark": "WingGolem",
     "LotusDragon|WingGolem": "WingGolem",
     "GrassGolem_Dark|MonochromeQueen": "WingGolem",
@@ -57104,6 +57104,10 @@
         [
           "BlackGriffon",
           "BlackGriffon"
+        ],
+        [
+          "GhostBeast",
+          "WhiteShieldDragon"
         ]
       ],
       "formula": []
@@ -61600,10 +61604,6 @@
           "LeafPrincess"
         ],
         [
-          "FlowerDoll",
-          "LeafPrincess"
-        ],
-        [
           "GhostBeast",
           "LeafPrincess"
         ],
@@ -63897,6 +63897,19 @@
         ]
       ]
     },
+    "LilyQueen": {
+      "unique": [
+        [
+          "FlowerDoll",
+          "LeafPrincess"
+        ],
+        [
+          "LilyQueen",
+          "LilyQueen"
+        ]
+      ],
+      "formula": []
+    },
     "BlueDragon_Ice": {
       "unique": [
         [
@@ -64118,6 +64131,10 @@
         [
           "BlueSkyDragon",
           "BlueSkyDragon"
+        ],
+        [
+          "GhostDragon",
+          "LotusDragon"
         ]
       ],
       "formula": []
@@ -68007,10 +68024,6 @@
           "MoonChild"
         ],
         [
-          "GrimGirl",
-          "MoonChild"
-        ],
-        [
           "LazyDragon_Electric",
           "MoonChild"
         ],
@@ -68555,6 +68568,19 @@
           "Yeti"
         ]
       ]
+    },
+    "MoonQueen": {
+      "unique": [
+        [
+          "GrimGirl",
+          "MoonChild"
+        ],
+        [
+          "MoonQueen",
+          "MoonQueen"
+        ]
+      ],
+      "formula": []
     },
     "CaptainPenguin": {
       "unique": [],
@@ -86768,6 +86794,15 @@
         ]
       ]
     },
+    "KingWhale": {
+      "unique": [],
+      "formula": [
+        [
+          "KingWhale",
+          "KingWhale"
+        ]
+      ]
+    },
     "DreamDemon": {
       "unique": [],
       "formula": [
@@ -90558,6 +90593,10 @@
         [
           "ElecPanda",
           "ElecPanda"
+        ],
+        [
+          "GrassPanda",
+          "ThunderBird"
         ]
       ],
       "formula": []
@@ -127591,6 +127630,10 @@
         [
           "Horus",
           "Horus"
+        ],
+        [
+          "RedArmorBird",
+          "SnowPeafowl"
         ]
       ],
       "formula": []
@@ -141312,15 +141355,6 @@
       ],
       "formula": []
     },
-    "KingWhale": {
-      "unique": [],
-      "formula": [
-        [
-          "KingWhale",
-          "KingWhale"
-        ]
-      ]
-    },
     "Kirin": {
       "unique": [],
       "formula": [
@@ -144349,10 +144383,6 @@
           "WhiteAlienDragon"
         ],
         [
-          "SleeveRabbit",
-          "WhiteTiger"
-        ],
-        [
           "AmaterasuWolf_Dark",
           "SnakeGirl"
         ],
@@ -144925,6 +144955,19 @@
           "Yeti"
         ]
       ]
+    },
+    "SnowTigerBeastman": {
+      "unique": [
+        [
+          "SleeveRabbit",
+          "WhiteTiger"
+        ],
+        [
+          "SnowTigerBeastman",
+          "SnowTigerBeastman"
+        ]
+      ],
+      "formula": []
     },
     "LavaGirl": {
       "unique": [],
@@ -149722,15 +149765,6 @@
       ],
       "formula": []
     },
-    "LilyQueen": {
-      "unique": [
-        [
-          "LilyQueen",
-          "LilyQueen"
-        ]
-      ],
-      "formula": []
-    },
     "LilyQueen_Dark": {
       "unique": [
         [
@@ -151933,10 +151967,6 @@
         [
           "GrassPanda",
           "PurpleSpider"
-        ],
-        [
-          "GrassPanda",
-          "ThunderBird"
         ],
         [
           "BerryGoat",
@@ -158211,15 +158241,6 @@
           "Yeti"
         ]
       ]
-    },
-    "MoonQueen": {
-      "unique": [
-        [
-          "MoonQueen",
-          "MoonQueen"
-        ]
-      ],
-      "formula": []
     },
     "MopBaby": {
       "unique": [],
@@ -168234,10 +168255,6 @@
         ],
         [
           "FlowerDoll",
-          "WhiteShieldDragon"
-        ],
-        [
-          "GhostBeast",
           "WhiteShieldDragon"
         ],
         [
@@ -193578,10 +193595,6 @@
         ],
         [
           "BlueThunderHorse",
-          "SkyDragon"
-        ],
-        [
-          "BlueThunderHorse",
           "SumoDog"
         ],
         [
@@ -194557,6 +194570,19 @@
           "Yeti_Grass"
         ]
       ]
+    },
+    "ThunderDragonMan": {
+      "unique": [
+        [
+          "BlueThunderHorse",
+          "SkyDragon"
+        ],
+        [
+          "ThunderDragonMan",
+          "ThunderDragonMan"
+        ]
+      ],
+      "formula": []
     },
     "SmallArmadillo": {
       "unique": [],
@@ -198812,10 +198838,6 @@
           "SnowPeafowl"
         ],
         [
-          "RedArmorBird",
-          "SnowPeafowl"
-        ],
-        [
           "SakuraSaurus_Water",
           "SnowPeafowl"
         ],
@@ -200465,15 +200487,6 @@
           "Yeti"
         ]
       ]
-    },
-    "SnowTigerBeastman": {
-      "unique": [
-        [
-          "SnowTigerBeastman",
-          "SnowTigerBeastman"
-        ]
-      ],
-      "formula": []
     },
     "SoldierBee": {
       "unique": [],
@@ -209792,15 +209805,6 @@
         [
           "ThunderDog_Ice",
           "ThunderDog_Ice"
-        ]
-      ],
-      "formula": []
-    },
-    "ThunderDragonMan": {
-      "unique": [
-        [
-          "ThunderDragonMan",
-          "ThunderDragonMan"
         ]
       ],
       "formula": []
@@ -223531,10 +223535,6 @@
         [
           "LilyQueen",
           "WingGolem"
-        ],
-        [
-          "GhostDragon",
-          "LotusDragon"
         ],
         [
           "LotusDragon",
