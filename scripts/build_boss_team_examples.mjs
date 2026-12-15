@@ -17,7 +17,7 @@ for (const b of E.TOWER_TEAM_DATA.bosses) {
     diff, level: d.level, hp: d.hp, rough: !!d.rough,
     forms: d.forms.map(f => ({
       types_en: f.types_en, def: f.def,
-      results: E.towerSearch(raid ? raidCands : cands, { types_en: f.types_en, def: f.def, hp: d.hp }, { players: 1, baseCount: raid ? 15 : 0 }).slice(0, 3).map(r => ({
+      results: E.towerSearch(raid ? raidCands : cands, { types_en: f.types_en, def: f.def, hp: d.hp, resist: b.resist }, { players: 1, baseCount: raid ? 15 : 0 }).slice(0, 3).map(r => ({
         name: r.pal.name, icon: r.pal.icon, killed: r.res.killed, seconds: Math.round(r.res.t), frac: Math.round(r.res.frac * 100),
         supports: r.slots.map(s => ({ name: s.pal.name, icon: s.pal.icon, text: E.towerSupportText(s) })),
         own: r.own.map(o => E.towerSupportText(o)),

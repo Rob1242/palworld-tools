@@ -9,6 +9,8 @@ game_data/boss_reward_data.js(塔ボスのレベル。bossguide と同じ値を�
   プレイヤーの矢で付けられない状態異常(闇・泥・つた・濡れ)の与ダメ増加は入れない。
   ライド中だけの強化、プレイヤー自身の強化(グランドラー・シロカバネ・モノクローナ等)、
   「手持ちの〜属性パルの数×%」のような手持ちの顔ぶれで変わる自己強化(マグマンダー・レイバーン等)も入れない。
+- bosses[].resist: StatusResistUpRate。状態異常をかけ直すたびに必要量が (1+この値) 倍になる(塔は1=倍々、レイドはほぼ100)
+- selfBuffs: 図鑑番号→{values:[★0〜4], time, cooldown}。発動すると一定時間だけ自分の攻撃が上がるパートナースキル(秒数は DT_PartnerSkill)
 - ultimates: 図鑑番号→{name, element, power, cooldown, mult:[★0〜4]}。威力とクールタイムがある固有のパートナースキル技
 """
 import json
@@ -79,7 +81,7 @@ def main():
             r = pm[f"gym_{raw.lower()}{suffix}"]
             diffs[diff] = {"level": lv, "hp": round(eff_hp(r, lv)), "timeLimit": d["BattleTimeLimit"],
                            "forms": [{"types_en": types_of(r["ElementType1"], r["ElementType2"]), "def": round(row_def(r, lv), 1)}]}
-        bosses.append({"id": f"tower-{order}", "kind": "tower", "name": name, "icon": by_asset[raw.lower()]["icon"], "diffs": diffs})
+        bosses.append({"id": f"tower-{order}", "kind": "tower", "name": name, "resist": r["StatusResistUpRate"], "icon": by_asset[raw.lower()]["icon"], "diffs": diffs})
     assert [b["diffs"]["hard"]["level"] for b in bosses] == HARD_LEVELS
     zoe, saya = bosses[0]["diffs"]["hard"], bosses[5]["diffs"]["hard"]
     assert abs(zoe["hp"] - 4_640_000) < 1e4 and abs(zoe["forms"][0]["def"] - 590) < 1, zoe
@@ -111,12 +113,13 @@ def main():
                 forms.append({"types_en": types_of(x["ModeChange_Element1"], x["ModeChange_Element2"]),
                               "def": round(row_def(r, lv) * (1 + dpct / 100), 1), "defPassivePct": dpct})
             diffs[diff] = {"level": lv, "hp": round(hp), "timeLimit": None, "forms": forms, **({"rough": True} if parts else {})}
-        bosses.append({"id": f"raid-{bid}", "kind": "raid", "name": name, "icon": by_asset.get(raw.lower(), {}).get("icon"), "diffs": diffs})  # ムーンロードはアイコンが無い
+        bosses.append({"id": f"raid-{bid}", "kind": "raid", "name": name, "resist": r["StatusResistUpRate"], "icon": by_asset.get(raw.lower(), {}).get("icon"), "diffs": diffs})  # ムーンロードはアイコンが無い
 
     pp = low(table("PassiveSkill/DT_PartnerSkillParameter"))
     waza = {short(v["WazaType"]).lower(): v for v in table("Waza/DT_WazaDataTable").values()}
 
-    supports, ultimates, skipped = {}, {}, []
+    partner = table("PartnerSkill/DT_PartnerSkill")
+    supports, ultimates, self_buffs, skipped = {}, {}, {}, []
     for asset, p in by_asset.items():
         row = pp.get(COMPANION_ROWS.get(asset, asset))
         if not row:
@@ -151,6 +154,13 @@ def main():
                 e["element"] = el
             supports[p["dex_id"]] = e
 
+        if row["ActiveSkill"]["SkillName"] in ("Berserk", "StatusUp"):  # ほかの StatusUp_* はプレイヤー側の強化
+            vals = [sum(passives[k["Key"].lower()]["EffectValue" + i] for k in r["PassiveSkillIds"] for i in "1234"
+                        if short(passives[k["Key"].lower()]["EffectType" + i]) == "ShotAttack") for r in row["TextReferencePassiveSkills"]]
+            assert len(vals) == 5 and " / ".join(f"{v:g}" for v in vals) in p["partner_skill"]["effect"], (asset, vals)
+            t = partner[row["ActiveSkill"]["SkillName"]]
+            self_buffs[p["dex_id"]] = {"values": vals, "time": t["EffectTime"], "cooldown": t["CoolDownTime"]}
+
         w = waza.get(short(row["ActiveSkill"]["WazaID"]).lower())
         if w and w["Power"] > 0 and w["CoolTime"] > 0:
             mult = list(row["ActiveSkill"]["ActiveSkill_MainValueByRank"])
@@ -159,11 +169,11 @@ def main():
                                       "cooldown": w["CoolTime"], "mult": mult[:5]}
 
     write_js_consts("game_data/tower_team_data.js",
-                    [("TOWER_TEAM_DATA", {"hpMult": hp_mult, "bosses": bosses, "supports": supports, "ultimates": ultimates})])
+                    [("TOWER_TEAM_DATA", {"hpMult": hp_mult, "bosses": bosses, "supports": supports, "ultimates": ultimates, "selfBuffs": self_buffs})])
     kinds = {}
     for e in supports.values():
         kinds[e["kind"]] = kinds.get(e["kind"], 0) + 1
-    print(f"bosses {len(bosses)} / supports {len(supports)} {kinds} / ultimates {len(ultimates)}")
+    print(f"bosses {len(bosses)} / supports {len(supports)} {kinds} / ultimates {len(ultimates)} / selfBuffs {len(self_buffs)}")
     print("入れなかった手持ち数で変わる自己強化:", " ".join(sorted(set(skipped))))
 
 

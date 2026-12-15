@@ -25,7 +25,7 @@ console.log(`1. 式 OK(${rows.length}行 + computeStat 2件)`);
 const cands = E.towerExampleCands();
 const run = (b, diff, opt, form = 0) => {
   const d = b.diffs[diff], f = d.forms[form], mult = b.kind === "tower" ? E.TOWER_TEAM_DATA.hpMult[opt.players || 1] : 1;
-  return E.towerSearch(opt.cands || cands, { types_en: f.types_en, def: f.def, hp: Math.round(d.hp * mult) }, { players: 1, ...opt });
+  return E.towerSearch(opt.cands || cands, { types_en: f.types_en, def: f.def, hp: Math.round(d.hp * mult), resist: b.resist }, { players: 1, ...opt });
 };
 const towers = E.TOWER_TEAM_DATA.bosses.filter(b => b.kind === "tower");
 console.log("2. 最大育成の例・ハード(ソウル攻撃+60%・ソロ)");
@@ -38,8 +38,27 @@ for (const b of towers) {
   console.log(`   ${ok ? "OK  " : "WARN"} ${b.name}: ${r.pal.name} ${s} / ${r.slots.map(x => x.pal.name).join("・")}`);
 }
 
-assert.deepEqual(towerSecs, [60, 51, 51, 48, 39, 39, 42, 36], "塔ハード8ボスの例が変わった: " + towerSecs);
+assert.deepEqual(towerSecs, [78, 66, 66, 78, 66, 63, 39, 51], "塔ハード8ボスの例が変わった: " + towerSecs);
 console.log("   塔ハード8ボスの例は今の値のまま", towerSecs.join(","));
+
+// 2b. 時間で変わる物: 毒17秒・炎上15秒で切れる / 塔は倍々でかけ直し、レイドは1回だけ / 炎・水のボスは炎上しない / 自己強化が入る
+const pl = resist => E.towerPlayer({ burn: 65, poison: 65, stack: 5 }, resist, 200);
+const on = a => a.reduce((s, x) => s + x, 0) * E.TOWER_INTERVAL;
+const pt = pl(1), pr = pl(100);
+assert.ok(on(pr.poison) >= 15 && on(pr.poison) <= 18 && on(pr.burn) >= 12 && on(pr.burn) <= 18, `レイドは1回だけのはず: 毒${on(pr.poison)} 炎上${on(pr.burn)}`);
+assert.ok(on(pt.poison) >= 48 && on(pt.poison) <= 54, `塔の毒は3回のはず: ${on(pt.poison)}`);
+assert.ok(pt.burn[0] === 0 && pt.stack[0] === 0 && Math.max(...pt.stack) === 30);
+for (const id of ["tower-4", "tower-8"]) {
+  const r = run(towers.find(b => b.id === id), "hard", {});
+  assert.ok(r.every(x => x.slots.every(s => s.kind !== "burn")), `${id}: 炎上しないボスに炎上の支援`);
+}
+for (const [dex, v, time, cd] of [["157", 200, 40, 50], ["223", 210, 40, 50], ["55", 300, 30, 60]]) {
+  const b = E.TOWER_TEAM_DATA.selfBuffs[dex];
+  assert.deepEqual([b.values[4], b.time, b.cooldown], [v, time, cd]);
+  const r = run(towers[0], "hard", { cands: cands.filter(c => String(c.dexId) === dex) })[0];
+  assert.ok(r.own.some(o => o.kind === "selfAtk" && o.value === v), `${dex}: 自己強化が入っていない`);
+}
+console.log("2b. 炎上・毒の秒数、耐性、自己強化 OK");
 
 // 3. 人数: n人 = 全員が同じ編成で殴る → ソロでHPが(人数倍率÷n)倍のボスと同じ秒数になるはず。
 //    スタックが時間で伸び、3秒刻みなので、秒数そのものは 0.7 倍ちょうどにはならない
@@ -49,7 +68,7 @@ for (const id of ["tower-1", "tower-6", "tower-8"]) {
   const ts = [1, 2, 4].map(n => {
     const t = run(b, "hard", { players: n })[0].res.t;
     const hp = d.hp * E.TOWER_TEAM_DATA.hpMult[n] / n;
-    assert.equal(t, E.towerSearch(cands, { types_en: f.types_en, def: f.def, hp }, {})[0].res.t, `${b.name} ${n}人`);
+    assert.equal(t, E.towerSearch(cands, { types_en: f.types_en, def: f.def, hp, resist: b.resist }, {})[0].res.t, `${b.name} ${n}人`);
     return t;
   });
   assert.ok(ts[0] > ts[1] && ts[1] > ts[2], `${b.name}: ${ts}`);
@@ -66,7 +85,7 @@ assert.equal(p.cands.length, 2);
 assert.equal(p.unknownLevel, 2);
 assert.equal(p.cands[1].star, 4);
 assert.equal(E.towerParseBox("壊れた").cands.length, 0);
-const r4 = E.towerSearch(p.cands, { types_en: ["Dark"], def: 600, hp: 1e6 }, {});
+const r4 = E.towerSearch(p.cands, { types_en: ["Dark"], def: 600, hp: 1e6, resist: 1 }, {});
 assert.ok(Array.isArray(r4));
 console.log(`4. 壊れた手持ち OK(使える${p.cands.length}体・レベル不明${p.unknownLevel}体)`);
 
@@ -86,8 +105,8 @@ assert.ok(ms < 1500, `1000体で${ms}ms`);
 // 6. ソウル強化(個体ごと)・拠点パルの数・同じ個体の二重使用
 const raid = E.TOWER_TEAM_DATA.bosses.find(b => b.kind === "raid" && b.diffs.hard) || E.TOWER_TEAM_DATA.bosses.find(b => b.kind === "raid");
 const rd = raid.diffs.hard || raid.diffs.normal, rf = rd.forms[0];
-const tgt = { types_en: rf.types_en, def: rf.def, hp: rd.hp };
-const zoe = towers[0].diffs.hard, ztgt = { types_en: zoe.forms[0].types_en, def: zoe.forms[0].def, hp: zoe.hp };
+const tgt = { types_en: rf.types_en, def: rf.def, hp: rd.hp, resist: raid.resist };
+const zoe = towers[0].diffs.hard, ztgt = { types_en: zoe.forms[0].types_en, def: zoe.forms[0].def, hp: zoe.hp, resist: towers[0].resist };
 // 6a. 同じ個体で、ソウル20段階は0段階より速い(あるいは同じ時間以内に倒せる)。未登録(null)は0段階と同じ
 const mk = (uid, soul) => ({ uid, dexId: 7, lv: 50, star: 0, iv: 50, soul, passives: [], activeSkills: [], nickname: "" });
 const one = soul => E.towerSearch([mk("a", soul)], ztgt, {})[0].res;

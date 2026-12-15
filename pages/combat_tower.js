@@ -116,10 +116,10 @@ function twPalIcon(pal){ return pal.icon ? `<img src="${pal.icon}" alt="">` : ""
 function twActions(r){
   const kinds = new Set(r.slots.map(s => s.kind).concat(r.own.map(o => o.kind)));
   const steps = [];
-  if(kinds.has("poison")) steps.push("毒矢を当てて毒にする");
-  if(kinds.has("burn")) steps.push("火矢を当てて炎上させる");
+  if(kinds.has("poison")) steps.push("毒矢を当てて毒にする(17秒で切れる。かけ直すたびに要る矢が増える)");
+  if(kinds.has("burn")) steps.push("火矢を当てて炎上させる(15秒で切れる。かけ直すたびに要る矢が増える)");
   if(kinds.has("stack")) steps.push("銃を当て続ける(5秒当てないと減る)");
-  if(r.ult) steps.push("たまったらパートナースキル");
+  if(r.ult || kinds.has("selfAtk")) steps.push("たまったらパートナースキル");
   return steps;
 }
 
@@ -139,7 +139,7 @@ function twVerdict(r, boss){
 }
 function twTimeText(r, ctx){
   const mult = ctx.hpMult !== 1 ? `<small>ボスHP ×${ctx.hpMult}</small>` : "";
-  return `<div class="tw-time">${r.res.killed ? `計算上 約${Math.round(r.res.t)}秒` : "計算上 600秒では届かない"}${mult}</div>`;
+  return `<div class="tw-time">${r.res.killed ? `理論値 約${Math.round(r.res.t)}秒` : "計算上 600秒では届かない"}${mult}</div>`;
 }
 
 function twCard(r, i, ctx){
@@ -237,7 +237,7 @@ function twCompute(){
   msg.innerHTML = notes.length ? `<div class="tw-msg">${notes.join("<br>")}</div>` : "";
   const hpMult = boss.kind === "tower" ? TOWER_TEAM_DATA.hpMult[twState.players] : 1;
   const hp = Math.round(diff.hp * hpMult);
-  const target = { types_en: form.types_en, def: form.def, hp };
+  const target = { types_en: form.types_en, def: form.def, hp, resist: boss.resist };
   const t0 = performance.now();
   const results = towerSearch(cands, target, { players: twState.players, baseCount: raid ? twState.base : 0 });
   const ms = Math.round(performance.now() - t0);

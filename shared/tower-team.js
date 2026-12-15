@@ -4,7 +4,9 @@
 //
 // 計算の前提(画面の注記と同じ):
 //  - 技は3秒ごとに1回、待ち時間が明けた中で一番痛い物を撃つ。当たらない・避けられる分は入れていない
-//  - 攻撃%は全部足し算(パッシブ + 属性の攻撃強化 + 吸血 + 弾丸スタック)
+//  - 攻撃%は全部足し算(パッシブ + 属性の攻撃強化 + 吸血 + 弾丸スタック + 時間制の自己強化)。自己強化も生データではパッシブと同じ ShotAttack
+//  - 時間制の自己強化(テラナイトなど)は切れてから待ち時間が進むとする(発動直後から進むかは未確認。遅い方で計算)
+//  - 炎上・毒・弾丸スタックはプレイヤー1人が矢と銃を持ち替えて出す(towerPlayer)。全部当たる前提
 //  - 支援の効果は火力役にだけ効く(他の手持ちの火力は数えない)。拠点パルには効かない
 //    (説明文は「手持ちにいる間、プレイヤーとパルが…」。出しているパルには効くが、拠点パルに届くかは未確認なので入れない)
 //  - ソウル強化は個体ごとの攻撃の段階(0〜20、1段階+3%)。未登録(soul=null)は0%
@@ -13,6 +15,11 @@ const TOWER_INTERVAL = 3;      // 秒。1回撃つ間隔
 const TOWER_LIMIT = 600;       // 秒。塔の制限時間(BossInfoMap の BattleTimeLimit 全部600)
 const TOWER_STACK_PER_SEC = 3; // ボルゼクスの弾丸スタックは1秒に3発当てる想定
 const TOWER_STACK_MAX = 30;
+const TOWER_STACK_HOLD = 5;    // 秒。最後に当ててからこれだけ経つと、毎秒3スタックずつ減る(銃のリロードはこれより短いので減らない)
+const TOWER_BURN_SEC = 15, TOWER_POISON_SEC = 17; // 続く時間。wiki.gg Status Effects / allthings.how(2026-12-16確認)
+// shortcut: 矢1本で1回目が付き、1本に2秒(装填・持ち替え込み)と仮定。蓄積値と装填時間が公開データに無いため。分かったら差し替える
+const TOWER_ARROW_SEC = 2;
+const TOWER_ARROW_MAX = 4;     // かけ直しに要る矢がこれを超えたら、矢をやめて銃だけにする
 // shortcut: 上位40体・技9個までに絞る。手持ちが数千体でも1〜2秒で返すため。精度が足りなければここを増やす
 const TOWER_SCREEN_TOP = 40;
 const TOWER_MOVE_POOL = 9;
@@ -95,7 +102,7 @@ function towerPrep(cand){
   };
   pal.skills.forEach(s => { if(s.level == null || s.level <= cand.lv) add(s); });
   cand.activeSkills.forEach(a => add(_towerSkillByAsset.get(a)));
-  const ult = TOWER_TEAM_DATA.ultimates[pal.dex_id];
+  const ult = TOWER_TEAM_DATA.ultimates[pal.dex_id], buff = TOWER_TEAM_DATA.selfBuffs[pal.dex_id];
   return {
     cand, pal, lv: cand.lv,
     atk: computeStat(pal.stats.shot_attack, 100, 0.075, cand.lv, cand.iv, cand.star * 5, (cand.soul || 0) * TOWER_SOUL_PCT),
@@ -103,6 +110,7 @@ function towerPrep(cand){
     boost: el => sum("ElementBoost_" + el),
     moves, ult: ult ? { ...ult, power: ult.power * ult.mult[cand.star] } : null,
     ownSupport: TOWER_TEAM_DATA.supports[pal.dex_id] || null,
+    selfBuff: buff ? { kind: "selfAtk", value: buff.values[cand.star], time: buff.time, cooldown: buff.cooldown } : null,
   };
 }
 
@@ -125,7 +133,7 @@ function towerUnits(prep, target, eff){
     const dmg = palDamage({
       lv: prep.lv, atk: prep.atk, def: target.def, power,
       stab: prep.pal.types_en.includes(m.element), elemPct: prep.boost(m.element),
-      typeMult: tm * weak * (1 + eff.burn / 100) * (1 + eff.poison / 100),
+      typeMult: tm * weak,
     });
     return { m, dmg, cd };
   };
@@ -134,10 +142,50 @@ function towerUnits(prep, target, eff){
   return { moves, ult };
 }
 
-// 攻撃%の倍率を tick ごとに(スタックだけ時間で伸びる)
-function towerFactors(prep, eff, ticks){
+// 炎属性・水属性のボスは炎上しない
+function towerBurnImmune(target){ return target.types_en.some(t => t === "Fire" || t === "Water"); }
+
+// プレイヤー1人の動きを1秒刻みで追う: 切れている毒・炎上を矢で付け、残りの時間は銃を当てる。
+// 付けるたびに要る矢が (1+resist) 倍になる。戻り値は tick ごとの {burn, poison(付いているか), stack(溜まった数)}
+const _towerPlayerMemo = new Map();
+function towerPlayer(eff, resist, ticks){
+  const key = [eff.burn > 0, eff.poison > 0, eff.stack > 0, resist, ticks].join();
+  if(_towerPlayerMemo.has(key)) return _towerPlayerMemo.get(key);
+  const out = { burn: new Uint8Array(ticks), poison: new Uint8Array(ticks), stack: new Float64Array(ticks) };
+  const ail = [["poison", TOWER_POISON_SEC], ["burn", TOWER_BURN_SEC]].filter(([k]) => eff[k] > 0)
+    .map(([k, sec]) => ({ k, sec, until: 0, need: 1, got: 0 }));
+  let stack = 0, lastHit = 0, cur = null, busy = 0;
+  for(let t = 0; t < ticks * TOWER_INTERVAL; t++){
+    if(t % TOWER_INTERVAL === 0){
+      const k = t / TOWER_INTERVAL;
+      ail.forEach(a => { out[a.k][k] = a.until > t ? 1 : 0; });
+      out.stack[k] = stack;
+    }
+    if(!cur){ cur = ail.find(a => a.until <= t && a.need <= TOWER_ARROW_MAX) || null; busy = TOWER_ARROW_SEC; }
+    if(cur){
+      if(--busy === 0){
+        if(++cur.got >= cur.need){ cur.until = t + 1 + cur.sec; cur.got = 0; cur.need *= 1 + resist; }
+        cur = null;
+      }
+      if(t - lastHit >= TOWER_STACK_HOLD) stack = Math.max(0, stack - 3);
+    } else if(eff.stack > 0){
+      stack = Math.min(TOWER_STACK_MAX, stack + TOWER_STACK_PER_SEC);
+      lastHit = t;
+    }
+  }
+  _towerPlayerMemo.set(key, out);
+  return out;
+}
+
+// 時間で変わる倍率(攻撃%・炎上・毒)を tick ごとに。partner=false は拠点パル(パートナースキルを撃てない)
+function towerFactors(prep, eff, ticks, target, partner = true){
   const f = new Float64Array(ticks), base = prep.generic + eff.elemAtk + eff.drain;
-  for(let k = 0; k < ticks; k++) f[k] = 1 + (base + eff.stack * Math.min(TOWER_STACK_MAX, Math.floor(TOWER_STACK_PER_SEC * k * TOWER_INTERVAL))) / 100;
+  const pl = towerPlayer(eff, target.resist, ticks), sb = partner ? prep.selfBuff : null;
+  const cycle = sb ? sb.time + sb.cooldown * (1 - eff.partnerCt / 100) : 0;
+  for(let k = 0; k < ticks; k++){
+    const self = sb && (k * TOWER_INTERVAL) % cycle < sb.time ? sb.value : 0;
+    f[k] = (1 + (base + self + eff.stack * pl.stack[k]) / 100) * (pl.burn[k] ? 1 + eff.burn / 100 : 1) * (pl.poison[k] ? 1 + eff.poison / 100 : 1);
+  }
   return f;
 }
 
@@ -192,7 +240,7 @@ function towerScore(r){ return r.killed ? 2 - r.t / TOWER_LIMIT : r.frac; }
 // 支援なしの600秒の総ダメージ(順位付け用)と、その時の最良の3つ組
 function towerScreen(prep, target, ticks){
   const units = towerUnits(prep, target, towerEffects([]));
-  const f = towerFactors(prep, towerEffects([]), ticks);
+  const f = towerFactors(prep, towerEffects([]), ticks, target);
   return towerBestTriple(units, f, Infinity, ticks, 1, null);
 }
 
@@ -201,6 +249,7 @@ function towerSupportText(s){
   return ({
     elemAtk: `${el}属性のパルの攻撃 +${s.value}%`,
     weakness: `${el}属性で弱点を突くと +${s.value}%`,
+    selfAtk: `発動から${s.time}秒間、自分の攻撃 +${s.value}%`,
     burn: `炎上中の相手に +${s.value}%`,
     poison: `毒状態の相手に +${s.value}%`,
     stack: `弾丸を当てるたび攻撃 +${s.value}%(最大${TOWER_STACK_MAX}回)`,
@@ -209,7 +258,7 @@ function towerSupportText(s){
   })[s.kind];
 }
 
-// 手持ち → 上位5件。target = {types_en, def, hp, name...}。
+// 手持ち → 上位5件。target = {types_en, def, hp, resist(状態異常の耐性の上がり方), name...}。
 // opt = {players(与ダメージの倍率), baseCount(拠点パルの数。レイドだけ), limit}。ソウル強化は個体(cand.soul)ごと
 function towerSearch(cands, target, opt){
   const mul = opt.players || 1, baseCount = opt.baseCount || 0;
@@ -244,7 +293,7 @@ function towerSearch(cands, target, opt){
     if(!s){
       const u = towerUnits(p, target, towerEffects([]));
       // hp は有限の大きな値(Infinity だと割合が全部0になり、技の組を比べられない)
-      s = towerBestTriple({ moves: u.moves, ult: null }, towerFactors(p, towerEffects([]), ticks), 1e15, ticks, 1, null);
+      s = towerBestTriple({ moves: u.moves, ult: null }, towerFactors(p, towerEffects([]), ticks, target, false), 1e15, ticks, 1, null);
       baseMemo.set(key, s);
     }
     return { p, total: s.res.total, triple: s.triple };
@@ -258,7 +307,7 @@ function towerSearch(cands, target, opt){
       const mv = s.triple.map(i => units.moves[i]);
       const r = new Float64Array(ticks);
       mv.forEach((m, i) => { _tsDm[i] = m.dmg; _tsCd[i] = m.cd; });
-      towerSim(_tsDm, _tsCd, mv.length, towerFactors(s.p, towerEffects([]), ticks), Infinity, ticks, 1, null, r);
+      towerSim(_tsDm, _tsCd, mv.length, towerFactors(s.p, towerEffects([]), ticks, target, false), Infinity, ticks, 1, null, r);
       pals.push({ cand: s.p.cand, pal: s.p.pal, moves: mv.map(m => m.m), rec: r }); rec.push(r);
     }
     const extra = new Float64Array(ticks);
@@ -277,7 +326,8 @@ function towerSearch(cands, target, opt){
     const put = (cand, sp, own) => {
       if(sp.kind === "elemAtk" && !ts.includes(sp.element)) return;
       if(sp.kind === "weakness" && !(usableEls.has(sp.element) && towerTypeMult(sp.element, target.types_en) > 1)) return;
-      if(sp.kind === "partnerCt" && (!prep.ult || own)) return;
+      if(sp.kind === "partnerCt" && (!(prep.ult || prep.selfBuff) || own)) return;
+      if(sp.kind === "burn" && towerBurnImmune(target)) return;
       const key = sp.kind + ":" + (sp.element || "");
       const value = sp.values[cand.star];
       const cur = keys.get(key);
@@ -298,7 +348,7 @@ function towerSearch(cands, target, opt){
     subsets.forEach(sub => {
       const eff = towerEffects(free.concat(sub));
       const units = towerUnits(prep, target, eff);
-      const r = towerBestTriple(units, towerFactors(prep, eff, ticks), target.hp, ticks, mul, baseMain.extra);
+      const r = towerBestTriple(units, towerFactors(prep, eff, ticks, target), target.hp, ticks, mul, baseMain.extra);
       if(!best || towerScore(r.res) > towerScore(best.r.res)) best = { r, sub, units };
     });
     // 最良の編成では、使った個体を拠点パルから外して数え直す
@@ -306,7 +356,7 @@ function towerSearch(cands, target, opt){
     const base = baseCount ? baseOf(used) : baseMain;
     const eff = towerEffects(free.concat(best.sub));
     const units = towerUnits(prep, target, eff);
-    const f = towerFactors(prep, eff, ticks);
+    const f = towerFactors(prep, eff, ticks, target);
     const fin = towerBestTriple(units, f, target.hp, ticks, mul, base.extra);
     // 全体のダメージに占める割合: 倒すまで(届かなければ制限時間まで)の、手持ちと拠点パルそれぞれの合計
     const kt = fin.res.killed ? Math.round(fin.res.t / TOWER_INTERVAL) : ticks;
@@ -318,7 +368,7 @@ function towerSearch(cands, target, opt){
       cand: prep.cand, pal: prep.pal, res: fin.res, score: towerScore(fin.res),
       moves: fin.triple.map(i => units.moves[i].m), ult: units.ult ? units.ult.m : null,
       slots: best.sub.map(k => ({ cand: k.cand, pal: towerPal(k.cand.dexId), kind: k.kind, element: k.element, value: k.value })),
-      own: free.map(k => ({ kind: k.kind, element: k.element, value: k.value })),
+      own: free.map(k => ({ kind: k.kind, element: k.element, value: k.value })).concat(prep.selfBuff || []),
       mainShare: shares[0] / grand,
       base: base.pals.map((b, i) => ({ cand: b.cand, pal: b.pal, moves: b.moves, share: shares[i + 1] / grand })),
     });
