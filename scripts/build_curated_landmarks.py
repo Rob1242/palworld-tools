@@ -11,6 +11,8 @@ from js_data_writer import write_js_consts
 #   ny = -6.94723059e-07 * rawX + 0.308358181
 # (X/Yが入れ替わって見えるのはマップが回転して定義されているため。生データそのままの
 # X→nx, Y→nyという素朴な対応関係ではない点に注意。実測フィットなので信頼できる)
+# 2026-12-15: 1.1の生データ(配置)と突き合わせ、rawの方を直した。懸賞金対象の完全な重複33件を削除、
+# SkyIslandの遭遇イベント1件の位置を修正、世界樹の遭遇イベント9件(region: "worldtree")を追加。
 SRC_PATH = "game_data/curated_landmarks_raw.json"
 OUT_PATH = "game_data/curated_landmarks_data.js"
 

@@ -7,7 +7,7 @@ from js_data_writer import write_js_consts
 #
 # 出現マップ統合作業の一環。paldb.ccの本島マップデータ(map_data_ja.js、
 # build_curated_landmarks.pyと同じ出典)から type="Wandering Merchant"/
-# "Black Marketeer" の15件を抽出する。本島限定(世界樹エリアに該当データなし)。
+# "Pal Merchant"/"Black Marketeer" の18件を抽出する。本島限定(世界樹エリアに該当データなし)。
 #
 # パルワールド配合・攻略ラボの商人マップは36件とより多いが、生のワールド座標を
 # 保持しておらず(そのサイト自身の地図画像のピクセル座標のみ)、自サイトの地図
@@ -24,7 +24,7 @@ MAIN_NX_C = 0.510293691
 MAIN_NY_X = -6.94723059e-07
 MAIN_NY_C = 0.308358181
 
-MERCHANT_TYPES = {"Wandering Merchant", "Black Marketeer"}
+MERCHANT_TYPES = {"Wandering Merchant", "Pal Merchant", "Black Marketeer"}
 
 
 def fetch_text(url):
@@ -60,7 +60,7 @@ def normalize_main(raw_x, raw_y):
 def main():
     print("map_data_ja.js 取得中...")
     fixed_dungeon = extract_fixed_dungeon(fetch_text(MAP_DATA_URL))
-    merchants = [d for d in fixed_dungeon if d["type"] in MERCHANT_TYPES]
+    merchants = [d for d in fixed_dungeon if d["type"] in MERCHANT_TYPES and d.get("id")]  # id無し=遭遇イベントで出る闇商人(定位置ではない)
     print(f"商人抽出数: {len(merchants)}")
 
     out = []

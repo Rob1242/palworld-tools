@@ -928,270 +928,6 @@
   "asset": null
  },
  {
-  "type": "Bounty",
-  "name": "承認欲求モンスター 賞金首 ダズル",
-  "x": 0.3512,
-  "y": 0.80303,
-  "lv": 56,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "食い逃げ常習犯 賞金首 スクート",
-  "x": 0.61316,
-  "y": 0.54156,
-  "lv": 10,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "パワハラ常習犯 賞金首 ウィップ",
-  "x": 0.72129,
-  "y": 0.27646,
-  "lv": 40,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "隙あらば自分語り 賞金首 エゴ",
-  "x": 0.61584,
-  "y": 0.42241,
-  "lv": 23,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "チョンボマスター 賞金首 ファンブル",
-  "x": 0.67115,
-  "y": 0.39494,
-  "lv": 28,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "押し入り強盗 賞金首 ラム",
-  "x": 0.22666,
-  "y": 0.77156,
-  "lv": 59,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "馬泥棒 賞金首 ビリー",
-  "x": 0.27668,
-  "y": 0.68269,
-  "lv": 57,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "暴力的愛護 賞金首 ブリック",
-  "x": 0.64359,
-  "y": 0.36366,
-  "lv": 30,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "トリガーハッピー 賞金首 クリント",
-  "x": 0.50452,
-  "y": 0.29318,
-  "lv": 49,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "牛泥棒 賞金首 ラッソ",
-  "x": 0.59822,
-  "y": 0.45919,
-  "lv": 21,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "借りパク常習犯 賞金首 ピンチ",
-  "x": 0.24721,
-  "y": 0.78531,
-  "lv": 57,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "バウンティハンターハンター 賞金首 タンコ",
-  "x": 0.61906,
-  "y": 0.51744,
-  "lv": 15,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "お団子泥棒 賞金首 ニンブル",
-  "x": 0.45335,
-  "y": 0.36101,
-  "lv": 52,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "中抜き常習犯 賞金首 スキム",
-  "x": 0.59084,
-  "y": 0.34834,
-  "lv": 42,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "脱獄のプロ 賞金首 ファントム",
-  "x": 0.78872,
-  "y": 0.35187,
-  "lv": 36,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "ネタバレ常習犯 賞金首 ウィスパー",
-  "x": 0.7507,
-  "y": 0.20615,
-  "lv": 37,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "黒魔術愛好家 賞金首 シャドウ",
-  "x": 0.48234,
-  "y": 0.53879,
-  "lv": 41,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "辻斬り 賞金首 アーチン",
-  "x": 0.40555,
-  "y": 0.32097,
-  "lv": 53,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "初心者狩り 賞金首 ホーク",
-  "x": 0.63602,
-  "y": 0.5579,
-  "lv": 12,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "双子の爆弾魔 賞金首 ダイナ",
-  "x": 0.73046,
-  "y": 0.3963,
-  "lv": 26,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "歩きタバコ 賞金首 ダート",
-  "x": 0.7024,
-  "y": 0.46406,
-  "lv": 23,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "善良な無免許医師 賞金首 クイル",
-  "x": 0.55763,
-  "y": 0.2409,
-  "lv": 43,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "当たり屋 賞金首 クラッシュ",
-  "x": 0.52747,
-  "y": 0.5928,
-  "lv": 15,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "放火魔 賞金首 フレア",
-  "x": 0.45446,
-  "y": 0.63533,
-  "lv": 38,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "パイナップルピザ愛好家 賞金首 アロハ",
-  "x": 0.43155,
-  "y": 0.4693,
-  "lv": 39,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "二十股 賞金首 サイレン",
-  "x": 0.53502,
-  "y": 0.51993,
-  "lv": 16,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "偽造貨幣鋳造人 賞金首 ミミック",
-  "x": 0.24066,
-  "y": 0.9387,
-  "lv": 57,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "双子の爆弾魔 賞金首 マイト",
-  "x": 0.73034,
-  "y": 0.39503,
-  "lv": 26,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "食人鬼 賞金首 ナア",
-  "x": 0.38461,
-  "y": 0.71421,
-  "lv": 57,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "圧迫面接官 賞金首 グリル",
-  "x": 0.53535,
-  "y": 0.47672,
-  "lv": 20,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "人間コレクター 賞金首 キャッシュ",
-  "x": 0.17926,
-  "y": 0.86782,
-  "lv": 58,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "人さらい 賞金首 ウィスク",
-  "x": 0.61669,
-  "y": 0.30126,
-  "lv": 45,
-  "asset": null
- },
- {
-  "type": "Bounty",
-  "name": "地面師 賞金首 ジェイド",
-  "x": 0.51711,
-  "y": 0.43159,
-  "lv": 19,
-  "asset": null
- },
- {
   "type": "NPC",
   "name": "承認欲求モンスター 賞金首 ダズル",
   "x": 0.3512,
@@ -5922,8 +5658,8 @@
  {
   "type": "Incident",
   "name": "IncidentSpawner_SkyIsland_A",
-  "x": 0.52867,
-  "y": 0.88639,
+  "x": 0.48101,
+  "y": 0.83381,
   "lv": null,
   "asset": "IncidentSpawner_SkyIsland_A"
  },
@@ -7118,5 +6854,86 @@
   "y": 0.86889,
   "lv": null,
   "asset": "Ancient_Ruin"
+ },
+ {
+  "type": "Incident",
+  "name": "IncidentSpawner",
+  "x": 0.7994,
+  "y": 0.55982,
+  "lv": null,
+  "asset": "IncidentSpawner",
+  "region": "worldtree"
+ },
+ {
+  "type": "Incident",
+  "name": "IncidentSpawner",
+  "x": 0.30153,
+  "y": 0.51995,
+  "lv": null,
+  "asset": "IncidentSpawner",
+  "region": "worldtree"
+ },
+ {
+  "type": "Incident",
+  "name": "IncidentSpawner",
+  "x": 0.39459,
+  "y": 0.50171,
+  "lv": null,
+  "asset": "IncidentSpawner",
+  "region": "worldtree"
+ },
+ {
+  "type": "Incident",
+  "name": "IncidentSpawner",
+  "x": 0.27287,
+  "y": 0.408,
+  "lv": null,
+  "asset": "IncidentSpawner",
+  "region": "worldtree"
+ },
+ {
+  "type": "Incident",
+  "name": "IncidentSpawner",
+  "x": 0.269,
+  "y": 0.63179,
+  "lv": null,
+  "asset": "IncidentSpawner",
+  "region": "worldtree"
+ },
+ {
+  "type": "Incident",
+  "name": "IncidentSpawner",
+  "x": 0.24177,
+  "y": 0.71218,
+  "lv": null,
+  "asset": "IncidentSpawner",
+  "region": "worldtree"
+ },
+ {
+  "type": "Incident",
+  "name": "IncidentSpawner",
+  "x": 0.63024,
+  "y": 0.21321,
+  "lv": null,
+  "asset": "IncidentSpawner",
+  "region": "worldtree"
+ },
+ {
+  "type": "Incident",
+  "name": "IncidentSpawner",
+  "x": 0.59048,
+  "y": 0.60009,
+  "lv": null,
+  "asset": "IncidentSpawner",
+  "region": "worldtree"
+ },
+ {
+  "type": "Incident",
+  "name": "IncidentSpawner",
+  "x": 0.80582,
+  "y": 0.29488,
+  "lv": null,
+  "asset": "IncidentSpawner",
+  "region": "worldtree"
  }
 ]

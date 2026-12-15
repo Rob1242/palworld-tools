@@ -16,12 +16,20 @@
     "y": 0.43417
   },
   {
+    "id": "DarkTrader03",
+    "name": "闇商人",
+    "level": 54,
+    "region": "palpagos",
+    "x": 0.78629,
+    "y": 0.28834
+  },
+  {
     "id": "SalesPerson",
     "name": "放浪商人",
     "level": 22,
     "region": "palpagos",
     "x": 0.55979,
-    "y": 0.58604
+    "y": 0.58603
   },
   {
     "id": "PalDealer",
@@ -72,6 +80,14 @@
     "y": 0.63292
   },
   {
+    "id": "PalDealer_Volcano",
+    "name": "パル商人",
+    "level": 27,
+    "region": "palpagos",
+    "x": 0.46821,
+    "y": 0.6343
+  },
+  {
     "id": "DarkTrader",
     "name": "闇商人",
     "level": 43,
@@ -86,6 +102,14 @@
     "region": "palpagos",
     "x": 0.7285,
     "y": 0.27906
+  },
+  {
+    "id": "PalDealer_Desert",
+    "name": "パル商人",
+    "level": 43,
+    "region": "palpagos",
+    "x": 0.72819,
+    "y": 0.28026
   },
   {
     "id": "SalesPerson_Desert2",

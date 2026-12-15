@@ -42,6 +42,10 @@ TREE_WORLD_MIN_X, TREE_WORLD_MAX_X = 347351.5, 689148.5
 TREE_WORLD_MIN_Y, TREE_WORLD_MAX_Y = -818197, -476400
 
 
+# idは利用者のチェック記録の鍵。出典が位置を直した像は、前のidのまま残す(2026-12-15)
+KEEP_IDS = {"Carbunclo|-115332|254418": "Carbunclo|-116368|236065"}
+
+
 def fetch_text(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=30) as resp:
@@ -112,7 +116,7 @@ def main():
 
         point_id = f"{asset}|{round(raw_x)}|{round(raw_y)}"
         points.append({
-            "id": point_id, "type": asset, "region": region,
+            "id": KEEP_IDS.get(point_id, point_id), "type": asset, "region": region,
             "x": round(nx, 5), "y": round(ny, 5),
         })
         if asset not in type_meta:

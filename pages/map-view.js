@@ -144,7 +144,7 @@ const curatedState = { active: new Set() };
 // より詳しいFIELD_BOSS_DATA(二つ名・レベル・世界樹エリア9体を含む計92件)を使う。
 // 塔ボス・商人・ファストトラベルは新規レイヤーとしてここに合流させる(2026-07-27)。
 const EXTRA_CURATED_DATA = [
-  ...CURATED_LANDMARKS_DATA.filter(p => p.type !== "Alpha Pal").map(p => ({ ...p, region: "palpagos" })),
+  ...CURATED_LANDMARKS_DATA.filter(p => p.type !== "Alpha Pal").map(p => ({ region: "palpagos", ...p })),
   ...FIELD_BOSS_DATA.map(b => ({
     type: "Alpha Pal", name: b.title_jp ? `${b.title_jp} ${b.jp_name}` : b.jp_name,
     x: b.x, y: b.y, lv: b.level, region: b.region,
