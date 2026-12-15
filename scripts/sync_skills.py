@@ -145,6 +145,8 @@ def sync_waza():
             s["name"] = n
     for a, d in det.data.items():
         n = name_ja.get("action_skill_" + a.lower())
+        if not usable(n) and a.lower().endswith("_partnerskill"):  # パートナースキルの攻撃は、そのパートナースキルの名前で出る(PoseidonOrca_PartnerSkill → 大海の覇者)
+            n = name_ja.get("partnerskill_" + a.lower().removesuffix("_partnerskill"))
         if d["jp_name"] == a and usable(n) and n != a:
             chg("skill", a, n, "jp_name", d["jp_name"], n)
             d["jp_name"] = n

@@ -115,7 +115,7 @@
 
 流す順(`PYTHONHASHSEED=0` を付けると並びが揺れない。2周して変更0になる):
 1. `sync_pals.py` → `sync_items.py` → `sync_skills.py`(生の表に合わせる)
-2. `update_all.py --apply` の中の `rebuild()`(`build_*.py` を正しい順で流す)→ `build_drop_icons` → `build_palbox_data` → `build_skill_names_data` → `build_passives_guide` → `build_combat_data` → `build_reference_data`(早見表。パートナースキルの文から抜く)→ `build_gem_routes`(輝石の周回。約2分)
+2. `update_all.py --apply` の中の `rebuild()`(`build_*.py` を正しい順で流す)→ `build_drop_icons` → `build_palbox_data` → `build_skill_names_data` → `build_passives_guide` → `build_combat_data` → `build_tower_team_data`(塔ボス編成の支援・ボス。`palworld_combat_data.json` と `boss_reward_data.js` を読む)→ `node scripts/build_boss_team_examples.mjs`(ボス攻略の計算例。`shared/tower-team.js` と上のデータを読む。式を直したら必ず流す。確かめは `node scripts/check_tower_team.mjs`)→ `build_reference_data`(早見表。パートナースキルの文から抜く)→ `build_gem_routes`(輝石の周回。約2分)
 3. `sync_items.py --post` → `sync_skills.py --post`(ドロップ・固有パッシブ。`build_paldb_extra` / `build_item_obtain_data` / `build_item_stats_extra` を流した後は必ず)
 4. `build_pal_pages.py` → `build_sitemap.py` → `version_game_data.py`(game_data の ?v=。忘れると再訪者に古いデータが出る)→ `bump_cache_version.py <日付a>` → `inject_data_version.py`
 

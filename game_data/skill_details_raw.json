@@ -3259,7 +3259,7 @@
  },
  "BlueThunderHorse_PartnerSkill": {
   "asset": "BlueThunderHorse_PartnerSkill",
-  "jp_name": "BlueThunderHorse_PartnerSkill",
+  "jp_name": "プラズマダッシュ",
   "element": "雷",
   "cooltime": "55",
   "power": "30",
@@ -3295,7 +3295,7 @@
  },
  "PoseidonOrca_PartnerSkill": {
   "asset": "PoseidonOrca_PartnerSkill",
-  "jp_name": "PoseidonOrca_PartnerSkill",
+  "jp_name": "大海の覇者",
   "element": "水",
   "cooltime": "55",
   "power": "60",
@@ -3385,7 +3385,7 @@
  },
  "GrassGolem_PartnerSkill": {
   "asset": "GrassGolem_PartnerSkill",
-  "jp_name": "GrassGolem_PartnerSkill",
+  "jp_name": "フォレストレーザー",
   "element": "草",
   "cooltime": "0",
   "power": "1",
@@ -3439,7 +3439,7 @@
  },
  "GrassGolem_Dark_PartnerSkill": {
   "asset": "GrassGolem_Dark_PartnerSkill",
-  "jp_name": "GrassGolem_Dark_PartnerSkill",
+  "jp_name": "コラプションレーザー",
   "element": "闇",
   "cooltime": "0",
   "power": "1",

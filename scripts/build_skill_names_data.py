@@ -14,7 +14,10 @@ learnset_data.js 本体は「そのパルが覚える技」を出す詳細画面
 ■ learnset_data.js を作り直したら、ここも回すこと
 """
 import json
+import re
 from pathlib import Path
+
+import game_tables as G
 
 from js_data_writer import write_js_consts
 
@@ -31,6 +34,18 @@ def main():
     for arr in data.values():
         for e in arr:
             names.setdefault(e["asset"], e.get("jp_name"))
+
+    # 習得技に無い技(セーブにだけ出る技)も、ゲーム内の日本語名があれば入れる。日本語名が無い技は入れない(画面では「不明な技」になる)
+    jp_char = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
+    ja = G.text("DT_SkillNameText_Common")
+    for s in json.load(open(ROOT / "game_data" / "skills.json", encoding="utf-8"))["skills"]:
+        a = s["asset"]
+        n = ja.get("action_skill_" + a.lower())
+        if not jp_char.search(n or "") and a.lower().endswith("_partnerskill"):
+            n = ja.get("partnerskill_" + a.lower().removesuffix("_partnerskill"))
+        if a not in names and jp_char.search(n or ""):
+            names[a] = n
+    names = {a: n for a, n in names.items() if jp_char.search(n or "")}
 
     write_js_consts(OUT, [("SKILL_NAMES_DATA", names)])
     print(f"技 {len(names)}件")

@@ -53,6 +53,27 @@ function rewardBox(key){
     </div>`).join("");
 }
 
+
+// ---- 手持ちで編成を計算(palworld_combat.html)へのつながり ----
+// 計算例は scripts/build_boss_team_examples.mjs が画面と同じ計算で作る(game_data/boss_team_examples.js)
+function teamCalcBlock(id){
+  const ex = (typeof BOSS_TEAM_EXAMPLES !== "undefined") ? BOSS_TEAM_EXAMPLES[id] : null;
+  const diff = ex ? ex.diff : "normal";
+  const button = `<a class="calc-link" href="palworld_combat.html#boss=${id}&diff=${diff}">自分の手持ちで編成を計算</a>`;
+  if(!ex) return `<div class="subhead">手持ちで計算</div><p class="section-lead">${button}</p>`;
+  const diffLabel = ex.diff === "hard" ? (id.startsWith("raid-") ? "極" : "ハード") : "通常";
+  const forms = ex.forms.map((f, fi) => `
+    ${ex.forms.length > 1 ? `<div class="archetype-note"><b>第${fi + 1}形態(${f.types_en.map(t => ELEMENT_JP[t] || t).join("・") || "属性なし"})</b></div>` : ""}
+    ${f.results.map((r, i) => `
+      <div class="archetype-note">${i + 1}. <img src="${r.icon}" alt="" style="width:20px;height:20px;vertical-align:middle;"> <b>${r.name}</b>
+        + ${r.supports.map(s => s.name).join("・") || "支援なし"}
+        → ${r.killed ? `約${r.seconds}秒` : `600秒で約${r.frac}%`}${r.base.length ? `<br>拠点パル: ${r.base.join("、")}` : ""}</div>`).join("")}`).join("");
+  return `<div class="subhead">手持ちで計算</div><p class="section-lead">${button}</p>
+    <div class="archetype-box"><div class="archetype-title">最大育成での計算例(ソロ・${diffLabel})</div>${forms}
+      <div class="archetype-note">計算上の目安で、実戦では未検証です。全種Lv80・★4・個体値100・魂60%で計算しています。${ex.rough ? "ムーンロードは手・頭・本体のHPの合計で、目安が粗いです。" : ""}</div></div>`;
+}
+const ELEMENT_JP = { Fire:"炎", Water:"水", Electricity:"雷", Earth:"地", Leaf:"草", Ice:"氷", Dragon:"竜", Dark:"闇", Normal:"無" };
+
 // ---- 塔ボス(全10体、ストーリー進行の勢力リーダー戦) ----
 const TOWER_BOSSES = [
   { order:1, names:"ゾーイ＆エレパンダ", tower:"レイン密猟団の塔", coord:"111,-431",
@@ -233,6 +254,7 @@ function renderTowerBosses(){
         ${b.strategy ? `<p class="section-lead">${b.strategy}</p>` : ""}
         <div class="subhead">推奨パル編成</div>
         ${teams}${extraTeam}
+        ${b.order <= 8 ? teamCalcBlock("tower-" + b.order) : ""}
         ${rewardBox("tower-" + b.order)}
         ${b.note ? `<p class="section-lead" style="margin-top:10px;">${b.note}</p>` : ""}
       </div>
@@ -316,12 +338,14 @@ function renderRaidBosses(){
             ${a.note ? `<div class="archetype-note">${a.note}</div>` : ""}
           </div>
         `).join("")}
+        ${teamCalcBlock("raid-" + b.id)}
         ${rewardBox("raid-" + b.id)}
       </div>
     </div>
   `).join("");
   document.getElementById("moonlordLevel").textContent = rewardLevels("raid-moonlord");
   document.getElementById("moonlordRewards").innerHTML = rewardBox("raid-moonlord");
+  document.getElementById("moonlordCalc").innerHTML = teamCalcBlock("raid-moonlord");
 }
 
 // ---- フィールドボス(アルファ個体、全92体) ----

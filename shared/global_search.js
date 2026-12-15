@@ -16,7 +16,7 @@
     // 軽量版(55KB)を読む。検索を1回使うだけで3MB以上落ちてくるのを避けるため(2026-08)。
     "game_data/breeding_pals_data.js?v=993b0348",
     "game_data/missions_data.js?v=a8934013",
-    "game_data/skills_page_data.js?v=25a8c119",
+    "game_data/skills_page_data.js?v=389fbe06",
     "game_data/passives_page_data.js?v=df9dcc1a",
   ];
 

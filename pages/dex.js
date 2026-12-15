@@ -255,10 +255,10 @@ async function openDetail(id){
   const skillsHtml = (learnset && learnset.length) ? `<div class="section">
     <h2>習得スキル</h2>
     <div class="drop-list">
-      ${learnset.slice().sort((a,b)=>a.level-b.level).map(s => `<div class="drop-item" title="${s.effect_jp || ''}">
+      ${learnset.filter(s => s.jp_name).sort((a,b)=>a.level-b.level).map(s => `<div class="drop-item" title="${s.effect_jp || ''}">
         <span class="drop-tier" style="min-width:34px;text-align:center;">Lv${s.level}</span>
         ${s.element ? typeBadge(s.element) : ""}
-        <span class="drop-name">${s.jp_name || s.asset}</span>
+        <span class="drop-name">${s.jp_name}</span>
         ${s.power != null ? `<span class="drop-qty">威力${s.power}</span>` : ""}
         ${s.cooltime != null ? `<span class="drop-rate">CT${s.cooltime}</span>` : ""}
       </div>`).join("")}

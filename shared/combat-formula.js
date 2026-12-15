@@ -21,12 +21,23 @@ const RANKING_EXCLUDE_DEX_IDS = new Set(
   Array.from({ length: 299 - 288 + 1 }, (_, i) => String(288 + i))
 );
 
-// ランキング比較時の共通前提: Lv80・濃縮★4(+20%)・才能値100%・ソウル強化60%
+// ランキング比較時の共通前提: Lv80・濃縮★4(+20%)・個体値100(+30%)・ソウル強化60%
 const TL_LV = 80, TL_STAR_PCT = 20, TL_TALENT_PCT = 100, TL_SOUL_PCT = 60;
 
 // レベルアップ後のステータス。base=種族共通の下駄、coef=ステータス種別ごとの係数。
+// 個体値(talentPct)は1につき+0.3%(100で+30%)。下駄は HP=500+5×Lv、攻撃=100、防御=50(呼ぶ側が渡す)。
+// 根拠: wiki.gg Pal Stats + 実測表(gamersky 202608/2189608)+ pages/iv_calc.js の式と一致。
 function computeStat(speciesVal, base, coef, lv, talentPct, starPct, soulPct){
-  return (base + speciesVal * coef * lv * (1 + talentPct/100)) * (1 + starPct/100) * (1 + soulPct/100);
+  return (base + speciesVal * coef * lv * (1 + talentPct * 0.3 / 100)) * (1 + starPct/100) * (1 + soulPct/100);
+}
+
+// パルの技1発のダメージ(ボスの防御・属性相性まで入れた期待値)。
+// power は技の威力そのまま(威力40なら40)、atk/def は上のステータス、
+// elemPct は ElementBoost_<技の属性> の合計%、typeMult は属性相性や弱点・状態異常の倍率の積。
+// 根拠: 実測(gamersky 202608/2189608、約瑟真美)の表と誤差1以内で一致(scripts/check_tower_team.mjs)。
+// ダメージの乱数 0.9〜1.1 は平均が1なので省く。
+function palDamage({lv, atk, def, power, stab, elemPct, typeMult}){
+  return 0.8 * Math.sqrt(lv + 1) * atk / def * power * (stab ? STAB_MULT : 1) * (1 + elemPct/100) * typeMult;
 }
 
 // パッシブが自分自身に与える指定種別の効果量(該当が無ければ0)
@@ -72,4 +83,17 @@ function computeCombatBest(pal){
     if(!best || sustained > best.sustained) best = { ...sk, sustained };
   }
   return best;
+}
+
+// 属性相性(攻撃側の属性が防御側の属性に対して 1.5 / 0.66 / 1 倍)。戦闘最適化・塔ボス編成で共有する。
+const ELEMENT_EN_TO_JP = { Fire:"炎", Water:"水", Electricity:"雷", Earth:"地", Leaf:"草", Ice:"氷", Dragon:"竜", Dark:"闇", Normal:"無" };
+const PARTY_ELEMENT_BEATS = { "炎":["草","氷"], "草":["地"], "地":["雷"], "雷":["水"], "水":["炎"], "氷":["竜"], "竜":["闇"], "闇":["無"], "無":[] };
+
+function partyElementMultiplier(attackerType, defenderType){
+  if(attackerType === "無") return 1;
+  if(PARTY_ELEMENT_BEATS[attackerType].includes(defenderType)) return 1.5;
+  if(defenderType === "無") return 1;
+  if(attackerType === defenderType) return 0.66;
+  if(PARTY_ELEMENT_BEATS[defenderType] && PARTY_ELEMENT_BEATS[defenderType].includes(attackerType)) return 0.66;
+  return 1;
 }

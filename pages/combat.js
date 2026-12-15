@@ -15,9 +15,9 @@ function getChosenPassives(){
 function currentStats(){
   const p = state.pal;
   const starPct = state.star * 5;
-  const hp = computeStat(p.stats.hp, 500, 0.5, state.lv, state.talent.hp, starPct, state.soul.hp);
+  const hp = computeStat(p.stats.hp, 500 + 5 * state.lv, 0.5, state.lv, state.talent.hp, starPct, state.soul.hp);
   const atk = computeStat(p.stats.shot_attack, 100, 0.075, state.lv, state.talent.atk, starPct, state.soul.atk);
-  const def = computeStat(p.stats.defense, 100, 0.075, state.lv, state.talent.def, starPct, state.soul.def);
+  const def = computeStat(p.stats.defense, 50, 0.075, state.lv, state.talent.def, starPct, state.soul.def);
   return { hp, atk, def };
 }
 
@@ -70,7 +70,7 @@ function renderBasicControls(){
   const talentGrid = document.getElementById("talentGrid");
   talentGrid.innerHTML = ["hp","atk","def"].map(k => `
     <div class="talent-col">
-      <span class="lbl">才能(${k==='hp'?'HP':k==='atk'?'攻撃':'防御'})</span>
+      <span class="lbl">個体値(${k==='hp'?'HP':k==='atk'?'攻撃':'防御'})</span>
       <span class="val" id="talentVal_${k}">${state.talent[k]}</span>
       <input type="range" min="0" max="100" value="${state.talent[k]}" data-k="${k}" class="talentSlider">
     </div>
@@ -292,25 +292,14 @@ if(initialId && COMBAT_PAL_DATA.some(p => p.dex_id === initialId)){
 }
 
 // ===== 6体最強パーティ =====
-// 全パル共通の固定前提(Lv80・濃縮★4・才能値100%・ソウル強化60%)で各パルの最高DPS技を求め、
+// 全パル共通の固定前提(Lv80・濃縮★4・個体値100(+30%)・ソウル強化60%)で各パルの最高DPS技を求め、
 // 動的計画法(DP)で「得意技の属性カバレッジ」を保ちながら合計DPSが最大になる6体を厳密に選ぶ。
 // 部分集合の被覆(属性カバレッジ)+ナップサック(6体選出)を同時に扱う都合上、
 // dp[k][mask] = 「k体を選び、選んだ技の属性の和集合がmaskであるときの最大合計DPS」というテーブルを
 // 291パル分1体ずつ更新する0/1ナップサックDP(状態数 約291×7×512 ≈ 100万、JSで一瞬で計算できる)。
 const PARTY_SIZE = 6;
 const PARTY_LV = 80, PARTY_STAR_PCT = 20, PARTY_TALENT_PCT = 100, PARTY_SOUL_PCT = 60;
-const PARTY_COVERAGE_WEIGHT = 150000; // 属性1種カバーにつきこの値を加点(上位パルのDPSと同程度の重み)
-const ELEMENT_EN_TO_JP = { Fire:"炎", Water:"水", Electricity:"雷", Earth:"地", Leaf:"草", Ice:"氷", Dragon:"竜", Dark:"闇", Normal:"無" };
-const PARTY_ELEMENT_BEATS = { "炎":["草","氷"], "草":["地"], "地":["雷"], "雷":["水"], "水":["炎"], "氷":["竜"], "竜":["闇"], "闇":["無"], "無":[] };
-
-function partyElementMultiplier(attackerType, defenderType){
-  if(attackerType === "無") return 1;
-  if(PARTY_ELEMENT_BEATS[attackerType].includes(defenderType)) return 1.5;
-  if(defenderType === "無") return 1;
-  if(attackerType === defenderType) return 0.66;
-  if(PARTY_ELEMENT_BEATS[defenderType] && PARTY_ELEMENT_BEATS[defenderType].includes(attackerType)) return 0.66;
-  return 1;
-}
+const PARTY_COVERAGE_WEIGHT = 100000; // 属性1種カバーにつきこの値を加点(上位パルのDPSと同程度の重み。個体値の式の修正で攻撃が約0.67倍になった比で 150000 から直した)
 function isWeakTo(defenderTypesJp, attackerType){
   let mult = 1;
   defenderTypesJp.forEach(def => { mult *= partyElementMultiplier(attackerType, def); });
@@ -456,6 +445,7 @@ document.querySelectorAll(".mode-tabs .mode-tab").forEach(tab => {
     document.getElementById("buildMode").style.display = mode === "build" ? "block" : "none";
     document.getElementById("partyMode").style.display = mode === "party" ? "block" : "none";
     document.getElementById("matchupMode").style.display = mode === "matchup" ? "block" : "none";
+    document.getElementById("towerMode").style.display = mode === "tower" ? "block" : "none";
   });
 });
 

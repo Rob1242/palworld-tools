@@ -119,12 +119,13 @@ function ensurePalboxDetail(){
 
 // 技IDは共有ボックス(=合言葉を知る人なら誰でも書き換えられる)やセーブデータ由来なので、
 // 未知のIDをそのまま表示名として返すと呼び出し側のinnerHTMLでタグとして解釈されうる。
-// 対応表に無いIDはここでエスケープしてから返す(2026-08)。
+// 対応表に無いIDは内部名を出さず「不明な技」にする(以前はエスケープして内部名を出していた。2026-08→2026-12)。
 // また"__proto__"のようなキーを渡されるとObject.prototypeが返って文字列にならないため、
 // 対応表に実在するキーかどうかで判定する。
 function skillDisplayName(asset){
   if(Object.prototype.hasOwnProperty.call(ALL_SKILLS_MAP, asset)) return ALL_SKILLS_MAP[asset];
-  return `${escapeHtml(String(asset))}(JP名未確認)`;
+  // 日本語名が無い技はゲーム内の内部動作なので、内部名は出さない(2026-12-15)
+  return "不明な技";
 }
 function passiveByName(name){ return PASSIVES_DATA.find(p => p.name === name); }
 

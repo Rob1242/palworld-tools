@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://palworkbench.com/palworld_combat.html">
 <link rel="canonical" href="https://palworkbench.com/palworld_combat.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="shared/design-system.css?v=20261215h">
+<link rel="stylesheet" href="shared/design-system.css?v=20261215l">
 <style>
   *{box-sizing:border-box;}
   body{margin:0;background: var(--bg);
@@ -130,7 +130,7 @@
 
 
   /* 6体最強パーティ */
-  .mode-tabs{display:flex;gap:2px;margin-bottom:16px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:8px;padding:3px;width:fit-content;}
+  .mode-tabs{display:flex;flex-wrap:wrap;max-width:100%;gap:2px;margin-bottom:16px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:8px;padding:3px;width:fit-content;}
   .mode-tab{padding:8px 18px;border:none;border-radius:6px;background:transparent;color:var(--parchment-dim);cursor:pointer;font-family:var(--font-display);font-weight:600;font-size:14px;transition:color .12s,background .12s;}
   .mode-tab.active{background:var(--lime);color:#1a1e08;box-shadow:0 0 10px rgba(61,123,255,.4);}
 
@@ -162,10 +162,40 @@
   .wr-row .wr-fill{height:100%;background:var(--danger);}
   .wr-row.safe .wr-fill{background:var(--lime-dim);}
   .wr-row .wr-count{width:70px;text-align:right;color:var(--parchment-dim);font-family:var(--font-mono);font-size:11px;}
+
+  /* ボス編成(手持ち)。色・部品は6体最強パーティのカードと同じ物を使う */
+  .tw-row{margin-bottom:14px;}
+  .tw-row > .lbl{display:block;font-size:12px;color:var(--parchment-dim);margin-bottom:6px;}
+  .tw-bosses{display:flex;flex-wrap:wrap;gap:8px;}
+  .tw-bosses .auto-btn{white-space:normal;text-align:left;max-width:100%;}
+  .tw-bosses .auto-btn img{width:26px;height:26px;object-fit:contain;border-radius:50%;flex-shrink:0;}
+  .auto-btn.active{background:var(--lime);color:#1a1e08;border-color:var(--lime);box-shadow:0 0 10px rgba(61,123,255,.4);}
+  .tw-tabs{flex-wrap:wrap;max-width:100%;margin-bottom:0;}
+  .tw-tabs .dps-mode-tab:disabled{opacity:.35;cursor:not-allowed;}
+  .tw-target{font-size:12.5px;color:var(--parchment-dim);margin-bottom:14px;line-height:1.7;}
+  .tw-target b{color:var(--parchment);font-family:var(--font-mono);}
+  .tw-card{min-width:0;}
+  .tw-card .pc-head{flex-wrap:wrap;}
+  .tw-rank{font-family:var(--font-display);font-weight:900;font-size:20px;color:var(--brass);width:26px;flex-shrink:0;}
+  .tw-time{font-family:var(--font-mono);color:var(--lime);font-weight:700;font-size:16px;margin:6px 0 2px;}
+  .tw-time small{font-size:11px;color:var(--parchment-dim);font-weight:400;margin-left:6px;}
+  .tw-verdict{font-size:12.5px;color:var(--parchment);margin-bottom:8px;}
+  .tw-verdict.ng{color:var(--danger);}
+  .tw-h{font-size:11px;color:var(--brass);letter-spacing:.08em;margin:10px 0 4px;}
+  .tw-sup{display:flex;align-items:center;gap:8px;font-size:12px;padding:4px 0;border-top:1px solid var(--line);}
+  .tw-sup img{width:26px;height:26px;object-fit:contain;border-radius:50%;background:var(--panel);border:1px solid var(--brass);flex-shrink:0;}
+  .tw-sup .t{min-width:0;overflow-wrap:anywhere;}
+  .tw-sup .t span{display:block;color:var(--parchment-dim);font-size:11px;}
+  .tw-sup.empty{opacity:.45;}
+  .tw-list{font-size:12px;color:var(--parchment-dim);line-height:1.8;overflow-wrap:anywhere;}
+  .tw-list .type-badge{margin-left:4px;}
+  .tw-note{font-size:11.5px;color:var(--parchment-dim);margin-top:8px;line-height:1.7;}
+  .tw-msg{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--brass);border-radius:6px;padding:10px 14px;font-size:12.5px;margin-bottom:14px;line-height:1.7;}
+  .tw-msg a{color:var(--lime);}
 </style>
-<script src="shared/analytics.js?v=20261215h"></script>
-<script src="shared/img-fallback.js?v=20261215h"></script>
-<script src="shared/global_search.js?v=20261215h" defer></script>
+<script src="shared/analytics.js?v=20261215l"></script>
+<script src="shared/img-fallback.js?v=20261215l"></script>
+<script src="shared/global_search.js?v=20261215l" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"戦闘最適化","url":"https://palworkbench.com/palworld_combat.html","description":"パルワールドの戦闘最適化ツール。理想ビルドでのDPSランキングで全パルを比較、1体で最強の火力を出せるパルが分かります。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
 </head>
 <body>
@@ -213,6 +243,7 @@
     <div class="mode-tab active" data-mode="build">1体最強ビルド</div>
     <div class="mode-tab" data-mode="party">6体最強パーティ</div>
     <div class="mode-tab" data-mode="matchup">属性相性チェッカー</div>
+    <div class="mode-tab" data-mode="tower">ボス編成(手持ち)</div>
   </div>
 
   <div id="matchupMode" style="display:none;">
@@ -242,7 +273,7 @@
 
   <div id="buildMode">
   <div class="caveat">
-    Lv・才能値・濃縮★・ソウル強化・パッシブ4枠を自由に調整しながら、技ごとの火力をその場で確認できます。
+    Lv・個体値・濃縮★・ソウル強化・パッシブ4枠を自由に調整しながら、技ごとの火力をその場で確認できます。
     「瞬間火力」は技1発あたりのダメージ期待値(威力×攻撃力×属性一致×属性強化)、「継続火力」はそれを
     実質サイクル秒数(技のCTと実機AIラグ約2.5秒の大きい方)で割った値です。相手の属性有利・不利や
     全体硬直・アクセサリー・パートナースキル(手持ちの他パル)は含めていません。レベルアップで習得できる
@@ -344,7 +375,7 @@
 
   <div id="partyMode" style="display:none;">
     <div class="caveat">
-      全パル共通でLv80・濃縮★4・才能値100%・ソウル強化60%を前提とし、各パルが覚える技の中から
+      全パル共通でLv80・濃縮★4・個体値100(+30%)・ソウル強化60%を前提とし、各パルが覚える技の中から
       最もDPSが高い1技を「そのパルの実力」とします。パッシブ4枠は各パルごとに(汎用攻撃%+自分の
       属性強化パッシブ)が最大になる組み合わせを自動選択します。攻撃技の属性が偏らないよう、動的計画法(DP)で
       「属性カバレッジ(6体それぞれの得意技の属性が何種類に及ぶか)」を考慮しながら合計火力が最大になる
@@ -375,16 +406,55 @@
     </div>
   </div>
 
+
+  <div id="towerMode" style="display:none;">
+    <div class="section">
+      <h2>条件</h2>
+      <div class="tw-row"><span class="lbl">ボスの種類</span>
+        <div class="dps-mode-tabs tw-tabs" id="twKind"></div></div>
+      <div class="tw-row"><span class="lbl">ボス</span><div class="tw-bosses" id="twBosses"></div></div>
+      <div class="tw-row"><span class="lbl" id="twDiffLbl">難易度</span>
+        <div class="dps-mode-tabs tw-tabs" id="twDiff"></div></div>
+      <div class="tw-row" id="twFormRow" style="display:none;"><span class="lbl">形態(属性と防御が変わります)</span>
+        <div class="dps-mode-tabs tw-tabs" id="twForm"></div></div>
+      <div class="tw-row"><span class="lbl">人数(他の人も自分と同じ火力と仮定します)</span>
+        <div class="dps-mode-tabs tw-tabs" id="twPlayers"></div></div>
+      <div class="tw-row slider-row"><div class="row-top"><span class="lbl">攻撃の魂の強化(セーブの読み込みには入らないので、手で選んでください)</span><span class="val" id="twSoulVal">+0%</span></div>
+        <input type="range" id="twSoul" min="0" max="60" step="3" value="0"></div>
+      <div class="tw-row slider-row" id="twBaseRow" style="display:none;"><div class="row-top"><span class="lbl">一緒に戦う拠点パルの数(レイドは拠点パルも戦います)</span><span class="val" id="twBaseVal">15体</span></div>
+        <input type="range" id="twBase" min="0" max="15" step="1" value="15"></div>
+      <div class="tw-row"><span class="lbl">使う手持ち</span>
+        <div class="dps-mode-tabs tw-tabs" id="twSource"></div></div>
+    </div>
+    <div id="twMsg"></div>
+    <div class="section">
+      <h2>おすすめ編成(上位5件)</h2>
+      <div class="tw-target" id="twTarget"></div>
+      <div class="party-grid" id="twResults"></div>
+    </div>
+    <div class="caveat" id="twCaveat">
+      パルの攻撃だけの計算です(プレイヤーの銃・弱点ヒットは入れていません)。人数を増やした分は「他の人も自分と同じ火力」と仮定しています。技は3秒に1回当たる想定で、ボスが避ける分・パルが倒れる分は入れていません。信頼度・覚醒・食事・アクセサリーも入れていません。
+      パッシブは手持ちの個体の物を使い、「最大育成の例」は全種 Lv80・★4・個体値100・おすすめパッシブ・攻撃の魂60%です。
+      支援の効果は、パートナースキルのうち手持ちのパルの与ダメージに効く物だけを入れています(同じ種類の効果は重ならない物として1つだけ)。
+      最大育成の例(ハード8ボス、36〜60秒)は、実戦の記録(ハード8ボス中7体、20〜77秒)と同じ桁です。数字は目安として見てください。
+      出典: <a href="https://locagl.com/palworld-79/" target="_blank" rel="noopener" style="color:var(--brass);">locagl.com</a> / <a href="https://www.gamersky.com/handbook/202608/2189608.shtml" target="_blank" rel="noopener" style="color:var(--brass);">gamersky.com</a>。
+      レイドは、第2形態への切替HP・回復量・制限時間・人数によるHP増加がゲームデータで確認できていないため、回復分は入れておらず、時間の判定も付けていません(形態ごとに、全HPを削る秒数を別々に出しています)。
+    </div>
+  </div>
+
   <p class="footer-note">当ツールは『パルワールド(Palworld)』の非公式ファンメイド攻略ツールです。ゲーム内の名称・画像等の権利は © Pocketpair, Inc. および各権利者に帰属します。<br><a href="palworld_official.html">公式サイト・各プラットフォームのリンクはこちら</a><br><span class="data-version">収録データ: パルワールド 正式版 v1.1(商人の品ぞろえ・濃縮・ソウル・拠点レベル・建築素材・実績などは未確認)(2026-12-15 取得) / サイト最終更新: 2026-12-15</span></p>
 </div>
 
 <script src="game_data/combat_data.js?v=6f2b1236"></script>
-<script src="shared/icons.js?v=20261215h"></script>
-<script src="shared/combat-formula.js?v=20261215h"></script>
-<script src="shared/util.js?v=20261215h"></script>
-<script src="pages/combat.js?v=20261215h"></script>
-<script src="shared/caveat-collapse.js?v=20261215h" defer></script>
-<script src="shared/arcade.js?v=20261215h" defer></script>
-<script src="shared/sfx.js?v=20261215h" defer></script>
+<script src="shared/icons.js?v=20261215l"></script>
+<script src="shared/combat-formula.js?v=20261215l"></script>
+<script src="shared/util.js?v=20261215l"></script>
+<script src="pages/combat.js?v=20261215l"></script>
+<script src="game_data/tower_team_data.js?v=6b30e23f"></script>
+<script src="shared/tower-team.js?v=20261215l"></script>
+<script src="pages/combat_tower.js?v=20261215l"></script>
+<script src="shared/caveat-collapse.js?v=20261215l" defer></script>
+<script src="shared/arcade.js?v=20261215l" defer></script>
+<script src="shared/sfx.js?v=20261215l" defer></script>
 </body>
 </html>

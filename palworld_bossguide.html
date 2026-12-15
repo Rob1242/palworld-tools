@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://palworkbench.com/palworld_bossguide.html">
 <link rel="canonical" href="https://palworkbench.com/palworld_bossguide.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="shared/design-system.css?v=20261215h">
+<link rel="stylesheet" href="shared/design-system.css?v=20261215l">
 <style>
   *{box-sizing:border-box;}
   body{margin:0;background: var(--bg);
@@ -42,6 +42,8 @@
 
   .section-lead{font-size:12.5px;color:var(--parchment-dim);line-height:1.8;margin:0 0 16px;}
   .section-lead b{color:var(--brass);}
+  .calc-link{display:inline-block;background:var(--panel2);border:1px solid var(--lime-dim);color:var(--lime);font-size:12.5px;padding:7px 14px;border-radius:6px;text-decoration:none;font-weight:600;}
+  .calc-link:hover{border-color:var(--lime);background:var(--panel);}
 
   .type-badge{font-size:10.5px;padding:2px 8px;border-radius:4px;color:#fff;font-weight:700;display:inline-block;}
   .type-badge.type-無{background:var(--t-無);color:#191c20;} .type-badge.type-炎{background:var(--t-炎);}
@@ -124,9 +126,9 @@
   .field-drop .fd-rate{color:var(--brass);font-family:var(--font-mono);font-size:10px;}
   .field-empty{font-size:12px;color:var(--parchment-dim);text-align:center;padding:30px;grid-column:1/-1;}
 </style>
-<script src="shared/analytics.js?v=20261215h"></script>
-<script src="shared/img-fallback.js?v=20261215h"></script>
-<script src="shared/global_search.js?v=20261215h" defer></script>
+<script src="shared/analytics.js?v=20261215l"></script>
+<script src="shared/img-fallback.js?v=20261215l"></script>
+<script src="shared/global_search.js?v=20261215l" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ボス攻略","url":"https://palworkbench.com/palworld_bossguide.html","description":"パルワールドの塔ボス全10体・レイドボス・フィールドボス(アルファ個体92体)の弱点・攻略法・おすすめパル編成、ドロップ品をまとめて解説。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
 </head>
 <body>
@@ -184,6 +186,7 @@
 
   <div id="towerView">
     <p class="section-lead">塔ボスは各勢力が拠点として構える「塔」のリーダー戦。ストーリー進行と連動していて、人間キャラとパルがペアで登場します。<b>手持ちパル(6体)のみで戦う戦闘で、拠点パルは関係ありません。</b>塔での戦闘中の捕獲は不可、討伐のみです。制限時間は10分(1.1で変更)。1.1からは、討伐後のサブミッションをクリアすると塔ボスを仲間にできます(<a href="palworld_update_1_1.html#tower" style="color:var(--brass);">条件はこちら</a>)。全ボス共通のコツ: 弱点属性のパルを2〜3体用意してスキル回転で戦い、大技が来る直前にパルスフィアへ戻して回避、プレイヤー自身の生存を最優先に。</p>
+    <p class="section-lead"><a class="calc-link" href="palworld_combat.html#tower">手持ちで編成を計算する</a>(塔ボス・レイドボスを、自分のパルボックスのパルで計算します)</p>
     <div id="towerList"></div>
   </div>
 
@@ -207,6 +210,7 @@
       </div>
       <div class="boss-body">
         <p class="section-lead" style="margin-top:12px;">テラリアコラボで追加された特殊なレイドボス。戦闘中に「クトゥルフの真の目」を3体召喚し、ダメージが通るのは目とハートの部位のみという独自ギミックを持ちます。<b style="color:var(--parchment);">最大の注意点はタマゴをドロップしないこと</b>— パルとして入手する手段が無いため、パル厳選という観点では他のレイドボスと違い攻略対象になりません。報酬は武器の設計図が中心です。</p>
+        <div id="moonlordCalc"></div>
         <div id="moonlordRewards"></div>
       </div>
     </div>
@@ -234,11 +238,12 @@
 <script src="game_data/breeding_pals_data.js?v=993b0348"></script>
 <script src="game_data/combat_data.js?v=6f2b1236"></script>
 <script src="game_data/field_boss_data.js?v=0ee1a8f1"></script>
+<script src="game_data/boss_team_examples.js?v=c48a24a9"></script>
 <script src="game_data/boss_reward_data.js?v=ce780981"></script>
-<script src="shared/util.js?v=20261215h"></script>
-<script src="shared/icons.js?v=20261215h"></script>
-<script src="pages/bossguide.js?v=20261215h"></script>
-<script src="shared/arcade.js?v=20261215h" defer></script>
-<script src="shared/sfx.js?v=20261215h" defer></script>
+<script src="shared/util.js?v=20261215l"></script>
+<script src="shared/icons.js?v=20261215l"></script>
+<script src="pages/bossguide.js?v=20261215l"></script>
+<script src="shared/arcade.js?v=20261215l" defer></script>
+<script src="shared/sfx.js?v=20261215l" defer></script>
 </body>
 </html>

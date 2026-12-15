@@ -1,0 +1,281 @@
+// 手持ちでボス編成(塔・レイド)の計算。画面(pages/combat_tower.js)と
+// ボス攻略の計算例(scripts/build_boss_team_examples.mjs)が同じこのファイルを使う。式を二重に書かないため。
+// 依存: combat-formula.js(computeStat / palDamage / 属性相性 / パッシブ)、COMBAT_PAL_DATA、COMBAT_PASSIVES_DATA、TOWER_TEAM_DATA。
+//
+// 計算の前提(画面の注記と同じ):
+//  - 技は3秒ごとに1回、待ち時間が明けた中で一番痛い物を撃つ。当たらない・避けられる分は入れていない
+//  - 攻撃%は全部足し算(パッシブ + 属性の攻撃強化 + 吸血 + 弾丸スタック)
+//  - 支援の効果は火力役にだけ効く(他の手持ちの火力は数えない)
+
+const TOWER_INTERVAL = 3;      // 秒。1回撃つ間隔
+const TOWER_LIMIT = 600;       // 秒。塔の制限時間(BossInfoMap の BattleTimeLimit 全部600)
+const TOWER_STACK_PER_SEC = 3; // ボルゼクスの弾丸スタックは1秒に3発当てる想定
+const TOWER_STACK_MAX = 30;
+// shortcut: 上位40体・技9個までに絞る。手持ちが数千体でも1〜2秒で返すため。精度が足りなければここを増やす
+const TOWER_SCREEN_TOP = 40;
+const TOWER_MOVE_POOL = 9;
+const TOWER_RESULTS = 5;
+const TOWER_SLOTS = 4;         // 火力役のほかに連れていく手持ちの数
+
+let _towerPalByDex = null, _towerSkillByAsset = null;
+function towerPal(dexId){
+  if(!_towerPalByDex){
+    _towerPalByDex = new Map(COMBAT_PAL_DATA.map(p => [p.dex_id, p]));
+    _towerSkillByAsset = new Map();
+    COMBAT_PAL_DATA.forEach(p => p.skills.forEach(s => { if(!_towerSkillByAsset.has(s.asset)) _towerSkillByAsset.set(s.asset, s); }));
+  }
+  return _towerPalByDex.get(String(dexId));
+}
+
+// 手持ち(localStorage "palworldBoxInstances" の中身)を計算用の個体に直す。壊れた物・レベル不明は除く。
+// 戻り値 {cands, unknownLevel, unknownPal, total}
+function towerParseBox(list){
+  const out = { cands: [], unknownLevel: 0, unknownPal: 0, total: 0 };
+  if(!Array.isArray(list)) return out;
+  list.forEach((inst, i) => {
+    if(!inst || typeof inst !== "object") return;
+    out.total++;
+    const pal = towerPal(inst.dexId);
+    if(!pal){ out.unknownPal++; return; }
+    const lv = Math.floor(Number(inst.level));
+    if(inst.level == null || !Number.isFinite(lv) || lv < 1){ out.unknownLevel++; return; }
+    const rank = Number(inst.rank);
+    const iv = Number(inst.ivs && inst.ivs.shot);
+    const names = Array.isArray(inst.passives) ? inst.passives.filter(n => typeof n === "string").slice(0, 4) : [];
+    out.cands.push({
+      uid: String(inst.uid != null ? inst.uid : "i" + i), dexId: pal.dex_id, lv,
+      star: Number.isFinite(rank) && rank >= 1 ? Math.min(4, Math.floor(rank) - 1) : 0, // セーブの rank は1〜5(palbox の ★ 表示と同じ)
+      iv: Number.isFinite(iv) ? Math.min(100, Math.max(0, iv)) : 0,
+      passives: names.filter(n => COMBAT_PASSIVES_DATA.some(p => p.name === n)),
+      activeSkills: Array.isArray(inst.activeSkills) ? inst.activeSkills.filter(a => typeof a === "string").slice(0, 3) : [],
+      nickname: typeof inst.nickname === "string" ? inst.nickname.slice(0, 100) : "",
+    });
+  });
+  return out;
+}
+
+// 最大育成の例: 全種 Lv80・★4・個体値100・おすすめパッシブ。ランキング対象外の図鑑IDは除く
+function towerExampleCands(){
+  return COMBAT_PAL_DATA.filter(p => !RANKING_EXCLUDE_DEX_IDS.has(p.dex_id)).map(p => ({
+    uid: "ex" + p.dex_id, dexId: p.dex_id, lv: 80, star: 4, iv: 100,
+    passives: pickBestPresetForTypes(p.types_en), activeSkills: [], nickname: "",
+  }));
+}
+
+function towerTypeMult(element, bossTypesEn){
+  const a = ELEMENT_EN_TO_JP[element] || "無";
+  return bossTypesEn.reduce((m, t) => m * partyElementMultiplier(a, ELEMENT_EN_TO_JP[t] || "無"), 1);
+}
+
+// 個体の攻撃ステータス・パッシブ・使える技をまとめる
+function towerPrep(cand, soulPct){
+  const pal = towerPal(cand.dexId);
+  const chosen = cand.passives.map(n => COMBAT_PASSIVES_DATA.find(p => p.name === n)).filter(Boolean);
+  const sum = type => chosen.reduce((s, ps) => s + passiveEffectValue(ps, type), 0);
+  const own = new Set(pal.skills.map(s => s.asset));
+  const seen = new Set(), moves = [];
+  const add = s => {
+    if(!s || seen.has(s.asset) || !(s.power > 0) || !(s.cooldown > 0) || s.asset === "SelfDestruct") return;
+    if(s.asset.startsWith("Unique_") && !own.has(s.asset)) return; // 他のパル専用の技
+    seen.add(s.asset);
+    moves.push({ asset: s.asset, name: s.jp_name || s.en_name, element: s.element, power: s.power, cooldown: s.cooldown });
+  };
+  pal.skills.forEach(s => { if(s.level == null || s.level <= cand.lv) add(s); });
+  cand.activeSkills.forEach(a => add(_towerSkillByAsset.get(a)));
+  const ult = TOWER_TEAM_DATA.ultimates[pal.dex_id];
+  return {
+    cand, pal, lv: cand.lv,
+    atk: computeStat(pal.stats.shot_attack, 100, 0.075, cand.lv, cand.iv, cand.star * 5, soulPct),
+    generic: sum("ShotAttack"), ctPct: sum("ActiveSkillCoolTime_Decrease"),
+    boost: el => sum("ElementBoost_" + el),
+    moves, ult: ult ? { ...ult, power: ult.power * ult.mult[cand.star] } : null,
+    ownSupport: TOWER_TEAM_DATA.supports[pal.dex_id] || null,
+  };
+}
+
+// 支援の効果をまとめた物 → 1個の入れ物
+function towerEffects(list){
+  const e = { elemAtk: 0, drain: 0, stack: 0, burn: 0, poison: 0, partnerCt: 0, weakness: {} };
+  list.forEach(s => {
+    if(s.kind === "weakness") e.weakness[s.element] = Math.max(e.weakness[s.element] || 0, s.value);
+    else e[s.kind] = Math.max(e[s.kind], s.value);
+  });
+  return e;
+}
+
+// 火力役1体 + 支援の効果 + ボス → 技ごとの1発ダメージ(攻撃%を除く)と待ち時間
+function towerUnits(prep, target, eff){
+  const ctMult = Math.max(1 - prep.ctPct / 100, 0.1);
+  const mk = (m, power, cd) => {
+    const tm = towerTypeMult(m.element, target.types_en);
+    const weak = tm > 1 && eff.weakness[m.element] ? 1 + eff.weakness[m.element] / 100 : 1;
+    const dmg = palDamage({
+      lv: prep.lv, atk: prep.atk, def: target.def, power,
+      stab: prep.pal.types_en.includes(m.element), elemPct: prep.boost(m.element),
+      typeMult: tm * weak * (1 + eff.burn / 100) * (1 + eff.poison / 100),
+    });
+    return { m, dmg, cd };
+  };
+  const moves = prep.moves.map(m => mk(m, m.power, m.cooldown * ctMult)).sort((a, b) => b.dmg - a.dmg).slice(0, TOWER_MOVE_POOL);
+  const ult = prep.ult ? mk(prep.ult, prep.ult.power, prep.ult.cooldown * (1 - eff.partnerCt / 100)) : null;
+  return { moves, ult };
+}
+
+// 攻撃%の倍率を tick ごとに(スタックだけ時間で伸びる)
+function towerFactors(prep, eff, ticks){
+  const f = new Float64Array(ticks), base = prep.generic + eff.elemAtk + eff.drain;
+  for(let k = 0; k < ticks; k++) f[k] = 1 + (base + eff.stack * Math.min(TOWER_STACK_MAX, Math.floor(TOWER_STACK_PER_SEC * k * TOWER_INTERVAL))) / 100;
+  return f;
+}
+
+// 3秒ごとに、待ち時間が明けた中で一番痛い物を1つ撃つ。dm/cd は技の配列。
+// hp 以上削れたら {killed, t(最後に撃った時刻+3)}、届かなければ {killed:false, frac}。
+// extra[k] = その tick に拠点パルが足す分。rec があれば tick ごとのダメージを書く。
+const _tsReady = new Float64Array(8);
+function towerSim(dm, cd, n, f, hp, ticks, mul, extra, rec){
+  for(let i = 0; i < n; i++) _tsReady[i] = 0;
+  let total = 0;
+  for(let k = 0; k < ticks; k++){
+    const t = k * TOWER_INTERVAL;
+    let b = -1, bd = 0;
+    for(let i = 0; i < n; i++) if(_tsReady[i] <= t && dm[i] > bd){ b = i; bd = dm[i]; }
+    let d = extra ? extra[k] : 0;
+    if(b >= 0){ d += bd * f[k] * mul; _tsReady[b] = t + cd[b]; }
+    if(rec) rec[k] = d;
+    total += d;
+    if(total >= hp) return { killed: true, t: t + TOWER_INTERVAL, frac: 1, total };
+  }
+  return { killed: false, t: ticks * TOWER_INTERVAL, frac: total / hp, total };
+}
+
+const _tsDm = new Float64Array(4), _tsCd = new Float64Array(4);
+// 技プール(9個まで)の全3つ組 + ultimate で一番良い組を探す。戻り値 {res, triple}
+function towerBestTriple(units, f, hp, ticks, mul, extra){
+  const mv = units.moves, n = mv.length;
+  let best = null;
+  const tryTriple = idx => {
+    let c = 0;
+    idx.forEach(i => { _tsDm[c] = mv[i].dmg; _tsCd[c] = mv[i].cd; c++; });
+    if(units.ult){ _tsDm[c] = units.ult.dmg; _tsCd[c] = units.ult.cd; c++; }
+    const res = towerSim(_tsDm, _tsCd, c, f, hp, ticks, mul, extra);
+    if(!best || towerScore(res) > towerScore(best.res)) best = { res, triple: idx.slice() };
+  };
+  if(n <= 3){ tryTriple(mv.map((_, i) => i)); return best; }
+  for(let a = 0; a < n; a++) for(let b = a + 1; b < n; b++) for(let c = b + 1; c < n; c++) tryTriple([a, b, c]);
+  return best;
+}
+// 大きいほど良い。削り切れたら早い方、届かなければ削れた割合
+function towerScore(r){ return r.killed ? 2 - r.t / TOWER_LIMIT : r.frac; }
+
+// 支援なしの600秒の総ダメージ(順位付け用)と、その時の最良の3つ組
+function towerScreen(prep, target, ticks){
+  const units = towerUnits(prep, target, towerEffects([]));
+  const f = towerFactors(prep, towerEffects([]), ticks);
+  return towerBestTriple(units, f, Infinity, ticks, 1, null);
+}
+
+function towerSupportText(s){
+  const el = ELEMENT_EN_TO_JP[s.element] || "";
+  return ({
+    elemAtk: `${el}属性のパルの攻撃 +${s.value}%`,
+    weakness: `${el}属性で弱点を突くと +${s.value}%`,
+    burn: `炎上中の相手に +${s.value}%`,
+    poison: `毒状態の相手に +${s.value}%`,
+    stack: `弾丸を当てるたび攻撃 +${s.value}%(最大${TOWER_STACK_MAX}回)`,
+    drain: `攻撃 +${s.value}%(HPが減っていく)`,
+    partnerCt: `パートナースキルの待ち時間 -${s.value}%`,
+  })[s.kind];
+}
+
+// 手持ち → 上位5件。target = {types_en, def, hp, name...}。
+// opt = {soulPct, players(与ダメージの倍率), baseCount(拠点パルの数。レイドだけ), limit}
+function towerSearch(cands, target, opt){
+  const soulPct = opt.soulPct || 0, mul = opt.players || 1, baseCount = opt.baseCount || 0;
+  const ticks = Math.floor((opt.limit || TOWER_LIMIT) / TOWER_INTERVAL);
+  const preps = cands.map(c => towerPrep(c, soulPct)).filter(p => p.moves.length);
+
+  // 1. 支援なしの総ダメージで並べる
+  const screened = preps.map(p => { const s = towerScreen(p, target, ticks); return { p, total: s.res.total, triple: s.triple }; })
+    .sort((a, b) => b.total - a.total);
+
+  // 2. 支援を出せる個体(種族ごとに★最大の1体)
+  const supportBest = new Map();
+  cands.forEach(c => {
+    const s = TOWER_TEAM_DATA.supports[c.dexId];
+    if(!s) return;
+    const cur = supportBest.get(c.dexId);
+    if(!cur || c.star > cur.star) supportBest.set(c.dexId, c);
+  });
+
+  // 拠点パル(レイド): 支援なしの火力順。同じ種族の複数体も可。火力役・支援に使った個体は除く
+  const baseOf = used => {
+    const rec = [], pals = [];
+    for(const s of screened){
+      if(pals.length >= baseCount) break;
+      if(used.has(s.p.cand.uid)) continue;
+      const units = towerUnits(s.p, target, towerEffects([]));
+      const mv = s.triple.map(i => units.moves[i]);
+      const r = new Float64Array(ticks);
+      mv.forEach((m, i) => { _tsDm[i] = m.dmg; _tsCd[i] = m.cd; });
+      towerSim(_tsDm, _tsCd, mv.length, towerFactors(s.p, towerEffects([]), ticks), Infinity, ticks, 1, null, r);
+      pals.push({ cand: s.p.cand, pal: s.p.pal }); rec.push(r);
+    }
+    const extra = new Float64Array(ticks);
+    rec.forEach(r => { for(let k = 0; k < ticks; k++) extra[k] += r[k]; });
+    return { extra: baseCount ? extra : null, pals };
+  };
+
+  // 3. 上位40体それぞれに、効く支援の全組み合わせを当てる
+  const results = [];
+  screened.slice(0, TOWER_SCREEN_TOP).forEach(s => {
+    const prep = s.p, uid = prep.cand.uid;
+    const ts = prep.pal.types_en;
+    const usableEls = new Set(prep.moves.map(m => m.element));
+    if(prep.ult) usableEls.add(prep.ult.element);
+    const keys = new Map(); // "kind:element" → {kind, element, value, cand}
+    const put = (cand, sp, own) => {
+      if(sp.kind === "elemAtk" && !ts.includes(sp.element)) return;
+      if(sp.kind === "weakness" && !(usableEls.has(sp.element) && towerTypeMult(sp.element, target.types_en) > 1)) return;
+      if(sp.kind === "partnerCt" && (!prep.ult || own)) return;
+      const key = sp.kind + ":" + (sp.element || "");
+      const value = sp.values[cand.star];
+      const cur = keys.get(key);
+      if(!cur || value > cur.value || (value === cur.value && own)) keys.set(key, { kind: sp.kind, element: sp.element, value, cand, own });
+    };
+    supportBest.forEach((c, dex) => { if(c.uid !== uid) put(c, TOWER_TEAM_DATA.supports[dex], false); });
+    if(prep.ownSupport) put(prep.cand, prep.ownSupport, true);
+    const free = [...keys.values()].filter(k => k.own), slotKeys = [...keys.values()].filter(k => !k.own);
+    const pick = Math.min(TOWER_SLOTS, slotKeys.length);
+    const subsets = [];
+    (function rec(start, acc){
+      if(acc.length === pick){ subsets.push(acc.slice()); return; }
+      for(let i = start; i < slotKeys.length; i++){ acc.push(slotKeys[i]); rec(i + 1, acc); acc.pop(); }
+    })(0, []);
+
+    let best = null;
+    const baseMain = baseCount ? baseOf(new Set([uid])) : { extra: null, pals: [] };
+    subsets.forEach(sub => {
+      const eff = towerEffects(free.concat(sub));
+      const units = towerUnits(prep, target, eff);
+      const r = towerBestTriple(units, towerFactors(prep, eff, ticks), target.hp, ticks, mul, baseMain.extra);
+      if(!best || towerScore(r.res) > towerScore(best.r.res)) best = { r, sub, units };
+    });
+    // 最良の編成では、使った個体を拠点パルから外して数え直す
+    const used = new Set([uid, ...best.sub.map(k => k.cand.uid)]);
+    const base = baseCount ? baseOf(used) : baseMain;
+    const eff = towerEffects(free.concat(best.sub));
+    const units = towerUnits(prep, target, eff);
+    const fin = towerBestTriple(units, towerFactors(prep, eff, ticks), target.hp, ticks, mul, base.extra);
+    results.push({
+      cand: prep.cand, pal: prep.pal, res: fin.res, score: towerScore(fin.res),
+      moves: fin.triple.map(i => units.moves[i].m), ult: units.ult ? units.ult.m : null,
+      slots: best.sub.map(k => ({ cand: k.cand, pal: towerPal(k.cand.dexId), kind: k.kind, element: k.element, value: k.value })),
+      own: free.map(k => ({ kind: k.kind, element: k.element, value: k.value })),
+      base: base.pals,
+    });
+  });
+
+  // 同じ種族は一番良い1体だけ残して上位5件
+  const seen = new Set();
+  return results.sort((a, b) => b.score - a.score).filter(r => !seen.has(r.pal.dex_id) && seen.add(r.pal.dex_id)).slice(0, TOWER_RESULTS);
+}

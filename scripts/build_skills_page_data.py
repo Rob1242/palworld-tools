@@ -107,6 +107,11 @@ def main():
     out = [x for x in out if not (x["element"] == "None" and not x["learners"] and x["name_jp"] == x["name_en"])]
     excluded = before - len(out)
 
+    # 日本語名が無い技(Funnel_*・ボス専用の内部動作など)は一覧に出さない。内部名を訳して作ることもしない(2026-12-15)
+    before = len(out)
+    out = [x for x in out if re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", x["name_jp"] or "")]
+    print(f"excluded (no Japanese name): {before - len(out)}")
+
     out.sort(key=lambda x: (x["element"], -x["power"]))
 
     jp_matched = sum(1 for x in out if x["name_jp"] and x["name_jp"] != x["name_en"])
