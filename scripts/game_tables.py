@@ -103,8 +103,28 @@ def render(s, en=False):
     return re.sub(r"</?[A-Za-z_]*>", "", s)
 
 
+def qty(lo, hi):
+    return str(lo) if lo == hi else f"{lo}-{hi}"
+
+
+def drops():
+    """ドロップの表を {小文字のCharacterID: [{level, worldtree, item, qty, rate}]} で返す。確率0の行は除く。
+    worldtree=True は世界樹エリアにいる時だけの追加分(AreaItemId*)"""
+    out = {}
+    for r in table("Character/DT_PalDropItem").values():
+        rows = out.setdefault(r["CharacterID"].lower(), [])
+        for pre, lo in (("", "min"), ("Area", "AreaMin")):
+            for n in range(1, 11):
+                item, rate = r.get(f"{pre}ItemId{n}"), r.get(f"{pre}Rate{n}")
+                if item and item != "None" and rate:
+                    rows.append({"level": r["Level"], "worldtree": bool(pre), "item": item,
+                                 "qty": qty(r[f"{lo}{n}"], r[f"{pre}Max{n}"]), "rate": f"{rate:g}%"})
+    return out
+
+
 if __name__ == "__main__":
     assert pal_name("SheepBall") == "モコロン" and pal_name("SheepBall", en=True) == "Lamball"
     assert item_name("AIcore") == "AIコア"
     assert item_row("AIcore") and table("Character/DT_PalMonsterParameter")["WorldTreeDragon"]["HP"] == 200
+    assert {"level": 0, "worldtree": False, "item": "Wool", "qty": "2-5", "rate": "100%"} in drops()["alpaca"]
     print("OK", TABLES)
