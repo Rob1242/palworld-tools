@@ -4032,7 +4032,7 @@
     "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_PoseidonOrca_icon_normal.webp"
   },
   {
-    "level": 64,
+    "level": 63,
     "tech_id": "IceHorseStatue",
     "cost": 1,
     "category": "建築物",
@@ -4702,5 +4702,125 @@
     "category": "アイテム",
     "name_jp": "ウィングパック",
     "icon": "https://cdn.paldb.cc/image/Others/InventoryItemIcon/Texture/T_itemicon_Glider_WingGlider.webp"
+  },
+  {
+    "level": 64,
+    "tech_id": "ManganesePit_2",
+    "cost": 5,
+    "category": "建築物",
+    "name_jp": "コラルム採掘場",
+    "icon": ""
+  },
+  {
+    "level": 43,
+    "tech_id": "ExpeditionAncient",
+    "cost": 3,
+    "category": "建築物",
+    "name_jp": "転送型パル遠征所",
+    "icon": ""
+  },
+  {
+    "level": 18,
+    "tech_id": "FurnitureSet_PalEgg",
+    "cost": 1,
+    "category": "建築物",
+    "name_jp": "模型のタマゴセット",
+    "icon": ""
+  },
+  {
+    "level": 49,
+    "tech_id": "FurnitureSet_Terraria",
+    "cost": 1,
+    "category": "建築物",
+    "name_jp": "テラリアの装飾セット",
+    "icon": ""
+  },
+  {
+    "level": 74,
+    "tech_id": "FurnitureSet_WorldTreeLighting",
+    "cost": 1,
+    "category": "建築物",
+    "name_jp": "廃都の照明セット",
+    "icon": ""
+  },
+  {
+    "level": 16,
+    "tech_id": "WeaponDisplay",
+    "cost": 1,
+    "category": "建築物",
+    "name_jp": "武器展示セット",
+    "icon": ""
+  },
+  {
+    "level": 19,
+    "tech_id": "GoldBars",
+    "cost": 1,
+    "category": "建築物",
+    "name_jp": "偽物の金塊",
+    "icon": ""
+  },
+  {
+    "level": 50,
+    "tech_id": "EagleStatueReplica",
+    "cost": 1,
+    "category": "建築物",
+    "name_jp": "模型の大鷲の像",
+    "icon": ""
+  },
+  {
+    "level": 72,
+    "tech_id": "WhaleShrineReplica",
+    "cost": 1,
+    "category": "建築物",
+    "name_jp": "模型の残響の祠",
+    "icon": ""
+  },
+  {
+    "level": 62,
+    "tech_id": "SaintCentaurStatue",
+    "cost": 1,
+    "category": "建築物",
+    "name_jp": "セイントール像",
+    "icon": ""
+  },
+  {
+    "level": 62,
+    "tech_id": "BlackCentaurStatue",
+    "cost": 1,
+    "category": "建築物",
+    "name_jp": "ベイントール像",
+    "icon": ""
+  },
+  {
+    "level": 63,
+    "tech_id": "IceHorse_DarkStatue",
+    "cost": 1,
+    "category": "建築物",
+    "name_jp": "グレイシャドウ像",
+    "icon": ""
+  },
+  {
+    "level": 64,
+    "tech_id": "PoseidonOrcaStatue",
+    "cost": 1,
+    "category": "建築物",
+    "name_jp": "ネプティオス像",
+    "icon": ""
+  },
+  {
+    "level": 80,
+    "tech_id": "KingWhaleStatue",
+    "cost": 1,
+    "category": "建築物",
+    "name_jp": "グランジーラ像",
+    "icon": ""
+  },
+  {
+    "level": 80,
+    "tech_id": "WorldTreeDragonStatue",
+    "cost": 1,
+    "category": "建築物",
+    "name_jp": "ゼロヴァース像",
+    "icon": ""
   }
 ]

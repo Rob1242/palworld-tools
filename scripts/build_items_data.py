@@ -156,7 +156,8 @@ def main():
             "name_en": it["name"],
             "name_jp": jp_name,
             "name_jp_literal": name_jp_literal,
-            "icon": "game_data/icons/items/" + stem + ".webp",
+            # sync_items.py が足した品でアイコンの画像が無い物は icon が空。壊れた画像にせず代わりの絵にする
+            "icon": "game_data/icons/items/" + stem + ".webp" if stem else "game_data/icons/T_icon_unknown.webp",
             "category": category,
             "subcategory": subcategory,
             "rarity": it["rarity"],
