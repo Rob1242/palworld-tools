@@ -41,7 +41,7 @@
     { name: "早見表", url: "palworld_reference.html" },
     { name: "テクノロジー", url: "palworld_technology.html" },
     { name: "ミッション一覧", url: "palworld_map.html?view=missions" },
-    { name: "素質値計算機", url: "palworld_iv_calc.html" },
+    { name: "個体値(素質値)計算機", url: "palworld_iv_calc.html" },
     { name: "経験値計算機", url: "palworld_exp_calc.html" },
     { name: "素材計算機", url: "palworld_material_calc.html" },
     { name: "ソウル計算機", url: "palworld_soul_calc.html" },

@@ -65,7 +65,7 @@ def shell():
     """dex.html から共通部品を読み取る。"""
     d = (ROOT / "palworld_dex.html").read_text(encoding="utf-8")
     header = pick(r'<header class="top">.*?</header>', d, "ヘッダー")
-    header = header.replace(' class="current"', "")
+    header = header.replace(' class="current"', "").replace("パル図鑑(検索・絞り込み)", "パル図鑑")
     header = re.sub(r'<h1 class="title glitch-hover"([^>]*)>(.*?)</h1>', r'<div class="title glitch-hover"\1>\2</div>', header, flags=re.S)
     css = pick(r'<link rel="stylesheet" href="shared/design-system\.css[^"]*">', d, "design-system.css")
     ver = re.search(r"\?v=(\w+)", css).group(1)
@@ -213,7 +213,7 @@ def main():
         path=LIST_NAME, og_image=f"{SITE_URL}/game_data/art/hero_sphere_2.webp",
         body=f"""  <p class="crumbs"><a href="palworld_home.html">ホーム</a> › <a href="palworld_dex.html">パル図鑑</a> › 全パル一覧</p>
   <div class="section"><h2>パル一覧(全{n}体)</h2>
-  <h1 class="dname" style="font-size:22px;margin-bottom:12px;">パル一覧(全{n}体)</h1>
+  <h1 class="dname" style="font-size:22px;margin-bottom:12px;">パル一覧 全{n}体</h1>
   <ul class="pal-list">
 {items}
   </ul></div>

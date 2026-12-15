@@ -499,6 +499,8 @@
     /* 狭い画面では吹き出しが場所を食うので、相棒だけ置く(押せば出る) */
     .arc-mascot{gap:var(--px);}
     .arc-bubble{max-width:min(70vw,320px);margin-bottom:0;}
+    /* 見出しは検索の題名と同じ長さなので、小さくして言葉の切れ目で折る */
+    .wrap h1.title, .wrap h1.brand-title{font-size:20px;line-height:1.35;word-break:auto-phrase;text-wrap:balance;}
     .arc-plaque-in{font-size:11px;padding:var(--px) calc(var(--px)*3);}
     html>body{padding:calc(var(--px)*4) calc(var(--px)*4) calc(var(--px)*16);}
     body>.wrap{

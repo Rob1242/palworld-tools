@@ -37,6 +37,13 @@ function applyViewMeta(view){
   const meta = VIEW_META[view];
   const url = view === "map" ? BASE_URL : `${BASE_URL}?view=${view}`;
   document.getElementById("pageTitle").textContent = meta.title;
+  // 見出しと上の看板も題名にそろえる(看板は shared/arcade.js が後から作るので、無い時もある)
+  const heading = meta.title.split(" | ")[0].replace("パルワールド ", "");
+  const h1 = document.querySelector("h1.title");
+  h1.lastChild.textContent = heading;
+  h1.dataset.text = heading;
+  const plaque = document.querySelector(".arc-plaque em");
+  if(plaque) plaque.textContent = heading;
   document.getElementById("metaDesc").setAttribute("content", meta.desc);
   document.getElementById("ogTitle").setAttribute("content", meta.title);
   document.getElementById("ogDesc").setAttribute("content", meta.desc);
