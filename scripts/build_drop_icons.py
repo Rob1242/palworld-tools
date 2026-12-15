@@ -1,5 +1,6 @@
 import json
 
+import game_tables as G
 from js_data_writer import write_js_consts
 
 DEX_PATH = "palworld_dex_data.json"
@@ -165,6 +166,11 @@ def main():
     # 長い名前から順にマッチさせる(短い名前が別パル名の接頭辞になるのを防ぐ)
     jp_to_en_sorted = dict(sorted(jp_to_en.items(), key=lambda kv: -len(kv[0])))
 
+    raw_assets = {}  # 日本語名 -> {asset}(生のドロップの表に出てくる品)
+    for rows in G.drops().values():
+        for r in rows:
+            raw_assets.setdefault(G.item_name(r["item"]), set()).add(r["item"])
+
     unique_items = set()
     for pid, info in extra.items():
         for drop in info.get("drops", []):
@@ -187,6 +193,9 @@ def main():
                 unresolved.append((name, f"asset '{asset}' not in items.json"))
                 continue
         icon = try_pal_specific_match(name, jp_to_en_sorted, en_to_pal_asset, items_by_asset)
+        if not icon and len(raw_assets.get(name, ())) == 1:
+            # 1.1 で増えた品は名前の対応表に無い。生の表の asset が items.json にそのままあれば、それで引く
+            icon = (items_by_asset.get(next(iter(raw_assets[name]))) or {}).get("icon")
         if icon:
             icon_map[name] = to_game_data_path(icon)
         else:

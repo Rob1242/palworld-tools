@@ -1,3 +1,5 @@
+# drops / innate_passives は scripts/sync_skills.py --post が上書きする(生のゲームの表から作る)。
+# このスクリプトを流したら、必ずその後で sync_skills.py --post を流すこと(流さないと古い値に戻る)。
 import glob
 import json
 

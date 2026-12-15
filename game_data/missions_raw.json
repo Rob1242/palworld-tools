@@ -1069,5 +1069,275 @@
     "reward": "Exp +35,490",
     "next": null,
     "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_BossCapture_Lily",
+    "title": "汝、己を欺くなかれ",
+    "category": "サブミッション",
+    "desc": "あなたは、竹林の民からリリィを探して欲しいと頼まれた。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_TowerBossAwaken_Lily",
+    "title": "約束を守るために",
+    "category": "サブミッション",
+    "desc": "あなたから世界樹と災厄に関する話を聞いたリリィは、更なる力を求めているようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_TowerBossRejoin_Lily",
+    "title": "リリィからの依頼",
+    "category": "サブミッション",
+    "desc": "リリィは、あなたに手伝ってほしいことがあるようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_BossCapture_ElectricBoss",
+    "title": "再燃する魂",
+    "category": "サブミッション",
+    "desc": "あなたは、永炎の同志の信者から\nアクセルの魂に炎を取り戻してほしいと頼まれた。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_BossCapture_SnowBoss",
+    "title": "要観察対象",
+    "category": "サブミッション",
+    "desc": "あなたは、遺伝子研究部隊の隊員から\nヴィクターの元へ向かってほしいと頼まれた。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_TowerBossAwaken_SnowBoss",
+    "title": "能力向上実験",
+    "category": "サブミッション",
+    "desc": "災厄への備えを万全にするため\nヴィクターは、更なる力を求めているようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_TowerBossRejoin_SnowBoss",
+    "title": "ヴィクターの依頼",
+    "category": "サブミッション",
+    "desc": "ヴィクターは、あなたに手伝ってほしいことがあるようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_TowerBossRejoin_Awaken_SnowBoss",
+    "title": "ヴィクターの依頼",
+    "category": "サブミッション",
+    "desc": "ヴィクターは、あなたに手伝ってほしいことがあるようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_TowerBossAwaken_SakurajimaBoss",
+    "title": "永遠を討ち破らん",
+    "category": "サブミッション",
+    "desc": "あなたから世界樹と災厄に関する話を聞いたサヤは、更なる力を求めているようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_TowerBossRejoin_SakurajimaBoss",
+    "title": "サヤの依頼",
+    "category": "サブミッション",
+    "desc": "サヤは、あなたに手伝ってほしいことがあるようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_TowerBossRejoin_Awaken_SakurajimaBoss",
+    "title": "サヤの依頼",
+    "category": "サブミッション",
+    "desc": "サヤは、あなたに手伝ってほしいことがあるようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_BossCapture_VikingBoss",
+    "title": "真なる王",
+    "category": "サブミッション",
+    "desc": "あなたは、天落の民からビョルンを探して欲しいと頼まれた。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_TowerBossAwaken_VikingBoss",
+    "title": "いざ、共に征かん",
+    "category": "サブミッション",
+    "desc": "ビョルンは、災厄を打ち倒すため\n更なる力を求めているようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_TowerBossRejoin_VikingBoss",
+    "title": "ビョルンの依頼",
+    "category": "サブミッション",
+    "desc": "ビョルンは、あなたに手伝ってほしいことがあるようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_TowerBossRejoin_Awaken_VikingBoss",
+    "title": "ビョルンの依頼",
+    "category": "サブミッション",
+    "desc": "ビョルンは、あなたに手伝ってほしいことがあるようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_TowerBossAwaken_SorajimaBoss",
+    "title": "夜明けを拓くために",
+    "category": "サブミッション",
+    "desc": "決意を固めたアウリは、更なる力を求めているようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_TowerBossRejoin_SorajimaBoss",
+    "title": "アウリの依頼",
+    "category": "サブミッション",
+    "desc": "アウリは、あなたに手伝ってほしいことがあるようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_TowerBossRejoin_Awaken_SorajimaBoss",
+    "title": "アウリの依頼",
+    "category": "サブミッション",
+    "desc": "アウリは、あなたに手伝ってほしいことがあるようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_TowerBossAwaken_ElectricBoss",
+    "title": "更なる高みへ",
+    "category": "サブミッション",
+    "desc": "あなたから世界樹と災厄に関する話を聞いたアクセルは、更なる力を求めているようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_TowerBossRejoin_ElectricBoss",
+    "title": "アクセルの依頼",
+    "category": "サブミッション",
+    "desc": "アクセルは、あなたとの再戦を望んでいるようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_TowerBossRejoin_Awaken_ElectricBoss",
+    "title": "アクセルの依頼",
+    "category": "サブミッション",
+    "desc": "アクセルは、あなたとの再戦を望んでいるようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_BossCapture_DesertBoss",
+    "title": "獄中の支配者",
+    "category": "サブミッション",
+    "desc": "あなたは、砂漠の民から\n獄中のマーカスに言うことを聞かせてほしいと頼まれた。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_BossCapture_Saya",
+    "title": "自由に酔いしれて",
+    "category": "サブミッション",
+    "desc": "あなたは、サヤからとあるものの収集を頼まれた。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_BossCapture_WorldTreeDragon",
+    "title": "星の終わり",
+    "category": "サブミッション",
+    "desc": "あなたは、風立ちの島の浜辺でゼナーラと再会した。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_TowerBossAwaken_GrassBoss",
+    "title": "あんたとなら",
+    "category": "サブミッション",
+    "desc": "あなたから世界樹と災厄に関する話を聞いたゾーイは、更なる力を求めているようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_TowerBossAwaken_DesertBoss",
+    "title": "弱肉強食",
+    "category": "サブミッション",
+    "desc": "あなたから世界樹と災厄に関する話を聞いたマーカスは、更なる力を求めているようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_TowerBossRejoin_DesertBoss",
+    "title": "マーカスの依頼",
+    "category": "サブミッション",
+    "desc": "マーカスは、あなたに手伝ってほしいことがあるようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_SkinChange",
+    "title": "パルにも衣装",
+    "category": "サブミッション",
+    "desc": "あなたは、オシャレなパルテイマーから「パルおめかし装置」について教わった。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_BossCapture_Auri",
+    "title": "千秋万古、春届きて",
+    "category": "サブミッション",
+    "desc": "あなたは、天陽郷の民からアウリを助けて欲しいと頼まれた。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
+  },
+  {
+    "id": "Sub_BossRejoin_WorldTreeDragon",
+    "title": "新生",
+    "category": "サブミッション",
+    "desc": "ゼナーラは、あなたに素材を集めてきてほしいようだ。",
+    "reward": null,
+    "next": null,
+    "icon": "https://cdn.paldb.cc/image/Pal/Texture/UI/InGame/T_icon_Compass_Quest_1.webp"
   }
 ]

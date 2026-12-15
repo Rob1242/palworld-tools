@@ -222,7 +222,7 @@
   "cooltime": "10",
   "power": "300",
   "aggregate": null,
-  "effect_jp": "クトゥルフのめだまの専用スキル。\r\n４体のしもべを召喚する。しもべは敵に向かっていき、ぶつかってダメージを与える。しもべは攻撃されるか一定時間が経過すると消滅する。"
+  "effect_jp": "クトゥルフのめだまの専用スキル。\r\n４匹のしもべを召喚する。しもべは敵に向かっていき、ぶつかってダメージを与える。しもべは攻撃されるか一定時間が経過すると消滅する。"
  },
  "Unique_DarkAlien_JumpScractch": {
   "asset": "Unique_DarkAlien_JumpScractch",
@@ -2407,7 +2407,7 @@
   "jp_name": "浄化の光",
   "element": "無",
   "cooltime": "100",
-  "power": "250",
+  "power": "1250",
   "aggregate": null,
   "effect_jp": "レジェンディアの専用スキル。\r\n上空に跳びあがり、莫大なエネルギーを凝縮して地面へと放つ。\r\n舞い降りた光球は、地上の全てを浄化する"
  },
@@ -2661,7 +2661,7 @@
   "cooltime": "12",
   "power": "200",
   "aggregate": null,
-  "effect_jp": "グランジーラの専用スキル。\r\n敵の周りに大量の泡を生成し、取り囲んで攻撃する。"
+  "effect_jp": "グランジーラの専用スキル。\r\n敵の周りを取り囲むように大量の泡を生成する。\r\n泡は中心に向かって収束した後に爆発を起こす。"
  },
  "DiversionLaser": {
   "asset": "DiversionLaser",
@@ -2814,7 +2814,7 @@
   "cooltime": "30",
   "power": "700",
   "aggregate": null,
-  "effect_jp": "グランジーラの専用スキル。\r\n水中に潜り、少し経った後に大きく飛び出す。\r\n飛び出した勢いで、周囲に広がる波紋が発生する。"
+  "effect_jp": "グランジーラの専用スキル。\r\n水中に潜り、少し経った後に大きく飛び出す。\r\n飛び込んだ勢いで、周囲に広がる波紋が発生する。"
  },
  "Unique_BlueSkyDragon_DrainStorm": {
   "asset": "Unique_BlueSkyDragon_DrainStorm",
@@ -2832,7 +2832,7 @@
   "cooltime": "40",
   "power": "800",
   "aggregate": null,
-  "effect_jp": "グランジーラの専用スキル。\r\n天に向かって飛翔し、複数の巨大な竜巻を発生させる。\r\n竜巻はゆっくりと敵を追尾していく。"
+  "effect_jp": "グランジーラの専用スキル。\r\n複数の巨大な竜巻を発生させる。\r\n竜巻はゆっくりと敵を追尾していく。"
  },
  "Psychokinesis": {
   "asset": "Psychokinesis",
@@ -3052,30 +3052,30 @@
  },
  "Unique_WorldTreeDragon_PaldiumShot": {
   "asset": "Unique_WorldTreeDragon_PaldiumShot",
-  "jp_name": "Unique_WorldTreeDragon_PaldiumShot",
+  "jp_name": "アースグレイザー",
   "element": null,
   "cooltime": "5",
   "power": "400",
   "aggregate": null,
-  "effect_jp": ""
+  "effect_jp": "ゼロヴァースの専用スキル。\r\n敵を追尾する複数の光弾を前方に発射する。\r\nパートナースキルによる強化中は\r\n発射される光弾の数が増加する。"
  },
  "Unique_WorldTreeDragon_PaldiumCannon": {
   "asset": "Unique_WorldTreeDragon_PaldiumCannon",
-  "jp_name": "Unique_WorldTreeDragon_PaldiumCannon",
+  "jp_name": "ハイパーブレーザー",
   "element": null,
   "cooltime": "20",
   "power": "700",
   "aggregate": null,
-  "effect_jp": ""
+  "effect_jp": "ゼロヴァースの専用スキル。\r\n前傾姿勢になって力を溜め、\r\n高出力のエネルギー砲を発射する。"
  },
  "Unique_WorldTreeDragon_PaldiumRain": {
   "asset": "Unique_WorldTreeDragon_PaldiumRain",
-  "jp_name": "Unique_WorldTreeDragon_PaldiumRain",
+  "jp_name": "カスケードシャワー",
   "element": null,
   "cooltime": "5",
   "power": "500",
   "aggregate": null,
-  "effect_jp": ""
+  "effect_jp": "ゼロヴァースの専用スキル。\r\n複数の光弾を上空に発射し、敵に降り注がせる。\r\nパートナースキルによる強化中は\r\n発射される光弾の数が増加する。"
  },
  "Unique_WorldTreeDragon_PaldiumExplosion": {
   "asset": "Unique_WorldTreeDragon_PaldiumExplosion",
@@ -3388,7 +3388,7 @@
   "jp_name": "GrassGolem_PartnerSkill",
   "element": "草",
   "cooltime": "0",
-  "power": "600",
+  "power": "1",
   "aggregate": null,
   "effect_jp": ""
  },
@@ -3406,18 +3406,18 @@
   "jp_name": "Unique_WorldTreeDragon_Supernova",
   "element": null,
   "cooltime": "99",
-  "power": "1000",
+  "power": "2500",
   "aggregate": null,
   "effect_jp": ""
  },
  "Unique_WorldTreeDragon_HaloBeam": {
   "asset": "Unique_WorldTreeDragon_HaloBeam",
-  "jp_name": "Unique_WorldTreeDragon_HaloBeam",
+  "jp_name": "エクリプス",
   "element": null,
   "cooltime": "20",
   "power": "750",
   "aggregate": null,
-  "effect_jp": ""
+  "effect_jp": "ゼロヴァースの専用スキル。\r\nパートナースキルによる強化中のみ発動可能。\r\n回転する輪から超高威力の光線を放つ。\r\n輪は光線を照射したまま360°旋回し、\r\n遍く全てを滅ぼす。\r\nカメラの上下操作で照射の角度を変更可能。"
  },
  "Unique_WorldTreeDragon_LaserGliding": {
   "asset": "Unique_WorldTreeDragon_LaserGliding",
@@ -3430,19 +3430,19 @@
  },
  "Unique_WorldTreeDragon_HaloCutter": {
   "asset": "Unique_WorldTreeDragon_HaloCutter",
-  "jp_name": "Unique_WorldTreeDragon_HaloCutter",
+  "jp_name": "アークパルサー",
   "element": null,
   "cooltime": "10",
   "power": "600",
   "aggregate": null,
-  "effect_jp": ""
+  "effect_jp": "ゼロヴァースの専用スキル。\r\nパートナースキルによる強化中のみ発動可能。\r\n高速回転する輪を飛ばし、敵を切り裂く。\r\nこれを三度繰り返す。"
  },
  "GrassGolem_Dark_PartnerSkill": {
   "asset": "GrassGolem_Dark_PartnerSkill",
   "jp_name": "GrassGolem_Dark_PartnerSkill",
   "element": "闇",
   "cooltime": "0",
-  "power": "600",
+  "power": "1",
   "aggregate": null,
   "effect_jp": ""
  },
@@ -3454,5 +3454,104 @@
   "power": "900",
   "aggregate": null,
   "effect_jp": ""
+ },
+ "Unique_KingWhale_Maelstrom_Ultra": {
+  "asset": "Unique_KingWhale_Maelstrom_Ultra",
+  "jp_name": "ハイメイルストローム",
+  "element": "水",
+  "cooltime": "24",
+  "power": "600",
+  "aggregate": null,
+  "effect_jp": "強化されたグランジーラの専用スキル。\r\n敵の周りに、渦を生成する。\r\n渦は敵を引き寄せながら中心に向かって収縮していき、\r\n最後は爆発して水柱を上げる。"
+ },
+ "Unique_KingWhale_HomingBubble_Ultra": {
+  "asset": "Unique_KingWhale_HomingBubble_Ultra",
+  "jp_name": "ハイバブルレイン",
+  "element": "水",
+  "cooltime": "12",
+  "power": "240",
+  "aggregate": null,
+  "effect_jp": "強化されたグランジーラの専用スキル。\r\n追尾する泡を大量に発射する。\r\n泡は着弾後もその場に留まる。\r\n泡は触れるか数秒経つと弾け、ダメージを与える。"
+ },
+ "Unique_KingWhale_AquaTornado_Ultra": {
+  "asset": "Unique_KingWhale_AquaTornado_Ultra",
+  "jp_name": "ハイアクアトルネード",
+  "element": "水",
+  "cooltime": "40",
+  "power": "960",
+  "aggregate": null,
+  "effect_jp": "強化されたグランジーラの専用スキル。\r\n複数の巨大な竜巻を発生させる。\r\n竜巻はゆっくりと敵を追尾していく。"
+ },
+ "Unique_KingWhale_AquaBlade_Ultra": {
+  "asset": "Unique_KingWhale_AquaBlade_Ultra",
+  "jp_name": "ハイマリンブレード",
+  "element": "水",
+  "cooltime": "16",
+  "power": "360",
+  "aggregate": null,
+  "effect_jp": "強化されたグランジーラの専用スキル。\r\n鋭い水の刃を3連続で飛ばして攻撃する。"
+ },
+ "CreepingBubble_Ultra": {
+  "asset": "CreepingBubble_Ultra",
+  "jp_name": "ハイバブルマーチ",
+  "element": "水",
+  "cooltime": "12",
+  "power": "240",
+  "aggregate": null,
+  "effect_jp": "強化されたグランジーラの専用スキル。\r\n敵の周りを取り囲むように大量の泡を生成する。\r\n泡は中心に向かって収束した後に大きな爆発を起こす。"
+ },
+ "Unique_KingWhale_WaveTackle_Ultra": {
+  "asset": "Unique_KingWhale_WaveTackle_Ultra",
+  "jp_name": "ハイタイダルチャージ",
+  "element": "水",
+  "cooltime": "20",
+  "power": "480",
+  "aggregate": null,
+  "effect_jp": "強化されたグランジーラの専用スキル。\r\n全身を敵にぶつけ、大きな波を発生させる。"
+ },
+ "Unique_KingWhale_Breaching_Ultra": {
+  "asset": "Unique_KingWhale_Breaching_Ultra",
+  "jp_name": "ハイグランドブリーチ",
+  "element": "水",
+  "cooltime": "30",
+  "power": "840",
+  "aggregate": null,
+  "effect_jp": "強化されたグランジーラの専用スキル。\r\n水中に潜り、少し経った後に大きく飛び出す。\r\n飛び込んだ勢いで、周囲に広がる波紋が発生する。"
+ },
+ "Unique_ForestBoss_Otomo_MeleeCombo": {
+  "asset": "Unique_ForestBoss_Otomo_MeleeCombo",
+  "jp_name": "愛護槍術",
+  "element": "草",
+  "cooltime": "5",
+  "power": "100",
+  "aggregate": null,
+  "effect_jp": "槍で敵を攻撃する。\r\nパルを保護するため、リリィが独自に鍛え上げた槍術。"
+ },
+ "Unique_SakurajimaBoss_Otomo_MeleeCombo": {
+  "asset": "Unique_SakurajimaBoss_Otomo_MeleeCombo",
+  "jp_name": "月花の舞",
+  "element": "闇",
+  "cooltime": "5",
+  "power": "100",
+  "aggregate": null,
+  "effect_jp": "刀で敵を攻撃する。\r\n舞いを思わせる刀捌きは、風に踊る桜花の如く。"
+ },
+ "Unique_VikingBoss_Otomo_MeleeCombo": {
+  "asset": "Unique_VikingBoss_Otomo_MeleeCombo",
+  "jp_name": "氷砕槌",
+  "element": "氷",
+  "cooltime": "5",
+  "power": "100",
+  "aggregate": null,
+  "effect_jp": "大槌で敵を攻撃する。\r\n豪快な一振りで、敵対者を容赦なく叩き潰す。"
+ },
+ "Unique_SorajimaBoss_Otomo_MeleeCombo": {
+  "asset": "Unique_SorajimaBoss_Otomo_MeleeCombo",
+  "jp_name": "蒼龍拳",
+  "element": "水",
+  "cooltime": "5",
+  "power": "100",
+  "aggregate": null,
+  "effect_jp": "拳で敵を攻撃する。\r\n流麗な動きから繰り出される打撃は、岩をも砕く。"
  }
 }

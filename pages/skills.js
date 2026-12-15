@@ -6,7 +6,7 @@ function renderChips(){
   document.getElementById("elementChips").innerHTML = chips.map(el => {
     const info = ELEMENTS.find(e => e.element === el);
     return `<div class="chip ${state.element === el ? "active" : ""}" data-el="${el}">
-      ${info ? `<img src="${info.icon}" alt="">` : ""}${info ? info.jp : el}
+      ${info ? `<img src="${info.icon}" alt="" onerror="this.style.display='none'">` : ""}${info ? info.jp : el}
     </div>`;
   }).join("");
   document.querySelectorAll(".chip").forEach(el => {
@@ -36,7 +36,7 @@ function renderGrid(){
   }
   grid.innerHTML = list.map(s => `
     <div class="card" data-asset="${s.asset}">
-      <div class="icon-wrap" style="background:${s.element_color}33;border-color:${s.element_color};"><img src="${s.element_icon}" alt=""></div>
+      <div class="icon-wrap" style="background:${s.element_color}33;border-color:${s.element_color};"><img src="${s.element_icon}" alt="" onerror="this.style.display='none'"></div>
       <div class="sname">${s.name_jp}</div>
       <div class="element-badge" style="background:${s.element_color}33;color:${s.element_color};">${s.element_jp}</div>
       <div class="stat-row"><span>威力<b>${s.power}</b></span><span>CT<b>${s.cooldown}s</b></span></div>
@@ -90,7 +90,7 @@ async function openModal(asset){
   document.getElementById("detailContent").innerHTML = `
     <div class="detail-box">
       <div class="modal-head">
-        <div class="icon-wrap" style="background:${s.element_color}33;border-color:${s.element_color};"><img src="${s.element_icon}" alt=""></div>
+        <div class="icon-wrap" style="background:${s.element_color}33;border-color:${s.element_color};"><img src="${s.element_icon}" alt="" onerror="this.style.display='none'"></div>
         <div>
           <h3>${s.name_jp}</h3>
           <div class="en-name">${s.name_en}</div>

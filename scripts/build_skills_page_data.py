@@ -14,6 +14,7 @@ from js_data_writer import write_js_consts
 ELEMENT_JP = {
     "Normal": "無", "Fire": "炎", "Water": "水", "Electricity": "電気",
     "Leaf": "草", "Dark": "闇", "Dragon": "竜", "Earth": "土", "Ice": "氷",
+    "None": "属性なし",  # ゼロヴァース専用技(生の表の Element が None)。内部名のまま表に出さない
 }
 
 SKILLS_PATH = "game_data/skills.json"

@@ -899,7 +899,7 @@
         {
             "name": "AdditionalEffect_Burn_PartnerSkill_KabukiMan_1",
             "asset": "AdditionalEffect_Burn_PartnerSkill_KabukiMan_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Burn +2%",
             "effect1": 2.0,
@@ -927,7 +927,7 @@
         {
             "name": "AdditionalEffect_Burn_PartnerSkill_KabukiMan_2",
             "asset": "AdditionalEffect_Burn_PartnerSkill_KabukiMan_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Burn +3%",
             "effect1": 3.0,
@@ -955,7 +955,7 @@
         {
             "name": "AdditionalEffect_Burn_PartnerSkill_KabukiMan_3",
             "asset": "AdditionalEffect_Burn_PartnerSkill_KabukiMan_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Burn +4%",
             "effect1": 4.0,
@@ -983,7 +983,7 @@
         {
             "name": "AdditionalEffect_Burn_PartnerSkill_KabukiMan_4",
             "asset": "AdditionalEffect_Burn_PartnerSkill_KabukiMan_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Burn +5%",
             "effect1": 5.0,
@@ -1011,7 +1011,7 @@
         {
             "name": "AdditionalEffect_Burn_PartnerSkill_KabukiMan_5",
             "asset": "AdditionalEffect_Burn_PartnerSkill_KabukiMan_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Burn +6%",
             "effect1": 6.0,
@@ -1039,7 +1039,7 @@
         {
             "name": "AdditionalEffect_Burn_Ride_1",
             "asset": "AdditionalEffect_Burn_Ride_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Burn +2%",
             "effect1": 2.0,
@@ -1067,7 +1067,7 @@
         {
             "name": "AdditionalEffect_Burn_Ride_2",
             "asset": "AdditionalEffect_Burn_Ride_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Burn +3%",
             "effect1": 3.0,
@@ -1095,7 +1095,7 @@
         {
             "name": "AdditionalEffect_Burn_Ride_3",
             "asset": "AdditionalEffect_Burn_Ride_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Burn +4%",
             "effect1": 4.0,
@@ -1123,7 +1123,7 @@
         {
             "name": "AdditionalEffect_Burn_Ride_4",
             "asset": "AdditionalEffect_Burn_Ride_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Burn +5%",
             "effect1": 5.0,
@@ -1151,7 +1151,7 @@
         {
             "name": "AdditionalEffect_Burn_Ride_5",
             "asset": "AdditionalEffect_Burn_Ride_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Burn +6%",
             "effect1": 6.0,
@@ -1179,7 +1179,7 @@
         {
             "name": "AdditionalEffect_Darkness_PartnerSkill_SnakeGirl_1",
             "asset": "AdditionalEffect_Darkness_PartnerSkill_SnakeGirl_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Darkness +2%",
             "effect1": 2.0,
@@ -1207,7 +1207,7 @@
         {
             "name": "AdditionalEffect_Darkness_PartnerSkill_SnakeGirl_2",
             "asset": "AdditionalEffect_Darkness_PartnerSkill_SnakeGirl_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Darkness +3%",
             "effect1": 3.0,
@@ -1235,7 +1235,7 @@
         {
             "name": "AdditionalEffect_Darkness_PartnerSkill_SnakeGirl_3",
             "asset": "AdditionalEffect_Darkness_PartnerSkill_SnakeGirl_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Darkness +4%",
             "effect1": 4.0,
@@ -1263,7 +1263,7 @@
         {
             "name": "AdditionalEffect_Darkness_PartnerSkill_SnakeGirl_4",
             "asset": "AdditionalEffect_Darkness_PartnerSkill_SnakeGirl_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Darkness +5%",
             "effect1": 5.0,
@@ -1291,7 +1291,7 @@
         {
             "name": "AdditionalEffect_Darkness_PartnerSkill_SnakeGirl_5",
             "asset": "AdditionalEffect_Darkness_PartnerSkill_SnakeGirl_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Darkness +6%",
             "effect1": 6.0,
@@ -1319,7 +1319,7 @@
         {
             "name": "AdditionalEffect_Darkness_Ride_1",
             "asset": "AdditionalEffect_Darkness_Ride_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Darkness +2%",
             "effect1": 2.0,
@@ -1347,7 +1347,7 @@
         {
             "name": "AdditionalEffect_Darkness_Ride_2",
             "asset": "AdditionalEffect_Darkness_Ride_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Darkness +3%",
             "effect1": 3.0,
@@ -1375,7 +1375,7 @@
         {
             "name": "AdditionalEffect_Darkness_Ride_3",
             "asset": "AdditionalEffect_Darkness_Ride_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Darkness +4%",
             "effect1": 4.0,
@@ -1403,7 +1403,7 @@
         {
             "name": "AdditionalEffect_Darkness_Ride_4",
             "asset": "AdditionalEffect_Darkness_Ride_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Darkness +5%",
             "effect1": 5.0,
@@ -1431,7 +1431,7 @@
         {
             "name": "AdditionalEffect_Darkness_Ride_5",
             "asset": "AdditionalEffect_Darkness_Ride_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Darkness +6%",
             "effect1": 6.0,
@@ -1459,7 +1459,7 @@
         {
             "name": "AdditionalEffect_Electrical_PartnerSkill_ElecSnail_1",
             "asset": "AdditionalEffect_Electrical_PartnerSkill_ElecSnail_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Electrified +2%",
             "effect1": 2.0,
@@ -1487,7 +1487,7 @@
         {
             "name": "AdditionalEffect_Electrical_PartnerSkill_ElecSnail_2",
             "asset": "AdditionalEffect_Electrical_PartnerSkill_ElecSnail_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Electrified +3%",
             "effect1": 3.0,
@@ -1515,7 +1515,7 @@
         {
             "name": "AdditionalEffect_Electrical_PartnerSkill_ElecSnail_3",
             "asset": "AdditionalEffect_Electrical_PartnerSkill_ElecSnail_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Electrified +4%",
             "effect1": 4.0,
@@ -1543,7 +1543,7 @@
         {
             "name": "AdditionalEffect_Electrical_PartnerSkill_ElecSnail_4",
             "asset": "AdditionalEffect_Electrical_PartnerSkill_ElecSnail_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Electrified +5%",
             "effect1": 5.0,
@@ -1571,7 +1571,7 @@
         {
             "name": "AdditionalEffect_Electrical_PartnerSkill_ElecSnail_5",
             "asset": "AdditionalEffect_Electrical_PartnerSkill_ElecSnail_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Electrified +6%",
             "effect1": 6.0,
@@ -1599,7 +1599,7 @@
         {
             "name": "AdditionalEffect_Electrical_Ride_1",
             "asset": "AdditionalEffect_Electrical_Ride_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Electrified +2%",
             "effect1": 2.0,
@@ -1627,7 +1627,7 @@
         {
             "name": "AdditionalEffect_Electrical_Ride_2",
             "asset": "AdditionalEffect_Electrical_Ride_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Electrified +3%",
             "effect1": 3.0,
@@ -1655,7 +1655,7 @@
         {
             "name": "AdditionalEffect_Electrical_Ride_3",
             "asset": "AdditionalEffect_Electrical_Ride_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Electrified +4%",
             "effect1": 4.0,
@@ -1683,7 +1683,7 @@
         {
             "name": "AdditionalEffect_Electrical_Ride_4",
             "asset": "AdditionalEffect_Electrical_Ride_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Electrified +5%",
             "effect1": 5.0,
@@ -1711,7 +1711,7 @@
         {
             "name": "AdditionalEffect_Electrical_Ride_5",
             "asset": "AdditionalEffect_Electrical_Ride_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Electrified +6%",
             "effect1": 6.0,
@@ -1739,7 +1739,7 @@
         {
             "name": "AdditionalEffect_Freeze_Ride_1",
             "asset": "AdditionalEffect_Freeze_Ride_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Freeze +2%",
             "effect1": 2.0,
@@ -1767,7 +1767,7 @@
         {
             "name": "AdditionalEffect_Freeze_Ride_2",
             "asset": "AdditionalEffect_Freeze_Ride_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Freeze +3%",
             "effect1": 3.0,
@@ -1795,7 +1795,7 @@
         {
             "name": "AdditionalEffect_Freeze_Ride_3",
             "asset": "AdditionalEffect_Freeze_Ride_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Freeze +4%",
             "effect1": 4.0,
@@ -1823,7 +1823,7 @@
         {
             "name": "AdditionalEffect_Freeze_Ride_4",
             "asset": "AdditionalEffect_Freeze_Ride_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Freeze +5%",
             "effect1": 5.0,
@@ -1851,7 +1851,7 @@
         {
             "name": "AdditionalEffect_Freeze_Ride_5",
             "asset": "AdditionalEffect_Freeze_Ride_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Freeze +6%",
             "effect1": 6.0,
@@ -2019,7 +2019,7 @@
         {
             "name": "AdditionalEffect_IvyCling_PartnerSkill_LittleBriarRose_1",
             "asset": "AdditionalEffect_IvyCling_PartnerSkill_LittleBriarRose_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Ivy Cling +2%",
             "effect1": 2.0,
@@ -2047,7 +2047,7 @@
         {
             "name": "AdditionalEffect_IvyCling_PartnerSkill_LittleBriarRose_2",
             "asset": "AdditionalEffect_IvyCling_PartnerSkill_LittleBriarRose_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Ivy Cling +3%",
             "effect1": 3.0,
@@ -2075,7 +2075,7 @@
         {
             "name": "AdditionalEffect_IvyCling_PartnerSkill_LittleBriarRose_3",
             "asset": "AdditionalEffect_IvyCling_PartnerSkill_LittleBriarRose_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Ivy Cling +4%",
             "effect1": 4.0,
@@ -2103,7 +2103,7 @@
         {
             "name": "AdditionalEffect_IvyCling_PartnerSkill_LittleBriarRose_4",
             "asset": "AdditionalEffect_IvyCling_PartnerSkill_LittleBriarRose_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Ivy Cling +5%",
             "effect1": 5.0,
@@ -2131,7 +2131,7 @@
         {
             "name": "AdditionalEffect_IvyCling_PartnerSkill_LittleBriarRose_5",
             "asset": "AdditionalEffect_IvyCling_PartnerSkill_LittleBriarRose_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Ivy Cling +6%",
             "effect1": 6.0,
@@ -2159,7 +2159,7 @@
         {
             "name": "AdditionalEffect_IvyCling_Ride_1",
             "asset": "AdditionalEffect_IvyCling_Ride_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Ivy Cling +2%",
             "effect1": 2.0,
@@ -2187,7 +2187,7 @@
         {
             "name": "AdditionalEffect_IvyCling_Ride_2",
             "asset": "AdditionalEffect_IvyCling_Ride_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Ivy Cling +3%",
             "effect1": 3.0,
@@ -2215,7 +2215,7 @@
         {
             "name": "AdditionalEffect_IvyCling_Ride_3",
             "asset": "AdditionalEffect_IvyCling_Ride_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Ivy Cling +4%",
             "effect1": 4.0,
@@ -2243,7 +2243,7 @@
         {
             "name": "AdditionalEffect_IvyCling_Ride_4",
             "asset": "AdditionalEffect_IvyCling_Ride_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Ivy Cling +5%",
             "effect1": 5.0,
@@ -2271,7 +2271,7 @@
         {
             "name": "AdditionalEffect_IvyCling_Ride_5",
             "asset": "AdditionalEffect_IvyCling_Ride_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Ivy Cling +6%",
             "effect1": 6.0,
@@ -2299,7 +2299,7 @@
         {
             "name": "AdditionalEffect_Muddy_PartnerSkill_Serpent_Ground_1",
             "asset": "AdditionalEffect_Muddy_PartnerSkill_Serpent_Ground_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Muddy +2%",
             "effect1": 2.0,
@@ -2327,7 +2327,7 @@
         {
             "name": "AdditionalEffect_Muddy_PartnerSkill_Serpent_Ground_2",
             "asset": "AdditionalEffect_Muddy_PartnerSkill_Serpent_Ground_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Muddy +3%",
             "effect1": 3.0,
@@ -2355,7 +2355,7 @@
         {
             "name": "AdditionalEffect_Muddy_PartnerSkill_Serpent_Ground_3",
             "asset": "AdditionalEffect_Muddy_PartnerSkill_Serpent_Ground_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Muddy +4%",
             "effect1": 4.0,
@@ -2383,7 +2383,7 @@
         {
             "name": "AdditionalEffect_Muddy_PartnerSkill_Serpent_Ground_4",
             "asset": "AdditionalEffect_Muddy_PartnerSkill_Serpent_Ground_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Muddy +5%",
             "effect1": 5.0,
@@ -2411,7 +2411,7 @@
         {
             "name": "AdditionalEffect_Muddy_PartnerSkill_Serpent_Ground_5",
             "asset": "AdditionalEffect_Muddy_PartnerSkill_Serpent_Ground_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Muddy +6%",
             "effect1": 6.0,
@@ -2439,7 +2439,7 @@
         {
             "name": "AdditionalEffect_Muddy_Ride_1",
             "asset": "AdditionalEffect_Muddy_Ride_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Muddy +2%",
             "effect1": 2.0,
@@ -2467,7 +2467,7 @@
         {
             "name": "AdditionalEffect_Muddy_Ride_2",
             "asset": "AdditionalEffect_Muddy_Ride_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Muddy +3%",
             "effect1": 3.0,
@@ -2495,7 +2495,7 @@
         {
             "name": "AdditionalEffect_Muddy_Ride_3",
             "asset": "AdditionalEffect_Muddy_Ride_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Muddy +4%",
             "effect1": 4.0,
@@ -2523,7 +2523,7 @@
         {
             "name": "AdditionalEffect_Muddy_Ride_4",
             "asset": "AdditionalEffect_Muddy_Ride_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Muddy +5%",
             "effect1": 5.0,
@@ -2551,7 +2551,7 @@
         {
             "name": "AdditionalEffect_Muddy_Ride_5",
             "asset": "AdditionalEffect_Muddy_Ride_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Muddy +6%",
             "effect1": 6.0,
@@ -2579,7 +2579,7 @@
         {
             "name": "AdditionalEffect_Poison_PartnerSkill_FlowerPrince_1",
             "asset": "AdditionalEffect_Poison_PartnerSkill_FlowerPrince_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Poison +2%",
             "effect1": 2.0,
@@ -2607,7 +2607,7 @@
         {
             "name": "AdditionalEffect_Poison_PartnerSkill_FlowerPrince_2",
             "asset": "AdditionalEffect_Poison_PartnerSkill_FlowerPrince_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Poison +3%",
             "effect1": 3.0,
@@ -2635,7 +2635,7 @@
         {
             "name": "AdditionalEffect_Poison_PartnerSkill_FlowerPrince_3",
             "asset": "AdditionalEffect_Poison_PartnerSkill_FlowerPrince_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Poison +4%",
             "effect1": 4.0,
@@ -2663,7 +2663,7 @@
         {
             "name": "AdditionalEffect_Poison_PartnerSkill_FlowerPrince_4",
             "asset": "AdditionalEffect_Poison_PartnerSkill_FlowerPrince_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Poison +5%",
             "effect1": 5.0,
@@ -2691,7 +2691,7 @@
         {
             "name": "AdditionalEffect_Poison_PartnerSkill_FlowerPrince_5",
             "asset": "AdditionalEffect_Poison_PartnerSkill_FlowerPrince_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Poison +6%",
             "effect1": 6.0,
@@ -2719,7 +2719,7 @@
         {
             "name": "AdditionalEffect_Poison_Ride_1",
             "asset": "AdditionalEffect_Poison_Ride_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Poison +2%",
             "effect1": 2.0,
@@ -2747,7 +2747,7 @@
         {
             "name": "AdditionalEffect_Poison_Ride_2",
             "asset": "AdditionalEffect_Poison_Ride_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Poison +3%",
             "effect1": 3.0,
@@ -2775,7 +2775,7 @@
         {
             "name": "AdditionalEffect_Poison_Ride_3",
             "asset": "AdditionalEffect_Poison_Ride_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Poison +4%",
             "effect1": 4.0,
@@ -2803,7 +2803,7 @@
         {
             "name": "AdditionalEffect_Poison_Ride_4",
             "asset": "AdditionalEffect_Poison_Ride_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Poison +5%",
             "effect1": 5.0,
@@ -2831,7 +2831,7 @@
         {
             "name": "AdditionalEffect_Poison_Ride_5",
             "asset": "AdditionalEffect_Poison_Ride_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Poison +6%",
             "effect1": 6.0,
@@ -2859,7 +2859,7 @@
         {
             "name": "AdditionalEffect_Stun_Ride_1",
             "asset": "AdditionalEffect_Stun_Ride_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Stun +2%",
             "effect1": 2.0,
@@ -2887,7 +2887,7 @@
         {
             "name": "AdditionalEffect_Stun_Ride_2",
             "asset": "AdditionalEffect_Stun_Ride_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Stun +3%",
             "effect1": 3.0,
@@ -2915,7 +2915,7 @@
         {
             "name": "AdditionalEffect_Stun_Ride_3",
             "asset": "AdditionalEffect_Stun_Ride_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Stun +4%",
             "effect1": 4.0,
@@ -2943,7 +2943,7 @@
         {
             "name": "AdditionalEffect_Stun_Ride_4",
             "asset": "AdditionalEffect_Stun_Ride_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Stun +5%",
             "effect1": 5.0,
@@ -2971,7 +2971,7 @@
         {
             "name": "AdditionalEffect_Stun_Ride_5",
             "asset": "AdditionalEffect_Stun_Ride_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Stun +6%",
             "effect1": 6.0,
@@ -2999,7 +2999,7 @@
         {
             "name": "AdditionalEffect_Wetness_PartnerSkill_SleeveRabbit_1",
             "asset": "AdditionalEffect_Wetness_PartnerSkill_SleeveRabbit_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Wet +2%",
             "effect1": 2.0,
@@ -3027,7 +3027,7 @@
         {
             "name": "AdditionalEffect_Wetness_PartnerSkill_SleeveRabbit_2",
             "asset": "AdditionalEffect_Wetness_PartnerSkill_SleeveRabbit_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Wet +3%",
             "effect1": 3.0,
@@ -3055,7 +3055,7 @@
         {
             "name": "AdditionalEffect_Wetness_PartnerSkill_SleeveRabbit_3",
             "asset": "AdditionalEffect_Wetness_PartnerSkill_SleeveRabbit_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Wet +4%",
             "effect1": 4.0,
@@ -3083,7 +3083,7 @@
         {
             "name": "AdditionalEffect_Wetness_PartnerSkill_SleeveRabbit_4",
             "asset": "AdditionalEffect_Wetness_PartnerSkill_SleeveRabbit_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Wet +5%",
             "effect1": 5.0,
@@ -3111,7 +3111,7 @@
         {
             "name": "AdditionalEffect_Wetness_PartnerSkill_SleeveRabbit_5",
             "asset": "AdditionalEffect_Wetness_PartnerSkill_SleeveRabbit_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Wet +6%",
             "effect1": 6.0,
@@ -3139,7 +3139,7 @@
         {
             "name": "AdditionalEffect_Wetness_Ride_1",
             "asset": "AdditionalEffect_Wetness_Ride_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Wet +2%",
             "effect1": 2.0,
@@ -3167,7 +3167,7 @@
         {
             "name": "AdditionalEffect_Wetness_Ride_2",
             "asset": "AdditionalEffect_Wetness_Ride_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Wet +3%",
             "effect1": 3.0,
@@ -3195,7 +3195,7 @@
         {
             "name": "AdditionalEffect_Wetness_Ride_3",
             "asset": "AdditionalEffect_Wetness_Ride_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Wet +4%",
             "effect1": 4.0,
@@ -3223,7 +3223,7 @@
         {
             "name": "AdditionalEffect_Wetness_Ride_4",
             "asset": "AdditionalEffect_Wetness_Ride_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Wet +5%",
             "effect1": 5.0,
@@ -3251,7 +3251,7 @@
         {
             "name": "AdditionalEffect_Wetness_Ride_5",
             "asset": "AdditionalEffect_Wetness_Ride_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Wet +6%",
             "effect1": 6.0,
@@ -11455,7 +11455,7 @@
         {
             "name": "CatMage_Fire_PartnerSkill_1",
             "asset": "CatMage_Fire_PartnerSkill_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Sphere Recovery +10%",
             "effect1": 10.0,
@@ -11483,7 +11483,7 @@
         {
             "name": "CatMage_Fire_PartnerSkill_2",
             "asset": "CatMage_Fire_PartnerSkill_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Sphere Recovery +15%",
             "effect1": 15.0,
@@ -11511,7 +11511,7 @@
         {
             "name": "CatMage_Fire_PartnerSkill_3",
             "asset": "CatMage_Fire_PartnerSkill_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Sphere Recovery +20%",
             "effect1": 20.0,
@@ -11539,7 +11539,7 @@
         {
             "name": "CatMage_Fire_PartnerSkill_4",
             "asset": "CatMage_Fire_PartnerSkill_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Sphere Recovery +30%",
             "effect1": 30.0,
@@ -11567,7 +11567,7 @@
         {
             "name": "CatMage_Fire_PartnerSkill_5",
             "asset": "CatMage_Fire_PartnerSkill_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Sphere Recovery +50%",
             "effect1": 50.0,
@@ -28031,7 +28031,7 @@
         {
             "name": "FengyunDeeper_Electric_PartnerSkill_1",
             "asset": "FengyunDeeper_Electric_PartnerSkill_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Electrified +2%",
             "effect1": 2.0,
@@ -28059,7 +28059,7 @@
         {
             "name": "FengyunDeeper_Electric_PartnerSkill_2",
             "asset": "FengyunDeeper_Electric_PartnerSkill_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Electrified +3%",
             "effect1": 3.0,
@@ -28087,7 +28087,7 @@
         {
             "name": "FengyunDeeper_Electric_PartnerSkill_3",
             "asset": "FengyunDeeper_Electric_PartnerSkill_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Electrified +4%",
             "effect1": 4.0,
@@ -28115,7 +28115,7 @@
         {
             "name": "FengyunDeeper_Electric_PartnerSkill_4",
             "asset": "FengyunDeeper_Electric_PartnerSkill_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Electrified +5%",
             "effect1": 5.0,
@@ -28143,7 +28143,7 @@
         {
             "name": "FengyunDeeper_Electric_PartnerSkill_5",
             "asset": "FengyunDeeper_Electric_PartnerSkill_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Inflict Electrified +6%",
             "effect1": 6.0,
@@ -30243,7 +30243,7 @@
         {
             "name": "FullStomatch_Decrease_BaseCamp_1",
             "asset": "FullStomatch_Decrease_BaseCamp_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Fullness Drain -10%",
             "effect1": -10.0,
@@ -30271,7 +30271,7 @@
         {
             "name": "FullStomatch_Decrease_BaseCamp_2",
             "asset": "FullStomatch_Decrease_BaseCamp_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Fullness Drain -12%",
             "effect1": -12.0,
@@ -30299,7 +30299,7 @@
         {
             "name": "FullStomatch_Decrease_BaseCamp_3",
             "asset": "FullStomatch_Decrease_BaseCamp_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Fullness Drain -14%",
             "effect1": -14.0,
@@ -30327,7 +30327,7 @@
         {
             "name": "FullStomatch_Decrease_BaseCamp_4",
             "asset": "FullStomatch_Decrease_BaseCamp_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Fullness Drain -16%",
             "effect1": -16.0,
@@ -30355,7 +30355,7 @@
         {
             "name": "FullStomatch_Decrease_BaseCamp_5",
             "asset": "FullStomatch_Decrease_BaseCamp_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Fullness Drain -20%",
             "effect1": -20.0,
@@ -30383,7 +30383,7 @@
         {
             "name": "FullStomatch_Decrease_BaseCamp_SweetsSheep_Ground_1",
             "asset": "FullStomatch_Decrease_BaseCamp_SweetsSheep_Ground_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Fullness Drain -15%",
             "effect1": -15.0,
@@ -30411,7 +30411,7 @@
         {
             "name": "FullStomatch_Decrease_BaseCamp_SweetsSheep_Ground_2",
             "asset": "FullStomatch_Decrease_BaseCamp_SweetsSheep_Ground_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Fullness Drain -17%",
             "effect1": -17.0,
@@ -30439,7 +30439,7 @@
         {
             "name": "FullStomatch_Decrease_BaseCamp_SweetsSheep_Ground_3",
             "asset": "FullStomatch_Decrease_BaseCamp_SweetsSheep_Ground_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Fullness Drain -19%",
             "effect1": -19.0,
@@ -30467,7 +30467,7 @@
         {
             "name": "FullStomatch_Decrease_BaseCamp_SweetsSheep_Ground_4",
             "asset": "FullStomatch_Decrease_BaseCamp_SweetsSheep_Ground_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Fullness Drain -21%",
             "effect1": -21.0,
@@ -30495,7 +30495,7 @@
         {
             "name": "FullStomatch_Decrease_BaseCamp_SweetsSheep_Ground_5",
             "asset": "FullStomatch_Decrease_BaseCamp_SweetsSheep_Ground_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Fullness Drain -25%",
             "effect1": -25.0,
@@ -31895,7 +31895,7 @@
         {
             "name": "GrassRabbitMan_PartnerSkill",
             "asset": "GrassRabbitMan_PartnerSkill",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Jump Count +1%\r\nAirDash +1%",
             "effect1": 1.0,
@@ -34499,7 +34499,7 @@
         {
             "name": "JumpCount_Increase1_PartnerSkill",
             "asset": "JumpCount_Increase1_PartnerSkill",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Jump Count +1%",
             "effect1": 1.0,
@@ -39679,7 +39679,7 @@
         {
             "name": "Mutant_PartnerSkill_1",
             "asset": "Mutant_PartnerSkill_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Max Inventory Weight +300%\r\nLow Gravity +1%",
             "effect1": 300.0,
@@ -39707,7 +39707,7 @@
         {
             "name": "Babysitter",
             "asset": "MutationPal_Babysitter",
-            "rank": 4,
+            "rank": 6,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_04.webp",
             "description": "While at a base, increases egg production speed by +{EffectValue2}% and incubation speed by +{EffectValue1}% for Pals assigned to a Breeding Farm.",
             "effect1": 30.0,
@@ -39735,7 +39735,7 @@
         {
             "name": "Heavily Armored",
             "asset": "MutationPal_ExplosionResist",
-            "rank": 4,
+            "rank": 6,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_04.webp",
             "description": "Immune to Explosion Damage",
             "effect1": 100.0,
@@ -39763,7 +39763,7 @@
         {
             "name": "Immortality",
             "asset": "MutationPal_Immortal",
-            "rank": 4,
+            "rank": 6,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_04.webp",
             "description": "Life Steal +{EffectValue1}%\r\nPal Auto Health Regeneration Rate +{EffectValue2}%\r\nAttack +{EffectValue3}%",
             "effect1": 5.0,
@@ -39791,7 +39791,7 @@
         {
             "name": "Idiosyncratic",
             "asset": "MutationPal_Mutant",
-            "rank": 4,
+            "rank": 6,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_04.webp",
             "description": "Pal and Player Auto Health Regeneration Rate +{EffectValue1}%\r\nDefense +{EffectValue4}%\r\nImmune to Poison Damage\r\nImmune to Burn Damage",
             "effect1": 50.0,
@@ -43375,7 +43375,7 @@
         {
             "name": "Skymarcher",
             "asset": "RideJumpCount_Increase2",
-            "rank": 4,
+            "rank": 6,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_04.webp",
             "description": "Mounted Jump Count +2",
             "effect1": 2.0,
@@ -43795,7 +43795,7 @@
         {
             "name": "SelfAttackUp_Ride_1",
             "asset": "SelfAttackUp_Ride_1",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Attack +15%",
             "effect1": 15.0,
@@ -43823,7 +43823,7 @@
         {
             "name": "SelfAttackUp_Ride_2",
             "asset": "SelfAttackUp_Ride_2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Attack +17%",
             "effect1": 17.0,
@@ -43851,7 +43851,7 @@
         {
             "name": "SelfAttackUp_Ride_3",
             "asset": "SelfAttackUp_Ride_3",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Attack +20%",
             "effect1": 20.0,
@@ -43879,7 +43879,7 @@
         {
             "name": "SelfAttackUp_Ride_4",
             "asset": "SelfAttackUp_Ride_4",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Attack +24%",
             "effect1": 24.0,
@@ -43907,7 +43907,7 @@
         {
             "name": "SelfAttackUp_Ride_5",
             "asset": "SelfAttackUp_Ride_5",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Attack +30%",
             "effect1": 30.0,
@@ -46399,7 +46399,7 @@
         {
             "name": "Support_up2",
             "asset": "Support_up2",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Defense +5%",
             "effect1": 5.0,
@@ -51971,7 +51971,7 @@
         {
             "name": "WorkSuitabilityAddRank_Collection",
             "asset": "WorkSuitabilityAddRank_Collection",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Gathering +1%",
             "effect1": 1.0,
@@ -51999,7 +51999,7 @@
         {
             "name": "WorkSuitabilityAddRank_Cool",
             "asset": "WorkSuitabilityAddRank_Cool",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Cooling +1%",
             "effect1": 1.0,
@@ -52027,7 +52027,7 @@
         {
             "name": "WorkSuitabilityAddRank_Deforest",
             "asset": "WorkSuitabilityAddRank_Deforest",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Lumbering +1%",
             "effect1": 1.0,
@@ -52055,7 +52055,7 @@
         {
             "name": "WorkSuitabilityAddRank_EmitFlame",
             "asset": "WorkSuitabilityAddRank_EmitFlame",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Kindling +1%",
             "effect1": 1.0,
@@ -52083,7 +52083,7 @@
         {
             "name": "WorkSuitabilityAddRank_GenerateElectricity",
             "asset": "WorkSuitabilityAddRank_GenerateElectricity",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Generating Electricity +1%",
             "effect1": 1.0,
@@ -52111,7 +52111,7 @@
         {
             "name": "WorkSuitabilityAddRank_Handcraft",
             "asset": "WorkSuitabilityAddRank_Handcraft",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Handiwork +1%",
             "effect1": 1.0,
@@ -52139,7 +52139,7 @@
         {
             "name": "WorkSuitabilityAddRank_Mining",
             "asset": "WorkSuitabilityAddRank_Mining",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Mining +1%",
             "effect1": 1.0,
@@ -52167,7 +52167,7 @@
         {
             "name": "WorkSuitabilityAddRank_MonsterFarm",
             "asset": "WorkSuitabilityAddRank_MonsterFarm",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Ranching +1%",
             "effect1": 1.0,
@@ -52251,7 +52251,7 @@
         {
             "name": "WorkSuitabilityAddRank_MonsterFarm_ToBaseCampPal",
             "asset": "WorkSuitabilityAddRank_MonsterFarm_ToBaseCampPal",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Ranching +1%",
             "effect1": 1.0,
@@ -52279,7 +52279,7 @@
         {
             "name": "WorkSuitabilityAddRank_OilExtraction",
             "asset": "WorkSuitabilityAddRank_OilExtraction",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Oil Extraction +1%",
             "effect1": 1.0,
@@ -52307,7 +52307,7 @@
         {
             "name": "WorkSuitabilityAddRank_ProductMedicine",
             "asset": "WorkSuitabilityAddRank_ProductMedicine",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Medicine Production +1%",
             "effect1": 1.0,
@@ -52335,7 +52335,7 @@
         {
             "name": "WorkSuitabilityAddRank_Seeding",
             "asset": "WorkSuitabilityAddRank_Seeding",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Planting +1%",
             "effect1": 1.0,
@@ -52363,7 +52363,7 @@
         {
             "name": "WorkSuitabilityAddRank_Transport",
             "asset": "WorkSuitabilityAddRank_Transport",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Transporting +1%",
             "effect1": 1.0,
@@ -52391,7 +52391,7 @@
         {
             "name": "WorkSuitabilityAddRank_Watering",
             "asset": "WorkSuitabilityAddRank_Watering",
-            "rank": 1,
+            "rank": 0,
             "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_01.webp",
             "description": "Watering +1%",
             "effect1": 1.0,
@@ -53575,7 +53575,7 @@
             "display_power": 80,
             "cooldown": 4.0,
             "category": "BubbleShot",
-            "min_range": 1000,
+            "min_range": 400,
             "max_range": 3500,
             "max_height_diff": 3500,
             "effect_type_1": "Wetness",
@@ -53713,6 +53713,31 @@
             "is_explosion_damage": false,
             "camera_shake": "EPalPlayerDamageCameraShakeCategory::Waza_M",
             "description": "Panthalus's exclusive skill.\r\nGenerates a multitude of bubbles around the enemy to surround and attack them.",
+            "WazaPowerRate": null,
+            "MaxHitNum": null,
+            "HitInterval": null
+        },
+        {
+            "name": "Apex Creeping Bubbles",
+            "asset": "CreepingBubble_Ultra",
+            "power": 240,
+            "display_power": 240,
+            "cooldown": 12.0,
+            "min_range": 0,
+            "max_range": 5000,
+            "max_height_diff": 15000,
+            "element": "Water",
+            "category": "CreepingBubble_Ultra",
+            "effect_type_1": "Wetness",
+            "effect_value_1": 100,
+            "effect_type_2": "None",
+            "effect_value_2": 0,
+            "force_ragdoll_size": "EPalSizeType::None",
+            "strength": "EPalWazaStrength::None",
+            "is_weapon_damage": false,
+            "is_explosion_damage": false,
+            "camera_shake": "EPalPlayerDamageCameraShakeCategory::Waza_M",
+            "description": "[Apex] Panthalus' exclusive skill.\r\nGenerates a multitude of bubbles that surround the enemy.\r\nThe bubbles converge toward the center and then explode violently.",
             "WazaPowerRate": null,
             "MaxHitNum": null,
             "HitInterval": null
@@ -54150,7 +54175,7 @@
             "display_power": 600,
             "cooldown": 30.0,
             "category": "FireBall",
-            "min_range": 500,
+            "min_range": 200,
             "max_range": 5000,
             "max_height_diff": 5000,
             "effect_type_1": "Burn",
@@ -54160,7 +54185,7 @@
             "force_ragdoll_size": "EPalSizeType::S",
             "strength": "EPalWazaStrength::Strong",
             "is_weapon_damage": false,
-            "is_explosion_damage": false,
+            "is_explosion_damage": true,
             "camera_shake": "EPalPlayerDamageCameraShakeCategory::Waza_L",
             "description": "Creates a giant ball of flame and hurls it at an enemy.\r\nThe ball explodes over a wide area upon impact.",
             "WazaPowerRate": 0.1,
@@ -55150,7 +55175,7 @@
             "display_power": 120,
             "cooldown": 8.0,
             "category": "PowerBall",
-            "min_range": 1000,
+            "min_range": 200,
             "max_range": 5000,
             "max_height_diff": 5000,
             "effect_type_1": "None",
@@ -55343,7 +55368,7 @@
             "HitInterval": null
         },
         {
-            "name": "Railbolt",
+            "name": "Thunder Rail",
             "asset": "Railbolt",
             "element": "Electricity",
             "power": 600,
@@ -55775,7 +55800,7 @@
             "display_power": 300,
             "cooldown": 16.0,
             "category": "ShadowBall",
-            "min_range": 1000,
+            "min_range": 300,
             "max_range": 5000,
             "max_height_diff": 5000,
             "effect_type_1": "Darkness",
@@ -57868,6 +57893,31 @@
             "HitInterval": null
         },
         {
+            "name": "Defender's Spear",
+            "asset": "Unique_ForestBoss_Otomo_MeleeCombo",
+            "power": 100,
+            "display_power": 100,
+            "cooldown": 5.0,
+            "min_range": 100,
+            "max_range": 250,
+            "max_height_diff": 250,
+            "element": "Leaf",
+            "category": "Unique_ForestBoss_Otomo_MeleeCombo",
+            "effect_type_1": "None",
+            "effect_value_1": 0,
+            "effect_type_2": "None",
+            "effect_value_2": 0,
+            "force_ragdoll_size": "EPalSizeType::None",
+            "strength": "EPalWazaStrength::None",
+            "is_weapon_damage": false,
+            "is_explosion_damage": false,
+            "camera_shake": "EPalPlayerDamageCameraShakeCategory::Waza_M",
+            "description": "Attacks an enemy with a spear.\r\nA unique spear technique Lily honed to protect Pals.",
+            "WazaPowerRate": null,
+            "MaxHitNum": null,
+            "HitInterval": null
+        },
+        {
             "name": "Fierce Fang",
             "asset": "Unique_Garm_Bite",
             "element": "Normal",
@@ -58918,6 +58968,31 @@
             "HitInterval": null
         },
         {
+            "name": "Apex Aqua Blade",
+            "asset": "Unique_KingWhale_AquaBlade_Ultra",
+            "power": 360,
+            "display_power": 360,
+            "cooldown": 16.0,
+            "min_range": 0,
+            "max_range": 6000,
+            "max_height_diff": 5000,
+            "element": "Water",
+            "category": "Unique_KingWhale_AquaBlade_Ultra",
+            "effect_type_1": "Wetness",
+            "effect_value_1": 100,
+            "effect_type_2": "None",
+            "effect_value_2": 0,
+            "force_ragdoll_size": "EPalSizeType::None",
+            "strength": "EPalWazaStrength::None",
+            "is_weapon_damage": false,
+            "is_explosion_damage": false,
+            "camera_shake": "EPalPlayerDamageCameraShakeCategory::Waza_M",
+            "description": "[Apex] Panthalus' exclusive skill.\r\nLaunches three sharp water blades at the enemy in quick succession.",
+            "WazaPowerRate": null,
+            "MaxHitNum": null,
+            "HitInterval": null
+        },
+        {
             "name": "Aqua Tornado",
             "asset": "Unique_KingWhale_AquaTornado",
             "element": "Water",
@@ -58943,6 +59018,31 @@
             "HitInterval": 2.0
         },
         {
+            "name": "Apex Aqua Tornado",
+            "asset": "Unique_KingWhale_AquaTornado_Ultra",
+            "power": 960,
+            "display_power": 960,
+            "cooldown": 40.0,
+            "min_range": 0,
+            "max_range": 6000,
+            "max_height_diff": 15000,
+            "element": "Water",
+            "category": "Unique_KingWhale_AquaTornado_Ultra",
+            "effect_type_1": "Wetness",
+            "effect_value_1": 100,
+            "effect_type_2": "None",
+            "effect_value_2": 0,
+            "force_ragdoll_size": "EPalSizeType::None",
+            "strength": "EPalWazaStrength::None",
+            "is_weapon_damage": false,
+            "is_explosion_damage": false,
+            "camera_shake": "EPalPlayerDamageCameraShakeCategory::Waza_L",
+            "description": "[Apex] Panthalus' exclusive skill.\r\nGenerates multiple massive tornadoes that slowly track enemies.",
+            "WazaPowerRate": null,
+            "MaxHitNum": null,
+            "HitInterval": null
+        },
+        {
             "name": "Grand Breach",
             "asset": "Unique_KingWhale_Breaching",
             "element": "Water",
@@ -58963,6 +59063,31 @@
             "is_explosion_damage": false,
             "camera_shake": "EPalPlayerDamageCameraShakeCategory::Waza_L",
             "description": "Panthalus's exclusive skill.\r\nDives underwater and leaps out after a short delay.\r\nThe momentum of the leap creates ripples that damage the surrounding area.",
+            "WazaPowerRate": null,
+            "MaxHitNum": null,
+            "HitInterval": null
+        },
+        {
+            "name": "Apex Grand Breach",
+            "asset": "Unique_KingWhale_Breaching_Ultra",
+            "power": 840,
+            "display_power": 840,
+            "cooldown": 30.0,
+            "min_range": 0,
+            "max_range": 6000,
+            "max_height_diff": 8000,
+            "element": "Water",
+            "category": "Unique_KingWhale_Breaching_Ultra",
+            "effect_type_1": "Wetness",
+            "effect_value_1": 100,
+            "effect_type_2": "None",
+            "effect_value_2": 0,
+            "force_ragdoll_size": "EPalSizeType::None",
+            "strength": "EPalWazaStrength::None",
+            "is_weapon_damage": false,
+            "is_explosion_damage": false,
+            "camera_shake": "EPalPlayerDamageCameraShakeCategory::Waza_L",
+            "description": "[Apex] Panthalus' exclusive skill.\r\nDives underwater and leaps out after a short delay.\r\nThe momentum of the leap creates ripples that damage the surrounding area.",
             "WazaPowerRate": null,
             "MaxHitNum": null,
             "HitInterval": null
@@ -58993,6 +59118,31 @@
             "HitInterval": null
         },
         {
+            "name": "Apex Bubble Rain",
+            "asset": "Unique_KingWhale_HomingBubble_Ultra",
+            "power": 240,
+            "display_power": 240,
+            "cooldown": 12.0,
+            "min_range": 0,
+            "max_range": 6000,
+            "max_height_diff": 15000,
+            "element": "Water",
+            "category": "Unique_KingWhale_HomingBubble_Ultra",
+            "effect_type_1": "Wetness",
+            "effect_value_1": 100,
+            "effect_type_2": "None",
+            "effect_value_2": 0,
+            "force_ragdoll_size": "EPalSizeType::None",
+            "strength": "EPalWazaStrength::None",
+            "is_weapon_damage": false,
+            "is_explosion_damage": false,
+            "camera_shake": "EPalPlayerDamageCameraShakeCategory::Waza_M",
+            "description": "[Apex] Panthalus' exclusive skill.\r\nFires a large cluster of homing bubbles that remain in place upon landing.\r\nBubbles burst and deal damage upon contact or after several seconds.",
+            "WazaPowerRate": null,
+            "MaxHitNum": null,
+            "HitInterval": null
+        },
+        {
             "name": "Maelstrom",
             "asset": "Unique_KingWhale_Maelstrom",
             "element": "Water",
@@ -59014,6 +59164,31 @@
             "camera_shake": "EPalPlayerDamageCameraShakeCategory::Waza_M",
             "description": "Panthalus's exclusive skill.\r\nCreates a vortex around the enemy. \r\nThe vortex pulls targets toward its center while shrinking, ending in a high-pressure water pillar explosion.",
             "WazaPowerRate": 0.2,
+            "MaxHitNum": null,
+            "HitInterval": null
+        },
+        {
+            "name": "Apex Maelstrom",
+            "asset": "Unique_KingWhale_Maelstrom_Ultra",
+            "power": 600,
+            "display_power": 600,
+            "cooldown": 24.0,
+            "min_range": 0,
+            "max_range": 6000,
+            "max_height_diff": 3000,
+            "element": "Water",
+            "category": "Unique_KingWhale_Maelstrom_Ultra",
+            "effect_type_1": "Wetness",
+            "effect_value_1": 100,
+            "effect_type_2": "None",
+            "effect_value_2": 0,
+            "force_ragdoll_size": "EPalSizeType::None",
+            "strength": "EPalWazaStrength::None",
+            "is_weapon_damage": false,
+            "is_explosion_damage": false,
+            "camera_shake": "EPalPlayerDamageCameraShakeCategory::Waza_M",
+            "description": "[Apex] Panthalus' exclusive skill.\r\nCreates a vortex around the enemy. \r\nThe vortex pulls targets toward its center while shrinking, ending in a high-pressure water pillar explosion.",
+            "WazaPowerRate": null,
             "MaxHitNum": null,
             "HitInterval": null
         },
@@ -59088,6 +59263,31 @@
             "is_explosion_damage": false,
             "camera_shake": "EPalPlayerDamageCameraShakeCategory::Waza_L",
             "description": "Panthalus's exclusive skill.\r\nSlams the body into the enemy, generating a massive wave on impact.",
+            "WazaPowerRate": null,
+            "MaxHitNum": null,
+            "HitInterval": null
+        },
+        {
+            "name": "Apex Tidal Charge",
+            "asset": "Unique_KingWhale_WaveTackle_Ultra",
+            "power": 480,
+            "display_power": 480,
+            "cooldown": 20.0,
+            "min_range": 0,
+            "max_range": 5000,
+            "max_height_diff": 3000,
+            "element": "Water",
+            "category": "Unique_KingWhale_WaveTackle_Ultra",
+            "effect_type_1": "Wetness",
+            "effect_value_1": 100,
+            "effect_type_2": "None",
+            "effect_value_2": 0,
+            "force_ragdoll_size": "EPalSizeType::None",
+            "strength": "EPalWazaStrength::None",
+            "is_weapon_damage": false,
+            "is_explosion_damage": false,
+            "camera_shake": "EPalPlayerDamageCameraShakeCategory::Waza_L",
+            "description": "[Apex] Panthalus' exclusive skill.\r\nSlams the body into the enemy, generating a massive wave on impact.",
             "WazaPowerRate": null,
             "MaxHitNum": null,
             "HitInterval": null
@@ -59968,7 +60168,7 @@
             "HitInterval": null
         },
         {
-            "name": "Unique_OctopursGirl_InkJet",
+            "name": "Smoke Jet",
             "asset": "Unique_OctopursGirl_InkJet",
             "element": "Water",
             "power": 120,
@@ -60343,6 +60543,31 @@
             "HitInterval": null
         },
         {
+            "name": "Moonflower Dance",
+            "asset": "Unique_SakurajimaBoss_Otomo_MeleeCombo",
+            "power": 100,
+            "display_power": 100,
+            "cooldown": 5.0,
+            "min_range": 100,
+            "max_range": 250,
+            "max_height_diff": 250,
+            "element": "Dark",
+            "category": "Unique_SakurajimaBoss_Otomo_MeleeCombo",
+            "effect_type_1": "None",
+            "effect_value_1": 0,
+            "effect_type_2": "None",
+            "effect_value_2": 0,
+            "force_ragdoll_size": "EPalSizeType::None",
+            "strength": "EPalWazaStrength::None",
+            "is_weapon_damage": false,
+            "is_explosion_damage": false,
+            "camera_shake": "EPalPlayerDamageCameraShakeCategory::Waza_M",
+            "description": "Attacks an enemy with a sword.\r\nThe bladework is reminiscent of dance, like cherry blossoms twirling on the breeze.",
+            "WazaPowerRate": null,
+            "MaxHitNum": null,
+            "HitInterval": null
+        },
+        {
             "name": "Muscle Slam",
             "asset": "Unique_SakuraSaurus_SideTackle",
             "element": "Leaf",
@@ -60493,7 +60718,7 @@
             "HitInterval": null
         },
         {
-            "name": "Unique_ScorpionMan_Uppercut",
+            "name": "Upper Smash",
             "asset": "Unique_ScorpionMan_Uppercut",
             "element": "Dark",
             "power": 350,
@@ -60713,6 +60938,31 @@
             "is_explosion_damage": false,
             "camera_shake": "EPalPlayerDamageCameraShakeCategory::Waza_M",
             "description": "Beegarde's exclusive skill.\r\nCharges at the enemy at high speed, delivering a final thrust with a spear.",
+            "WazaPowerRate": null,
+            "MaxHitNum": null,
+            "HitInterval": null
+        },
+        {
+            "name": "Azure Dracofist",
+            "asset": "Unique_SorajimaBoss_Otomo_MeleeCombo",
+            "power": 100,
+            "display_power": 100,
+            "cooldown": 5.0,
+            "min_range": 100,
+            "max_range": 250,
+            "max_height_diff": 250,
+            "element": "Water",
+            "category": "Unique_SorajimaBoss_Otomo_MeleeCombo",
+            "effect_type_1": "None",
+            "effect_value_1": 0,
+            "effect_type_2": "None",
+            "effect_value_2": 0,
+            "force_ragdoll_size": "EPalSizeType::None",
+            "strength": "EPalWazaStrength::None",
+            "is_weapon_damage": false,
+            "is_explosion_damage": false,
+            "camera_shake": "EPalPlayerDamageCameraShakeCategory::Waza_M",
+            "description": "Attacks an enemy with a flurry of fists.\r\nThe fluid blows delivered in succession can even shatter boulders.",
             "WazaPowerRate": null,
             "MaxHitNum": null,
             "HitInterval": null
@@ -61143,6 +61393,31 @@
             "HitInterval": null
         },
         {
+            "name": "Ice-Shattering Hammer",
+            "asset": "Unique_VikingBoss_Otomo_MeleeCombo",
+            "power": 100,
+            "display_power": 100,
+            "cooldown": 5.0,
+            "min_range": 100,
+            "max_range": 250,
+            "max_height_diff": 250,
+            "element": "Ice",
+            "category": "Unique_VikingBoss_Otomo_MeleeCombo",
+            "effect_type_1": "None",
+            "effect_value_1": 0,
+            "effect_type_2": "None",
+            "effect_value_2": 0,
+            "force_ragdoll_size": "EPalSizeType::None",
+            "strength": "EPalWazaStrength::None",
+            "is_weapon_damage": false,
+            "is_explosion_damage": false,
+            "camera_shake": "EPalPlayerDamageCameraShakeCategory::Waza_M",
+            "description": "Attacks an enemy with a large hammer.\r\nMercilessly crushes opponents with a mighty swing.",
+            "WazaPowerRate": null,
+            "MaxHitNum": null,
+            "HitInterval": null
+        },
+        {
             "name": "Frost Burst",
             "asset": "Unique_VolcanicMonster_Ice_IceAttack",
             "element": "Ice",
@@ -61568,7 +61843,7 @@
             "HitInterval": null
         },
         {
-            "name": "Unique_WorldTreeDragon_HaloBeam",
+            "name": "Eclipse",
             "asset": "Unique_WorldTreeDragon_HaloBeam",
             "element": "None",
             "power": 750,
@@ -61593,7 +61868,7 @@
             "HitInterval": 0.05
         },
         {
-            "name": "Unique_WorldTreeDragon_HaloCutter",
+            "name": "Arc Pulsar",
             "asset": "Unique_WorldTreeDragon_HaloCutter",
             "element": "None",
             "power": 600,
@@ -61643,7 +61918,7 @@
             "HitInterval": null
         },
         {
-            "name": "Unique_WorldTreeDragon_PaldiumCannon",
+            "name": "Hyper Blazar",
             "asset": "Unique_WorldTreeDragon_PaldiumCannon",
             "element": "None",
             "power": 700,
@@ -61693,7 +61968,7 @@
             "HitInterval": null
         },
         {
-            "name": "Unique_WorldTreeDragon_PaldiumRain",
+            "name": "Cascade Shower",
             "asset": "Unique_WorldTreeDragon_PaldiumRain",
             "element": "None",
             "power": 500,
@@ -61718,7 +61993,7 @@
             "HitInterval": null
         },
         {
-            "name": "Unique_WorldTreeDragon_PaldiumShot",
+            "name": "Earthgrazer",
             "asset": "Unique_WorldTreeDragon_PaldiumShot",
             "element": "None",
             "power": 400,
@@ -61746,8 +62021,8 @@
             "name": "Unique_WorldTreeDragon_Supernova",
             "asset": "Unique_WorldTreeDragon_Supernova",
             "element": "None",
-            "power": 1000,
-            "display_power": 1000,
+            "power": 2500,
+            "display_power": 2500,
             "cooldown": 99.0,
             "category": "Unique_WorldTreeDragon_Supernova",
             "min_range": 0,
@@ -62550,7 +62825,7 @@
             "display_power": 200,
             "cooldown": 12.0,
             "category": "WaterBall",
-            "min_range": 1000,
+            "min_range": 200,
             "max_range": 5000,
             "max_height_diff": 5000,
             "effect_type_1": "Wetness",

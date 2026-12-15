@@ -47,7 +47,7 @@
                 "level": 70
             }
         ],
-        "Boss_Anubis": [
+        "BOSS_Anubis": [
             {
                 "WazaID": "EPalWazaID::StoneShotgun",
                 "source": "levelup",
@@ -92,6 +92,70 @@
                 "WazaID": "EPalWazaID::RockBeat",
                 "source": "levelup",
                 "level": 70
+            },
+            {
+                "WazaID": "EPalWazaID::HydroPump",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::DarkLaser",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::BlizzardLance",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::HyperBeam",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::WaterBall",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::DragonBreath",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::Flamethrower",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::Thunderbolt",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::SolarBeam",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::DragonCanon",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::SpreadPulse",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::LockonLaser",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::Inferno",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::ThreeThunder",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::DragonMeteor",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::ShadowBall",
+                "source": "egg"
             }
         ],
         "Baphomet": [
@@ -25041,7 +25105,7 @@
                 "level": 70
             }
         ],
-        "Boss_WoolFox": [
+        "BOSS_WoolFox": [
             {
                 "WazaID": "EPalWazaID::AirCanon",
                 "source": "levelup",
@@ -25119,7 +25183,7 @@
                 "source": "egg"
             }
         ],
-        "LazyCatFish": [
+        "LazyCatfish": [
             {
                 "WazaID": "EPalWazaID::MudShot",
                 "source": "levelup",
@@ -25161,7 +25225,7 @@
                 "level": 70
             }
         ],
-        "Boss_LazyCatFish": [
+        "BOSS_LazyCatfish": [
             {
                 "WazaID": "EPalWazaID::MudShot",
                 "source": "levelup",
@@ -25239,7 +25303,7 @@
                 "source": "egg"
             }
         ],
-        "LazyCatFish_Gold": [
+        "LazyCatfish_Gold": [
             {
                 "WazaID": "EPalWazaID::MudShot",
                 "source": "levelup",
@@ -25281,7 +25345,7 @@
                 "level": 70
             }
         ],
-        "BOSS_LazyCatFish_Gold": [
+        "BOSS_LazyCatfish_Gold": [
             {
                 "WazaID": "EPalWazaID::MudShot",
                 "source": "levelup",
@@ -25321,6 +25385,174 @@
                 "WazaID": "EPalWazaID::RockBeat",
                 "source": "levelup",
                 "level": 70
+            },
+            {
+                "WazaID": "EPalWazaID::HydroPump",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::DarkLaser",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::BlizzardLance",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::HyperBeam",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::WaterBall",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::DragonBreath",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::Flamethrower",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::PowerBall",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::Thunderbolt",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::SolarBeam",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::DragonCanon",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::SpreadPulse",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::LockonLaser",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::Inferno",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::ThreeThunder",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::DragonMeteor",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::ShadowBall",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::Apocalypse",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::RootLance",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::LineGeyser",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::Eruption",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::HolyBlast",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::FlameWall",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::AirBlade",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::WallSplash",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::TriSpark",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::ThunderStorm",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::FlameFunnel",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::SandTwister",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::Commet",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::BeamSlicer",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::DiamondFall",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::Tremor",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::ThunderRain",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::RockBeat",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::ChargeCanon",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::ReflectiveShuriken",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::CrossWind",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::DiversionLaser",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::HydroSlicer",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::RipTide",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::IceWall",
+                "source": "egg"
             }
         ],
         "LavaGirl": [
@@ -25365,7 +25597,7 @@
                 "level": 70
             }
         ],
-        "Boss_LavaGirl": [
+        "BOSS_LavaGirl": [
             {
                 "WazaID": "EPalWazaID::FireBlast",
                 "source": "levelup",
@@ -25485,7 +25717,7 @@
                 "level": 70
             }
         ],
-        "Boss_FlameBambi": [
+        "BOSS_FlameBambi": [
             {
                 "WazaID": "EPalWazaID::FireBlast",
                 "source": "levelup",
@@ -25605,7 +25837,7 @@
                 "level": 70
             }
         ],
-        "Boss_IceFox": [
+        "BOSS_IceFox": [
             {
                 "WazaID": "EPalWazaID::AirCanon",
                 "source": "levelup",
@@ -25645,6 +25877,70 @@
                 "WazaID": "EPalWazaID::DiamondFall",
                 "source": "levelup",
                 "level": 70
+            },
+            {
+                "WazaID": "EPalWazaID::HydroPump",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::DarkLaser",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::HyperBeam",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::WaterBall",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::DragonBreath",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::Flamethrower",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::PowerBall",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::Thunderbolt",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::SolarBeam",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::DragonCanon",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::SpreadPulse",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::LockonLaser",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::Inferno",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::ThreeThunder",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::DragonMeteor",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::ShadowBall",
+                "source": "egg"
             },
             {
                 "WazaID": "EPalWazaID::HydroPump",
@@ -38675,7 +38971,7 @@
                 "source": "egg"
             }
         ],
-        "GhostAnglerFish": [
+        "GhostAnglerfish": [
             {
                 "WazaID": "EPalWazaID::WaterGun",
                 "source": "levelup",
@@ -38717,7 +39013,7 @@
                 "level": 70
             }
         ],
-        "BOSS_GhostAnglerFish": [
+        "BOSS_GhostAnglerfish": [
             {
                 "WazaID": "EPalWazaID::WaterGun",
                 "source": "levelup",
@@ -38927,7 +39223,7 @@
                 "source": "egg"
             }
         ],
-        "GhostAnglerFish_Fire": [
+        "GhostAnglerfish_Fire": [
             {
                 "WazaID": "EPalWazaID::FireBlast",
                 "source": "levelup",
@@ -38969,7 +39265,7 @@
                 "level": 70
             }
         ],
-        "BOSS_GhostAnglerFish_Fire": [
+        "BOSS_GhostAnglerfish_Fire": [
             {
                 "WazaID": "EPalWazaID::FireBlast",
                 "source": "levelup",
@@ -55960,7 +56256,7 @@
                 "level": 70
             }
         ],
-        "BOSS_GhostDragon_fire": [
+        "BOSS_GhostDragon_Fire": [
             {
                 "WazaID": "EPalWazaID::DragonWave",
                 "source": "levelup",
@@ -56000,6 +56296,174 @@
                 "WazaID": "EPalWazaID::CommetRain",
                 "source": "levelup",
                 "level": 70
+            },
+            {
+                "WazaID": "EPalWazaID::DarkLaser",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::BlizzardLance",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::HyperBeam",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::WaterBall",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::DragonBreath",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::Flamethrower",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::PowerBall",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::Thunderbolt",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::SolarBeam",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::DragonCanon",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::SpreadPulse",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::LockonLaser",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::Inferno",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::ThreeThunder",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::DragonMeteor",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::ShadowBall",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::Apocalypse",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::RootLance",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::LineGeyser",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::Eruption",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::HolyBlast",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::FlameWall",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::AirBlade",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::WallSplash",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::TriSpark",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::ThunderStorm",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::FlameFunnel",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::SandTwister",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::Commet",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::BeamSlicer",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::DiamondFall",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::Tremor",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::ThunderRain",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::RockBeat",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::ChargeCanon",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::ReflectiveShuriken",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::CrossWind",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::DiversionLaser",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::HydroSlicer",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::RipTide",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::IceWall",
+                "source": "egg"
+            },
+            {
+                "WazaID": "EPalWazaID::WindBurst",
+                "source": "egg"
             }
         ],
         "KabukiMan": [
@@ -57828,72 +58292,6 @@
                 "level": 70
             }
         ],
-        "BOSS_Anubis": [
-            {
-                "WazaID": "EPalWazaID::HydroPump",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::DarkLaser",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::BlizzardLance",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::HyperBeam",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::WaterBall",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::DragonBreath",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::Flamethrower",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::Thunderbolt",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::SolarBeam",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::DragonCanon",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::SpreadPulse",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::LockonLaser",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::Inferno",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::ThreeThunder",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::DragonMeteor",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::ShadowBall",
-                "source": "egg"
-            }
-        ],
         "BOSS_BlackFurDragon": [
             {
                 "WazaID": "EPalWazaID::HydroPump",
@@ -58282,72 +58680,6 @@
                 "source": "egg"
             }
         ],
-        "BOSS_IceFox": [
-            {
-                "WazaID": "EPalWazaID::HydroPump",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::DarkLaser",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::HyperBeam",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::WaterBall",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::DragonBreath",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::Flamethrower",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::PowerBall",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::Thunderbolt",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::SolarBeam",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::DragonCanon",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::SpreadPulse",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::LockonLaser",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::Inferno",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::ThreeThunder",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::DragonMeteor",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::ShadowBall",
-                "source": "egg"
-            }
-        ],
         "BOSS_DarkMutant": [
             {
                 "WazaID": "EPalWazaID::HydroPump",
@@ -58407,346 +58739,6 @@
             },
             {
                 "WazaID": "EPalWazaID::DragonMeteor",
-                "source": "egg"
-            }
-        ],
-        "BOSS_LazyCatfish_Gold": [
-            {
-                "WazaID": "EPalWazaID::HydroPump",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::DarkLaser",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::BlizzardLance",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::HyperBeam",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::WaterBall",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::DragonBreath",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::Flamethrower",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::PowerBall",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::Thunderbolt",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::SolarBeam",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::DragonCanon",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::SpreadPulse",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::LockonLaser",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::Inferno",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::ThreeThunder",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::DragonMeteor",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::ShadowBall",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::Apocalypse",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::RootLance",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::LineGeyser",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::Eruption",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::HolyBlast",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::FlameWall",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::AirBlade",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::WallSplash",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::TriSpark",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::ThunderStorm",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::FlameFunnel",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::SandTwister",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::Commet",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::BeamSlicer",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::DiamondFall",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::Tremor",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::ThunderRain",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::RockBeat",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::ChargeCanon",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::ReflectiveShuriken",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::CrossWind",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::DiversionLaser",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::HydroSlicer",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::RipTide",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::IceWall",
-                "source": "egg"
-            }
-        ],
-        "BOSS_GhostDragon_Fire": [
-            {
-                "WazaID": "EPalWazaID::DarkLaser",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::BlizzardLance",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::HyperBeam",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::WaterBall",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::DragonBreath",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::Flamethrower",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::PowerBall",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::Thunderbolt",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::SolarBeam",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::DragonCanon",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::SpreadPulse",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::LockonLaser",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::Inferno",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::ThreeThunder",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::DragonMeteor",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::ShadowBall",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::Apocalypse",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::RootLance",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::LineGeyser",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::Eruption",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::HolyBlast",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::FlameWall",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::AirBlade",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::WallSplash",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::TriSpark",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::ThunderStorm",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::FlameFunnel",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::SandTwister",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::Commet",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::BeamSlicer",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::DiamondFall",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::Tremor",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::ThunderRain",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::RockBeat",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::ChargeCanon",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::ReflectiveShuriken",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::CrossWind",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::DiversionLaser",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::HydroSlicer",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::RipTide",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::IceWall",
-                "source": "egg"
-            },
-            {
-                "WazaID": "EPalWazaID::WindBurst",
                 "source": "egg"
             }
         ]
