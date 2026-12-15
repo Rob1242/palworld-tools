@@ -96,8 +96,8 @@ const ALL_SKILLS_MAP = SKILL_NAMES_DATA;
 // 詳細画面でしか使わない重いデータ(learnset 537KB / paldb_extra 200KB)は
 // 開いたときに読む。パル図鑑・技図鑑・アイテム図鑑と同じ形。
 const PALBOX_DETAIL_SCRIPTS = [
-  "game_data/learnset_data.js?v=0c7df10f",
-  "game_data/paldb_extra_data.js?v=fdd8f5ac",
+  "game_data/learnset_data.js?v=dff1d5be",
+  "game_data/paldb_extra_data.js?v=92434328",
 ];
 let palboxDetailPromise = null;
 function ensurePalboxDetail(){
@@ -599,7 +599,7 @@ function ensureForwardPairsLoaded(){
   if(forwardPairsPromise) return forwardPairsPromise;
   forwardPairsPromise = new Promise((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = "game_data/breeding_forward_pairs_data.js?v=2b0908f4";
+    script.src = "game_data/breeding_forward_pairs_data.js?v=a5150e28";
     script.onload = () => {
       // ゴースト個体が絡むレシピ(親のどちらか、または子がゴースト=そもそも配合で
       // 作れない/親として所持しようがない)のみ除外する。

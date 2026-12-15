@@ -98,8 +98,8 @@ const PAL_LISTS = {
 
 // 座標データ本体。パルを選んだときに初めて読む。
 const SPAWN_SCRIPTS = {
-  palpagos: "game_data/spawn_data.js?v=18ecd33b",
-  worldtree: "game_data/worldtree_spawn_data.js?v=0ab15369",
+  palpagos: "game_data/spawn_data.js?v=723cbea0",
+  worldtree: "game_data/worldtree_spawn_data.js?v=31b38919",
 };
 const spawnPromises = {};
 const SPAWN_BY_REGION = {};   // region -> { dexId: spawn }

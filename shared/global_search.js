@@ -9,15 +9,15 @@
 // 遅延ロードする(全ページに1.5MB超のJSONを常時読ませるのは重すぎるため)。
 (function(){
   const REQUIRED_SCRIPTS = [
-    "game_data/items_dex_data.js?v=1d9f7c93",
-    "game_data/dex_data.js?v=5e723d9a",
-    "game_data/items_obtain_data.js?v=d1f4f9c2",
+    "game_data/items_dex_data.js?v=87c78df2",
+    "game_data/dex_data.js?v=47b7ca46",
+    "game_data/items_obtain_data.js?v=7e7bc46c",
     // 使うのはパルの基本情報だけなので、配合ペア表まで含む breeding_data.js(3.3MB)ではなく
     // 軽量版(55KB)を読む。検索を1回使うだけで3MB以上落ちてくるのを避けるため(2026-08)。
-    "game_data/breeding_pals_data.js?v=b1ebe621",
-    "game_data/missions_data.js?v=76eaa318",
-    "game_data/skills_page_data.js?v=a86b7395",
-    "game_data/passives_page_data.js?v=603eb677",
+    "game_data/breeding_pals_data.js?v=993b0348",
+    "game_data/missions_data.js?v=e73ca687",
+    "game_data/skills_page_data.js?v=6f343c76",
+    "game_data/passives_page_data.js?v=52759d2d",
   ];
 
   const PAGES = [

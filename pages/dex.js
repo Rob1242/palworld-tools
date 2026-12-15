@@ -5,12 +5,12 @@
  * **DOM構築3,227ms / 読み込み完了3,910ms** かかっていた(2026-08-10 実測)。
  * 配合検索・パルボックスで既に使っている遅延読み込みと同じ手。 */
 const DETAIL_SCRIPTS = [
-  "game_data/item_icons_data.js?v=0b030eec",   // ITEM_ICONS(ドロップ品のアイコン)
-  "game_data/learnset_data.js?v=0c7df10f",
-  "game_data/paldb_extra_data.js?v=fdd8f5ac",
+  "game_data/item_icons_data.js?v=5d0effdd",   // ITEM_ICONS(ドロップ品のアイコン)
+  "game_data/learnset_data.js?v=dff1d5be",
+  "game_data/paldb_extra_data.js?v=92434328",
   "game_data/capture_rate_data.js?v=a17371d5",
-  "game_data/movement_data.js?v=a23c57c6",
-  "game_data/level80_stats_data.js?v=57c90819",
+  "game_data/movement_data.js?v=8414a87e",
+  "game_data/level80_stats_data.js?v=92da4ea0",
 ];
 let detailDataPromise = null;
 

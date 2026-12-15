@@ -50,7 +50,7 @@ function renderGrid(){
 // 習得できるパルの一覧(learners)は詳細を開いたときにしか使わないのに、
 // 以前は一覧用データに同梱されていて 1,552KB のうち 1,370KB を占めていた。
 // パル図鑑(pages/dex.js の ensureDetailData)と同じ形で、開いたときだけ読む。
-const LEARNERS_SRC = "game_data/skills_learners_data.js?v=b1ce321f";
+const LEARNERS_SRC = "game_data/skills_learners_data.js?v=99e2f414";
 let learnersPromise = null;
 function ensureLearners(){
   if(learnersPromise) return learnersPromise;

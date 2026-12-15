@@ -52,7 +52,7 @@ function loadDataScript(src){
 // ゴースト個体(dex_idが無く、パル図鑑に正式登録すらされていない個体)が絡むレシピは、
 // そもそも配合で作れない/親として所持しようがないので除外する。
 function ensureForwardPairs(){
-  return loadDataScript("game_data/breeding_forward_pairs_data.js?v=2b0908f4").then(() => {
+  return loadDataScript("game_data/breeding_forward_pairs_data.js?v=a5150e28").then(() => {
     if(BREEDING_DATA.forwardPairs) return;
     const fp = BREEDING_FORWARD_PAIRS_DATA;
     Object.keys(fp).forEach(key => {

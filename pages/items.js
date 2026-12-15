@@ -330,7 +330,7 @@ function buildObtainHtml(it){
 // 説明文は詳細を開いたときにしか使わないのに、以前は items_dex_data.js に同梱されていた
 // (description_en 235KB + description_jp 124KB + キー名の繰り返し)。一覧のカード描画にも
 // サイト内検索にも不要なので、開いたときだけ読む(技図鑑・パル図鑑と同じ形、2026-08-12)。
-const DESC_SRC = "game_data/items_desc_data.js?v=f6f22682";
+const DESC_SRC = "game_data/items_desc_data.js?v=afc7c9f0";
 let descPromise = null;
 function ensureDescriptions(){
   if(descPromise) return descPromise;

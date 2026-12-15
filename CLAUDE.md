@@ -117,7 +117,7 @@
 1. `sync_pals.py` → `sync_items.py` → `sync_skills.py`(生の表に合わせる)
 2. `update_all.py --apply` の中の `rebuild()`(`build_*.py` を正しい順で流す)→ `build_drop_icons` → `build_palbox_data` → `build_skill_names_data` → `build_passives_guide` → `build_combat_data`
 3. `sync_items.py --post` → `sync_skills.py --post`(ドロップ・固有パッシブ。`build_paldb_extra` / `build_item_obtain_data` / `build_item_stats_extra` を流した後は必ず)
-4. `build_pal_pages.py` → `build_sitemap.py` → `bump_cache_version.py` → `inject_data_version.py`
+4. `build_pal_pages.py` → `build_sitemap.py` → `version_game_data.py`(game_data の ?v=。忘れると再訪者に古いデータが出る)→ `bump_cache_version.py <日付a>` → `inject_data_version.py`
 
 - **`build_name_map.py` と `scrape_*` は流さない**(図鑑番号と公式英語名が消える)
 - 仲間にすると別の行になるパル(ゼロヴァース)は `game_tables.COMPANION_ROWS` で仲間用の行に差し替えている。配合データには入らない
