@@ -22,6 +22,7 @@
 
   const PAGES = [
     { name: "ホーム", url: "palworld_home.html" },
+    { name: "1.1 変更点まとめ(アップデート Side by Side)", url: "palworld_update_1_1.html" },
     { name: "拠点プランナー", url: "palworld_base_planner_v2.html" },
     { name: "パル図鑑", url: "palworld_dex.html" },
     { name: "アイテム図鑑", url: "palworld_items.html" },

@@ -1296,4 +1296,8 @@
     <loc>https://palworkbench.com/palworld_tierlist.html</loc>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://palworkbench.com/palworld_update_1_1.html</loc>
+    <priority>0.7</priority>
+  </url>
 </urlset>

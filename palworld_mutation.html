@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://palworkbench.com/palworld_mutation.html">
 <link rel="canonical" href="https://palworkbench.com/palworld_mutation.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="shared/design-system.css?v=20260812n">
+<link rel="stylesheet" href="shared/design-system.css?v=20261215a">
 <style>
   *{box-sizing:border-box;}
   body{margin:0;background:var(--bg);color:var(--parchment);font-family:var(--font-body);padding:0;}
@@ -77,9 +77,9 @@
     .mtable .bar{display:none;}
   }
 </style>
-<script src="shared/analytics.js?v=20260812n"></script>
-<script src="shared/img-fallback.js?v=20260812n"></script>
-<script src="shared/global_search.js?v=20260812n" defer></script>
+<script src="shared/analytics.js?v=20261215a"></script>
+<script src="shared/img-fallback.js?v=20261215a"></script>
+<script src="shared/global_search.js?v=20261215a" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"突然変異の組み合わせ","url":"https://palworkbench.com/palworld_mutation.html","description":"パルワールドの配合で起きる突然変異について、親から変異先を計算し、欲しいパルから親を逆引きします。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
 </head>
 <body>
@@ -96,6 +96,7 @@
       </div>
       <nav class="tabs">
       <a href="palworld_home.html"><span>ホーム</span></a>
+      <a href="palworld_update_1_1.html"><span>1.1変更点</span></a>
       <a href="palworld_base_planner_v2.html"><span>拠点プランナー</span></a>
       <a href="palworld_dex.html"><span>パル図鑑</span></a>
       <a href="palworld_breeding.html"><span>配合検索</span></a>
@@ -126,7 +127,8 @@
     配合牧場で稀に生まれる<b>変異したタマゴ</b>の行き先を計算します。変異先は完全なランダムではなく、親のランクから作られる目標値に近いパルが選ばれます。計算式は<b>強い方の親ランク×0.5 + 親同士のランク差×0.4 + 強い方の親ランクの0〜10%の乱数</b>(強い方＝配合ランクが<b>小さい</b>方)。<br>
     <b>変異先になれないパル</b>(伝説・塔ボス・レイド・コラボ等)は候補から外しています。この判定はゲームの生データに入っている <span style="font-family:var(--font-mono);">ignore_combi</span> を使っており、299体中38体が該当します。<br>
     <b>確率は目安です。</b>式は外部の解析情報を、当サイトの配合ランクデータで検算したうえで採用しています(コゴエール同士の例で公称値と5件中4件が小数点以下まで一致)。<b>ポケットペアが公式に発表した数値ではありません。</b><br>
-    変異率を上げるには、配合牧場のチェストに<b>豪華野菜ケーキ</b>を入れます(ゲーム内の説明文に「変異が起こりやすくなり、才能も育ちやすくなる」と明記)。変異個体は才能値が高く、変異限定のパッシブが付くことがあります。
+    変異率を上げるには、配合牧場のチェストに<b>豪華野菜ケーキ</b>を入れます(ゲーム内の説明文に「変異が起こりやすくなり、才能も育ちやすくなる」と明記)。変異個体は才能値が高く、変異限定のパッシブが付くことがあります。<br>
+    1.1で追加された<b>輝く突然変異タマゴ</b>(古代文明の配合器でごくまれに入手)は、この計算に含めていません。<a href="palworld_update_1_1.html#raise">1.1の変更点</a>
   </p>
 
   <div class="mode-tabs">
@@ -159,14 +161,14 @@
     <div id="revResult" class="result-box empty"></div>
   </div>
 
-  <p class="footer-note">当ツールは『パルワールド(Palworld)』の非公式ファンメイド攻略ツールです。ゲーム内の名称・画像等の権利は © Pocketpair, Inc. および各権利者に帰属します。<br><a href="palworld_official.html">公式サイト・各プラットフォームのリンクはこちら</a><br><span class="data-version">収録データ: パルワールド 正式版 v1.0.5(技・パッシブ・ドロップ・アイテム重量は v1.0 時点のまま)(2026-10-02 取得) / サイト最終更新: 2026-12-12</span></p>
+  <p class="footer-note">当ツールは『パルワールド(Palworld)』の非公式ファンメイド攻略ツールです。ゲーム内の名称・画像等の権利は © Pocketpair, Inc. および各権利者に帰属します。<br><a href="palworld_official.html">公式サイト・各プラットフォームのリンクはこちら</a><br><span class="data-version">収録データ: パルワールド 正式版 v1.0.5(技・パッシブ・ドロップ・アイテム重量は v1.0 時点のまま。v1.1 は未反映)(2026-10-02 取得) / サイト最終更新: 2026-12-15</span></p>
 </div>
 <script src="game_data/breeding_pals_data.js?v=b1ebe621"></script>
-<script src="shared/text-normalize.js?v=20260812n"></script>
-<script src="shared/mutation-calc.js?v=20260812n"></script>
-<script src="pages/mutation.js?v=20260812n"></script>
-<script src="shared/caveat-collapse.js?v=20260812n" defer></script>
-<script src="shared/arcade.js?v=20260812n" defer></script>
-<script src="shared/sfx.js?v=20260812n" defer></script>
+<script src="shared/text-normalize.js?v=20261215a"></script>
+<script src="shared/mutation-calc.js?v=20261215a"></script>
+<script src="pages/mutation.js?v=20261215a"></script>
+<script src="shared/caveat-collapse.js?v=20261215a" defer></script>
+<script src="shared/arcade.js?v=20261215a" defer></script>
+<script src="shared/sfx.js?v=20261215a" defer></script>
 </body>
 </html>

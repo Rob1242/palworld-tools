@@ -10,14 +10,14 @@
    この4つ。20ページ全部が body > .wrap という同じ骨格なので、
    HTMLを1行ずつ書き換えずに、このスクリプト1本を読み込むだけで全部に乗る。
 
-   **各ページのHTMLには <script src="shared/arcade.js?v=20260812n" defer></script> だけ足す。**
+   **各ページのHTMLには <script src="shared/arcade.js?v=20261215a" defer></script> だけ足す。**
    ============================================================ */
 (function () {
   "use strict";
 
   /* 絵の中身を差し替えたときに古いものを掴ませないための版。
      tools/spritegen/idle.py を回して絵を作り直したら、ここも上げること。 */
-  var V = "?v=20260812n";
+  var V = "?v=20261215a";
 
   var wrap = document.querySelector("body > .wrap");
   if (!wrap) return;                       // リダイレクト用の小さいページは対象外
@@ -29,6 +29,7 @@
          ただの飾りにしないため、全部そのページで実際に役に立つことを言わせる --- */
   var PAGES = {
     "palworld_home.html":            ["home",     "どこから手をつけるか迷ったら、上の検索に作りたいパルの名前を入れてみて。"],
+    "palworld_update_1_1.html":      ["home",     "塔ボスを仲間にする条件は一番上。終盤のネタバレは折りたたんであるよ。"],
     "palworld_dex.html":             ["dex",      "属性で絞ってから並べ替えると、狙いのパルが一気に見つかるよ。"],
     "palworld_breeding.html":        ["breeding", "欲しい子から逆に引けるよ。親を探すより先に、ゴールを入れるのが速い。"],
     "palworld_palbox.html":          ["palbox",   "セーブデータを読み込むと、手持ちから届く配合ルートを勝手に組むよ。"],
