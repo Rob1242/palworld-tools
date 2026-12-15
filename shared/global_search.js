@@ -11,7 +11,7 @@
   const REQUIRED_SCRIPTS = [
     "game_data/items_dex_data.js?v=87c78df2",
     "game_data/dex_data.js?v=47b7ca46",
-    "game_data/items_obtain_data.js?v=7e7bc46c",
+    "game_data/items_obtain_data.js?v=9df77847",
     // 使うのはパルの基本情報だけなので、配合ペア表まで含む breeding_data.js(3.3MB)ではなく
     // 軽量版(55KB)を読む。検索を1回使うだけで3MB以上落ちてくるのを避けるため(2026-08)。
     "game_data/breeding_pals_data.js?v=993b0348",

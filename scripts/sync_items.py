@@ -435,7 +435,8 @@ def build_dropped_by(site_lower, allowed):
             if len(ks) > 30:
                 stat["worldtree_collapsed"] += len(ks)
                 for boss, label_ in ((False, "通常"), (True, "ボス")):
-                    if any(fin[k][1] == boss for k in ks):
+                    # 1〜2体の例外(クエスト用の強敵・レイドボスの手)のために反対側の行を出さない
+                    if sum(fin[k][1] == boss for k in ks) > len(ks) * 0.05:
                         res.append({"pal_asset": "", "pal_jp_name": f"世界樹にいるパル・敵({label_})", "qty": q, "rate": rt})
         res.sort(key=lambda r: (-float(r["rate"].rstrip("%")), r["pal_jp_name"]))
         out[a] = res

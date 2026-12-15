@@ -21,7 +21,8 @@ from js_data_writer import write_js_consts
 # 固定レシピ(「unique」タグ表示用)の判定は、ゲームの専用サーバーから自分で取り出した
 # uniquePairs(Rob1242/palworld-data-extract。Awy64/palworld-atlas-data の道具で取り出したデータ)と
 # 突き合わせて行う。性別の指定が無い固定レシピは、palcalc の計算結果と食い違う時もこちらを正とする
-# (1.1 のビルド 27199143 では 8 組が食い違っていた。同点の時の選び方の違いなど、他の約1.4万組は今のまま)。
+# (1.1 のビルド 27199143 では 8 組が食い違っていた。他の約4.46万組は、配合ランクと
+# CombiDuplicatePriority(同点なら大きい方が子)から計算した結果と全部一致。2026-12-15 確認)。
 #
 # JP名・アイコン・図鑑番号は、これまで通り自サイトの palworld_dex_data.json
 # (GameWithベースで実在確認済み、複数セッションかけて精査済み)を正とする。
