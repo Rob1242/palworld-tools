@@ -4,7 +4,7 @@
 使い方(リポジトリの直下で):  python3 scripts/sync_pals.py
 直す物:
   1. palworld_combat_stats.json / game_data/characters.json の種族値ほか(生の表に行がある物だけ。無い行は触らない)
-  2. palworld_pals_clean.json の active_time(Nocturnal)・meal_amount(FoodAmount)・types・is_dark_type
+  2. palworld_pals_clean.json の active_time(Nocturnal)・meal_amount(FoodAmount)・types・is_dark_type・partner_skill
   3. palworld_name_jp_en_map.json の en_name(公式英語名)と zukan(図鑑番号)
   4. game_data/movement_raw_0_386.json の移動速度
   5. palworld_combat_stats.json の WorldTreeDragon の説明文(仮文なら公式英語文に)
@@ -17,7 +17,7 @@ from collections import Counter
 from pathlib import Path
 
 os.chdir(Path(__file__).resolve().parent.parent)
-from game_tables import COMPANION_ROWS, low, pal_name, pal_rows, render, short, table, text  # noqa: E402
+from game_tables import pal_name, pal_rows, partner_skill, short  # noqa: E402
 
 COMBAT = "palworld_combat_stats.json"
 CHARS = "game_data/characters.json"
@@ -41,7 +41,7 @@ JP_WORK = {"火おこし": "EmitFlame", "水やり": "Watering", "種まき": "S
            "手作業": "Handcraft", "採集": "Collection", "伐採": "Deforest", "採掘": "Mining", "製薬": "ProductMedicine",
            "冷却": "Cool", "運搬": "Transport", "牧場": "MonsterFarm"}
 # 仮文のまま公開されている説明文を、生の英語文で置き換える対象(図鑑に入れる物だけ)
-PLACEHOLDER_ASSETS = {"WorldTreeDragon"}  # 文中の {ReferencePassiveN_...} は仲間用の行から引く
+PLACEHOLDER_ASSETS = {"WorldTreeDragon"}
 
 changes = []
 
@@ -81,19 +81,6 @@ def asset_of_icon(icon):
     return re.search(r"T_(.+?)_icon_normal", icon or "").group(1)
 
 
-def reference_range(text_, param_row, en):
-    """文中の {ReferencePassiveN_EffectValueM} を、ランク1〜5の値の範囲(例 50〜250)にする"""
-    ranks = low(table("PassiveSkill/DT_PartnerSkillParameter"))[param_row]["TextReferencePassiveSkills"]
-    passives = {k.lower(): v for k, v in table("PassiveSkill/DT_PassiveSkill_Main_Common").items()}
-
-    def f(m):
-        n, v = int(m.group(1)), m.group(2)
-        vals = [passives[r["PassiveSkillIds"][n - 1]["Key"].lower()][f"EffectValue{v}"] for r in ranks]
-        return f"{min(vals):g}{'-' if en else '〜'}{max(vals):g}"
-
-    return re.sub(r"\{ReferencePassive(\d)_EffectValue(\d)\}", f, text_)
-
-
 def main():
     raw = pal_rows()
 
@@ -128,10 +115,7 @@ def main():
     # 5. 仮文の説明文
     for c in combat:
         if c["asset"] in PLACEHOLDER_ASSETS and re.search(r"investigat", c["partner_skill_desc"]):
-            new = render(text("DT_PalFirstActivatedInfoText", True)["pal_first_spawn_desc_" + c["asset"].lower()], en=True)
-            new = reference_range(new, COMPANION_ROWS[c["asset"].lower()], en=True)
-            new = new.replace("\r\n\r\n", " ")  # 段落の区切りは他の説明文と同じ一続きの文にする
-            assert "{" not in new, new
+            new = partner_skill(c["asset"], en=True)["effect"]
             set_field(c, "partner_skill_desc", new, "combat_stats", c["asset"], c["name"])
     save(COMBAT, s, combat, 2)
     save(CHARS, cs, chars, 4)
@@ -152,6 +136,7 @@ def main():
             note("pals_clean", p["id"], p["name"], "types", p["types"], types)
             p["types"] = types
         set_field(p, "is_dark_type", "闇" in p["types"], "pals_clean", p["id"], p["name"])
+        set_field(p, "partner_skill", partner_skill(a), "pals_clean", p["id"], p["name"])
         # work_suitability は直さず、食い違いだけ出す
         work = {j: r["WorkSuitability_" + w] for j, w in JP_WORK.items()}
         if p["work_suitability"] != work:

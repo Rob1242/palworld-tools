@@ -8,20 +8,20 @@ function renderWork(){
   `).join("");
 }
 function renderElement(){
-  document.getElementById("refList").innerHTML = `<p style="font-size:12px;color:var(--parchment-dim);margin-bottom:10px;">パートナースキルでプレイヤーの攻撃属性を変換できるパル。Lv1〜5は攻撃力増加%。</p>` + ELEMENT_SWAP_DATA.map(e => `
+  document.getElementById("refList").innerHTML = `<p style="font-size:12px;color:var(--parchment-dim);margin-bottom:10px;">パートナースキルでプレイヤーの攻撃属性を変換できるパル。%はプレイヤーの攻撃力の上昇量(★0〜★4)。</p>` + ELEMENT_SWAP_DATA.map(e => `
     <div class="ref-item">
       <div class="ref-name">${e.name_jp}</div>
-      <div class="ref-sub">${e.element}に変換</div>
-      <div class="ref-vals">${e.lv_bonus.map((v,i) => `<span>Lv${i+1}: +${v}%</span>`).join("")}</div>
+      <div class="ref-sub">${e.ride ? "ライド中" : "スキル発動中"}、${e.element}に変換</div>
+      <div class="ref-vals">${e.bonus.map((v,i) => `<span>★${i}: +${v}%</span>`).join("")}</div>
     </div>
   `).join("");
 }
 function renderParty(){
-  document.getElementById("refList").innerHTML = `<p style="font-size:12px;color:var(--parchment-dim);margin-bottom:10px;">パートナースキルでパーティ全体に攻撃力バフを与えるパル(手持ちにいるだけで効果)。</p>` + PARTY_BUFFS_DATA.map(p => `
+  document.getElementById("refList").innerHTML = `<p style="font-size:12px;color:var(--parchment-dim);margin-bottom:10px;">手持ちにいるだけで、同じ属性のパルの攻撃力を上げるパル(★0〜★4の上昇量)。同じ効果は重なりません。</p>` + PARTY_BUFFS_DATA.map(p => `
     <div class="ref-item">
       <div class="ref-name">${p.name_jp}</div>
-      <div class="ref-sub">${p.element || "属性指定なし"}</div>
-      <div class="ref-vals">${p.lv_bonus.map((v,i) => `<span>Lv${i+1}: +${v}%</span>`).join("")}</div>
+      <div class="ref-sub">${p.element}のパル</div>
+      <div class="ref-vals">${p.bonus.map((v,i) => `<span>★${i}: +${v}%</span>`).join("")}</div>
     </div>
   `).join("");
 }

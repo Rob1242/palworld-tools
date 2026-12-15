@@ -1,6 +1,7 @@
 import json
 import os
 
+from game_tables import partner_skill
 from js_data_writer import write_js_consts
 
 DEX_PATH = "palworld_dex_data.json"
@@ -27,93 +28,81 @@ TYPE_EN_TO_JP = {
 # Boltmane/ElecLion)は、JP名が確認できない、または`partner_skill_desc`が
 # "This Pal is under investigation."という未実装プレースホルダ文言だったため、
 # 未完成コンテンツと判断し追加を見送った。
+# パートナースキルの名前と文は生の表から作る(game_tables.partner_skill)
 EXTRA_PALS = [
     {
         "asset": "YakushimaBoss001", "name": "クトゥルフのめだま", "en_name": "Eye of Cthulhu",
         "types": ["闇"], "active_time": "夜",
         "ride": {"rideable": True, "fly": False, "swim": True},
         "work": {"運搬": 4},
-        "partner_skill": {"name": "クトゥルフのめだまの突進", "effect": "発動すると、狙いを定めた敵に向かってクトゥルフのめだまが突進で攻撃する。"},
     },
     {
         "asset": "YakushimaBoss001_Small", "name": "あくまのめだま", "en_name": "Demon Eye",
         "types": ["闇"], "active_time": "夜",
         "ride": {"rideable": False, "fly": False, "swim": True},
         "work": {"運搬": 1},
-        "partner_skill": {"name": "悪魔の視界", "effect": "手持ちにいる間、闇属性のパルの攻撃力が15%増加する。(重複不可)"},
     },
     {
         "asset": "YakushimaMonster001", "name": "グリーンスライム", "en_name": "Green Slime",
         "types": ["草"], "active_time": "昼",
         "ride": {"rideable": True, "fly": False, "swim": True},
         "work": {"運搬": 1},
-        "partner_skill": {"name": "スライムボディ", "effect": "背中に乗って移動できる。ライド中、高くジャンプできる。"},
     },
     {
         "asset": "YakushimaMonster001_Blue", "name": "ブルースライム", "en_name": "Blue Slime",
         "types": ["水"], "active_time": "昼",
         "ride": {"rideable": True, "fly": False, "swim": True},
         "work": {"運搬": 1},
-        "partner_skill": {"name": "スライムボディ", "effect": "背中に乗って移動できる。ライド中、高くジャンプできる。"},
     },
     {
         "asset": "YakushimaMonster001_Pink", "name": "かがやくスライム", "en_name": "Illuminant Slime",
         "types": ["無"], "active_time": "昼",
         "ride": {"rideable": True, "fly": False, "swim": True},
         "work": {"運搬": 1},
-        "partner_skill": {"name": "スライムボディ", "effect": "背中に乗って移動できる。ライド中、高くジャンプできる。"},
     },
     {
         "asset": "YakushimaMonster001_Purple", "name": "パープルスライム", "en_name": "Purple Slime",
         "types": ["闇"], "active_time": "夜",
         "ride": {"rideable": True, "fly": False, "swim": True},
         "work": {"運搬": 1},
-        "partner_skill": {"name": "スライムボディ", "effect": "背中に乗って移動できる。ライド中、高くジャンプできる。"},
     },
     {
         "asset": "YakushimaMonster001_Rainbow", "name": "レインボースライム", "en_name": "Rainbow Slime",
         "types": ["無"], "active_time": "昼",
         "ride": {"rideable": True, "fly": False, "swim": True},
         "work": {"運搬": 1},
-        "partner_skill": {"name": "スライムボディ", "effect": "背中に乗って移動できる。ライド中、高くジャンプできる。"},
     },
     {
         "asset": "YakushimaMonster001_Red", "name": "レッドスライム", "en_name": "Red Slime",
         "types": ["炎"], "active_time": "昼",
         "ride": {"rideable": True, "fly": False, "swim": False},
         "work": {"運搬": 1},
-        "partner_skill": {"name": "スライムボディ", "effect": "背中に乗って移動できる。ライド中、高くジャンプできる。"},
     },
     {
         "asset": "YakushimaMonster002", "name": "まほうのつるぎ", "en_name": "Enchanted Sword",
         "types": ["無"], "active_time": "昼",
         "ride": {"rideable": False, "fly": False, "swim": True},
         "work": {"伐採": 1},
-        "partner_skill": {"name": "エンチャント", "effect": "手持ちにいる間、闇属性のパルを倒した際のドロップアイテム獲得量が40%増える。(重複不可)"},
     },
     {
         "asset": "YakushimaMonster003", "name": "どうくつコウモリ", "en_name": "Cave Bat",
         "types": ["無"], "active_time": "昼",
         "ride": {"rideable": False, "fly": False, "swim": False},
         "work": {"採集": 1},
-        "partner_skill": {"name": "コウモリサポート", "effect": "手持ちにいる間、プレイヤーの近くに出現する。自動で近くにあるアイテムを拾いに行く。"},
     },
     {
         "asset": "YakushimaMonster003_Purple", "name": "かがやくコウモリ", "en_name": "Illuminant Bat",
         "types": ["無"], "active_time": "昼",
         "ride": {"rideable": False, "fly": False, "swim": False},
         "work": {"採集": 1},
-        "partner_skill": {"name": "コウモリサポート", "effect": "手持ちにいる間、プレイヤーの近くに出現する。自動で近くにあるアイテムを拾いに行く。"},
     },
     # ゼロヴァース: 属性・作業適性は生の表で無し(None / 全て0)。ライド・飛行は生の bIsRideable_ForUI=True と
     # 説明文(一体になって空を飛ぶ)から。泳ぎは文に無いので False(飛べるライドは他も False)。
-    # 文は DT_PalFirstActivatedInfoText。数値はランク1〜5(50,100,150,200,250)の範囲で書いてある
     {
         "asset": "WorldTreeDragon", "name": "ゼロヴァース", "en_name": "Astralym", "zukan": "204",
         "types": [], "active_time": "昼",
         "ride": {"rideable": True, "fly": True, "swim": False},
         "work": {},
-        "partner_skill": {"name": "アナジェネシス", "effect": "ゼロヴァースと一体になって空を飛ぶことができ、あらゆる状態異常を無効化する。ライド中にエイムするとアースグレイザーを使用できる。エイムしながら発動すると、ゼロヴァースの攻撃力と防御力が50〜250%上昇し、アクティブスキルが専用のものに入れ替わる。一定時間が経過すると超高威力の大爆発を起こし、元の状態に戻る。拠点に1匹までしか召喚できない。拠点にいる間、常に拠点上空に留まり、侵入者が現れると応戦する。"},
     },
 ]
 
@@ -162,7 +151,7 @@ def main():
             "ride": cp["ride"],
             "work": cp["work"],
             "meal_amount": combat_entry["food_amount"],
-            "partner_skill": cp["partner_skill"],
+            "partner_skill": partner_skill(cp["asset"]),
             "stats": stats,
             "stats_status": "exact",
             "detail_url": f"https://paldb.cc/ja/{cp['asset']}",

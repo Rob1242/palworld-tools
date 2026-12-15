@@ -116,6 +116,50 @@ def render(s, en=False):
     return re.sub(r"</?[A-Za-z_]*>", "", s)
 
 
+def partner_values(asset, tag):
+    """パートナースキルの説明文のタグ(Passive1_EffectValue1 など)の値を、★0〜4の順に5つ返す"""
+    params = _t("pparam", lambda: low(table("PassiveSkill/DT_PartnerSkillParameter")))
+    passives = _t("pmain", lambda: low({**table("PassiveSkill/DT_PassiveSkill_Main"), **table("PassiveSkill/DT_PassiveSkill_Main_Common")}))
+    a = asset.lower()
+    r = params[COMPANION_ROWS.get(a, a)]
+    if m := re.fullmatch(r"(Reference)?Passive(\d)_EffectValue(\d)", tag):
+        n, col = int(m[2]) - 1, "EffectValue" + m[3]
+        keys = ([x["PassiveSkillIds"][n] for x in r["TextReferencePassiveSkills"]] if m[1]
+                else [x["SkillAndParametersArray"][n]["SkillName"] for x in r["PassiveSkills"]])
+        return [passives[k["Key"].lower()][col] for k in keys]
+    return r["ActiveSkill"][{"ActiveSkillMainValueByRank": "ActiveSkill_MainValueByRank",
+                             "ActiveSkillOverWriteEffectTime": "ActiveSkill_OverWriteEffectTimeByRank"}[tag]]
+
+
+def partner_skill(asset, en=False):
+    """パートナースキルの {name, effect}。★で変わる値は「10 / 12 / 14 / 16 / 20%」と★0〜4の順に並べる"""
+    a = asset.lower()
+    s = _t(("pdesc", en), lambda: text("DT_PalFirstActivatedInfoText", en))["pal_first_spawn_desc_" + a]
+    append = _t(("pappend", en), lambda: text("DT_PartnerSkillAppendText", en))
+    ranked = False
+
+    def f(m):
+        nonlocal ranked
+        tag = m[1]
+        if tag.startswith("ReferenceMsgId_"):  # ★0は空、★1〜4が「（ダメージ増加：小）」〜「（…：特大）」
+            rows = [re.split(r"<Status_Up>(.*?)(%?)</>", append[f"{tag[15:].lower()}_rank_{i}"].strip("（）")) for i in range(2, 6)]
+            # 分けた並びは 地の文, 値, %, 地の文, … なので、値の所だけ4つ並べる
+            return "（★1〜4で" + "".join(" / ".join(c) if i % 3 == 1 else c[0] for i, c in enumerate(zip(*rows))) + "）"
+        vals = [f"{abs(v):g}" for v in partner_values(a, tag)]  # 負の値は文が「軽減」「減少」
+        assert len(vals) == 5, (asset, tag)
+        if len(set(vals)) == 1:
+            return vals[0]
+        ranked = True
+        return " / ".join(vals)
+
+    s = render(re.sub(r"\{(\w+)\}", f, s), en)
+    s = re.sub(r"\s*[\r\n]+\s*", " " if en else "", s).strip()
+    if ranked and not en:
+        s += "（5つ並ぶ数は★0〜4の順）"
+    assert not re.search(r"[{}<>|]", s), (asset, s)
+    return {"name": _t(("sname", en), lambda: text("DT_SkillNameText_Common", en))["partnerskill_" + a], "effect": s}
+
+
 def qty(lo, hi):
     return str(lo) if lo == hi else f"{lo}-{hi}"
 
@@ -140,4 +184,6 @@ if __name__ == "__main__":
     assert item_name("AIcore") == "AIコア"
     assert item_row("AIcore") and pal_rows()["worldtreedragon"]["HP"] == 180
     assert {"level": 0, "worldtree": False, "item": "Wool", "qty": "2-5", "rate": "100%"} in drops()["alpaca"]
+    assert partner_values("SweetsSheep", "Passive1_EffectValue1") == [-10, -12, -14, -16, -20]
+    assert "減少割合が10 / 12 / 14 / 16 / 20%" in partner_skill("SweetsSheep")["effect"]
     print("OK", TABLES)
