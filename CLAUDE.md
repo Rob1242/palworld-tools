@@ -109,10 +109,17 @@
 
 判断の前に、その機能が本当に無いかを**実物(ページ・git log)で確かめる。**
 
-## ゲームのアップデートへの追随(2026-10-02)
+## ゲームのアップデートへの追随(2026-12-15 改定)
 
-`python3 scripts/update_all.py` で確認(何も書かない)、`--apply` で反映。最新ビルドの生データ(GitHub: Awy64/palworld-atlas-data)と paldb.cc を突き合わせ、差分を出し、`build_*.py` を**正しい順番**で流す。
+正は専用サーバーから取り出した生の表(`../server-data/<ビルド>/`、**公開しない**)。読む部品は `scripts/game_tables.py`(場所は環境変数 `PALWORLD_TABLES` で変えられる)。公開版の数値は自分のリポジトリ Rob1242/palworld-data-extract で、出現・配合・確認(`update_all.py`)はそこから取る。
 
-- **フッターのバージョン表記は手で決める**(`scripts/inject_data_version.py`)。突き合わせられた範囲だけを「対応」と書く。技・パッシブ・ドロップ・アイテム重量は突き合わせ先が無い
-- `build_dex_data.py` は図鑑JSONを作り直してコラボのパルを消す。直後に `build_collab_pals.py` を流す(update_all は対応済み)
-- 新パルの図鑑追加・ミッション説明文の目視確認は手作業。経緯は Obsidian の引き継ぎ仕様書
+流す順(`PYTHONHASHSEED=0` を付けると並びが揺れない。2周して変更0になる):
+1. `sync_pals.py` → `sync_items.py` → `sync_skills.py`(生の表に合わせる)
+2. `update_all.py --apply` の中の `rebuild()`(`build_*.py` を正しい順で流す)→ `build_drop_icons` → `build_palbox_data` → `build_skill_names_data` → `build_passives_guide` → `build_combat_data`
+3. `sync_items.py --post` → `sync_skills.py --post`(ドロップ・固有パッシブ。`build_paldb_extra` / `build_item_obtain_data` / `build_item_stats_extra` を流した後は必ず)
+4. `build_pal_pages.py` → `build_sitemap.py` → `bump_cache_version.py` → `inject_data_version.py`
+
+- **`build_name_map.py` と `scrape_*` は流さない**(図鑑番号と公式英語名が消える)
+- 仲間にすると別の行になるパル(ゼロヴァース)は `game_tables.COMPANION_ROWS` で仲間用の行に差し替えている。配合データには入らない
+- **フッターのバージョン表記は手で決める**(`scripts/inject_data_version.py`)。突き合わせた範囲だけを「対応」と書く
+- 新パルの図鑑追加(`build_collab_pals.EXTRA_PALS` の末尾に足す)・ページ内の件数(299体・366種など)・ミッション説明文の目視確認は手作業

@@ -34,7 +34,7 @@
     "palworld_breeding.html":        ["breeding", "欲しい子から逆に引けるよ。親を探すより先に、ゴールを入れるのが速い。"],
     "palworld_palbox.html":          ["palbox",   "セーブデータを読み込むと、手持ちから届く配合ルートを勝手に組むよ。"],
     "palworld_combat.html":          ["combat",   "瞬間火力と継続火力は別物。長期戦なら継続のほうを見て。"],
-    "palworld_base_planner_v2.html": ["base",     "枠数と重要度を入れるだけ。287体の組み合わせはこっちで総当たりするよ。"],
+    "palworld_base_planner_v2.html": ["base",     "枠数と重要度を入れるだけ。299体の組み合わせはこっちで総当たりするよ。"],
     "palworld_map.html":             ["map",      "レイヤーは重ねられるよ。ボスと商人を同時に出すと下見が一度で済む。"],
     "palworld_bossguide.html":       ["boss",     "塔ボスは弱点より、固有技の避け方を先に読んだほうが早く勝てる。"],
     "palworld_items.html":           ["items",    "2466種あるから、カテゴリで絞ってから探したほうがいいよ。"],
