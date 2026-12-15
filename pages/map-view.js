@@ -168,6 +168,7 @@ const EXTRA_CURATED_DATA = [
 const state = {
   region: "palpagos",
   pal: null,
+  gem: null, // 表示中の輝石ルートの属性
   kind: "wild",
   time: "both",
   viewMode: "cluster", // "cluster"=集計バブル(既定) / "density"=生座標を点群で描くCanvas表示
@@ -208,6 +209,7 @@ function setMapTiles(region){
 
 const bubbleLayerGroup = L.layerGroup().addTo(mapMap);
 const curatedLayerGroup = L.layerGroup().addTo(mapMap);
+const gemRouteLayerGroup = L.layerGroup().addTo(mapMap);
 const landmarkLayerGroup = L.layerGroup().addTo(mapMap);
 const customMarkerLayerGroup = L.layerGroup().addTo(mapMap);
 let densityOverlay = null;
@@ -530,7 +532,7 @@ function renderCuratedTogglePanel(){
         document.getElementById("mapSection").style.display = "block";
         document.getElementById("emptyHint").style.display = "none";
         if(wasHidden && !state.pal) resetView();
-      } else if(curatedState.active.size === 0 && !state.pal){
+      } else if(!state.pal && !state.gem){
         document.getElementById("mapSection").style.display = "none";
         document.getElementById("emptyHint").style.display = "block";
       }
@@ -561,6 +563,57 @@ function renderCuratedLandmarks(){
   });
 }
 
+// 輝石の周回ルート(scripts/build_gem_routes.py がゲームの出現・ドロップの表から計算した輪)。
+// 世界樹エリアにしか無いので、選ぶと地図も世界樹へ切り替える。もう一度押すと消える。
+function renderGemRoutePanel(){
+  const panel = document.getElementById("gemRoutePanel");
+  panel.innerHTML = `<span class="gp-label">輝石の周回ルート</span>` + GEM_ROUTES_DATA.map(r => `
+    <button type="button" class="curated-chip" data-gem="${r.gem}" aria-pressed="false"><img src="${r.icon}" alt="">${r.gem}</button>
+  `).join("");
+  panel.querySelectorAll("[data-gem]").forEach(chip => {
+    chip.addEventListener("click", () => {
+      const gem = state.gem === chip.dataset.gem ? null : chip.dataset.gem;
+      if(gem && state.region !== "worldtree") switchRegion("worldtree");
+      state.gem = gem;
+      const show = !!(gem || state.pal || curatedState.active.size);
+      document.getElementById("mapSection").style.display = show ? "block" : "none";
+      document.getElementById("emptyHint").style.display = show ? "none" : "block";
+      renderGemRoute();
+    });
+  });
+}
+
+function renderGemRoute(){
+  gemRouteLayerGroup.clearLayers();
+  document.querySelectorAll("#gemRoutePanel [data-gem]").forEach(c => {
+    c.classList.toggle("active", c.dataset.gem === state.gem);
+    c.setAttribute("aria-pressed", c.dataset.gem === state.gem);
+  });
+  const detail = document.getElementById("gemRouteDetail");
+  const r = GEM_ROUTES_DATA.find(x => x.gem === state.gem);
+  detail.style.display = r ? "block" : "none";
+  if(!r) return;
+  const line = r.points.map(([x, y]) => xyToLatLng(x, y));
+  L.polygon(line, { color: "#04060a", weight: 7, opacity: .7, fill: false, interactive: false }).addTo(gemRouteLayerGroup);
+  L.polygon(line, { color: "#ffd23d", weight: 3, fill: false, interactive: false }).addTo(gemRouteLayerGroup);
+  r.points.forEach(([x, y, n], i) => {
+    const icon = L.divIcon({ className: `gem-spot-icon${i ? "" : " start"}`, html: i + 1, iconSize: [16, 16], iconAnchor: [8, 8] });
+    L.marker(xyToLatLng(x, y), { icon, title: `${i + 1}か所目: ${r.gem}の輝石 平均${n}個` }).addTo(gemRouteLayerGroup);
+  });
+  detail.innerHTML = `
+    <div class="zd-title">${r.gem}の輝石 — 「${r.start}」の${r.dir}</div>
+    <div class="zd-row">
+      <span>1周 <b>${r.length}m・${r.points.length}か所・約${r.sec}秒</b></span>
+      <span>50個まで <b>約${r.min50}分</b></span>
+      <span>1周で出る輝石(平均) <b>${r.gems.map(([g, n]) => `${g}${n}`).join(" ")}</b></span>
+    </div>
+    <div class="zd-row"><span>狩るパル <b>${r.pals.join("・")}</b></span></div>
+    <p class="gr-note">ゲームの出現とドロップのデータから計算した目安で、実際に走って測った時間ではありません。走る速さ15m/秒・1か所3.2秒で倒し、1周する間に敵が湧き直る前提です(湧き直るまでの時間は未確認)。崖などの地形と、ドロップ量を増やすパルの効果は入っていません。</p>
+  `;
+  mapMap.invalidateSize();
+  mapMap.fitBounds(L.latLngBounds(line), { padding: [24, 24], maxZoom: 4 });
+}
+
 function renderLandmarks(){
   landmarkLayerGroup.clearLayers();
   if(state.region !== "worldtree") return;
@@ -581,6 +634,8 @@ function switchRegion(region){
   document.querySelectorAll("#mapRegionTabs .region-tab").forEach(t => t.classList.toggle("active", t.dataset.region === region));
   setMapTiles(region);
   state.pal = null;
+  state.gem = null;
+  renderGemRoute();
   document.getElementById("selectedPalBox").style.display = "none";
   const showForCurated = curatedState.active.size > 0;
   document.getElementById("mapSection").style.display = showForCurated ? "block" : "none";
@@ -603,6 +658,7 @@ setMapTiles(state.region);
 renderLandmarks();
 renderCustomMarkers();
 renderCuratedTogglePanel();
+renderGemRoutePanel();
 renderCuratedLandmarks();
 
 const initialParams = new URLSearchParams(location.search);
