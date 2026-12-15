@@ -137,25 +137,25 @@
   "movement": {
    "SlowWalkSpeed": "100",
    "WalkSpeed": "400",
-   "RunSpeed": "800",
-   "RideSprintSpeed": "-1",
-   "TransportSpeed": "-1",
-   "SwimSpeed": "800",
-   "SwimDashSpeed": "800",
+   "RunSpeed": "2000",
+   "RideSprintSpeed": "3000",
+   "TransportSpeed": "1000",
+   "SwimSpeed": "1500",
+   "SwimDashSpeed": "1800",
    "Stamina": "100"
   },
   "level80": {
    "HP": {
-    "min": 8900,
-    "max": 11300
+    "min": 8100,
+    "max": 10260
    },
    "攻撃": {
-    "min": 1300,
-    "max": 1660
+    "min": 1060,
+    "max": 1348
    },
    "防御": {
-    "min": 1250,
-    "max": 1610
+    "min": 1010,
+    "max": 1298
    }
   }
  },

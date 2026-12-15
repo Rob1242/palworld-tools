@@ -77,6 +77,12 @@ function migrateLegacyOwned(){
 }
 migrateLegacyOwned();
 
+// 配合に入らないパル(ゼロヴァース)は配合データに無いので、図鑑から足して所持登録できるようにする
+// (combi_rank が無いので突然変異の計算には入らない)
+PAL_BOX_DATA.forEach(p => {
+  const asset = (/T_(.+?)_icon_normal\.webp/.exec(p.icon || "") || [])[1];
+  if(asset && !BREEDING_PALS_DATA[asset]) BREEDING_PALS_DATA[asset] = { jp_name: p.name, en_name: p.en_name, icon: p.icon, dex_id: p.id };
+});
 const ASSET_BY_DEXID = {};
 Object.entries(BREEDING_PALS_DATA || {}).forEach(([asset, info]) => { if(info.dex_id) ASSET_BY_DEXID[info.dex_id] = asset; });
 
@@ -561,7 +567,7 @@ setSharedPfilterOpen(localStorage.getItem(SHARED_PFILTER_OPEN_KEY) === "1");
 // tylercamp/palcalcに刷新し直接確認したところ、該当12体は全員、親としても子としても
 // 実際の配合結果に登場することが確認できた(=通常の配合対象・パルボックス追加対象として
 // 扱ってよい)。よって前提が誤っていたBOSS_ONLY_DEX_IDSによる除外は撤廃し、本当に
-// 入手不可能なゴースト個体(dex_idがnull、パル図鑑に正式登録すらされていないゼロヴァース等)
+// 入手不可能なゴースト個体(dex_idがnull、パル図鑑に正式登録すらされていない個体)
 // の除外のみ残す。パルを追加・配合ロードマップの目標選択どちらも同じ基準でよいため、
 // リストを1本化する。
 function isGhost(asset){

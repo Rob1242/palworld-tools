@@ -33,6 +33,19 @@ def table(name):
     return _rows(DATA / f"{name}.json")
 
 
+# 仲間にすると別の行になるパル。WorldTreeDragon の行は野生の仮の値で、習得技も固有パッシブも無い。
+# 仲間用(otomo=お供)は BOSS_WorldTreeDragon_otomo で、習得技・固有パッシブ・満腹度が減らない設定はこの行だけにある
+COMPANION_ROWS = {"worldtreedragon": "boss_worldtreedragon_otomo"}
+
+
+def pal_rows():
+    """{小文字のasset: パルの行}。仲間用の行が別にあるパルは、図鑑番号だけ残してその行に差し替える"""
+    rows = low(table("Character/DT_PalMonsterParameter"))
+    for k, c in COMPANION_ROWS.items():
+        rows[k] = {**rows[c], "ZukanIndex": rows[k]["ZukanIndex"]}
+    return rows
+
+
 def text(name, en=False):
     """文章の表を {小文字のキー: 文} で返す。日本語が原文、en=True で公式英語"""
     base = CONTENT / "L10N/en/Pal/DataTable/Text" if en else DATA / "Text"
@@ -125,6 +138,6 @@ def drops():
 if __name__ == "__main__":
     assert pal_name("SheepBall") == "モコロン" and pal_name("SheepBall", en=True) == "Lamball"
     assert item_name("AIcore") == "AIコア"
-    assert item_row("AIcore") and table("Character/DT_PalMonsterParameter")["WorldTreeDragon"]["HP"] == 200
+    assert item_row("AIcore") and pal_rows()["worldtreedragon"]["HP"] == 180
     assert {"level": 0, "worldtree": False, "item": "Wool", "qty": "2-5", "rate": "100%"} in drops()["alpaca"]
     print("OK", TABLES)

@@ -30292,30 +30292,30 @@
             "icon": "/icons/pals/T_WorldTreeDragon_icon_normal.webp",
             "elements": {},
             "stats": {
-                "hp": 200,
+                "hp": 180,
                 "melee_attack": 100,
-                "shot_attack": 200,
-                "defense": 200,
+                "shot_attack": 160,
+                "defense": 160,
                 "support": 100,
                 "craft_speed": 100,
-                "max_full_stomach": 600,
+                "max_full_stomach": 100,
                 "food_amount": 0,
                 "element_type1": "None",
                 "element_type2": "None",
                 "zukan_index": 204,
                 "rarity": 10,
                 "size": "EPalSizeType::XL",
-                "run_speed": 800,
-                "ride_sprint_speed": -1
+                "run_speed": 2000,
+                "ride_sprint_speed": 3000
             },
             "scaling": {
-                "hp": 200,
+                "hp": 180,
                 "attack": 100,
-                "defense": 200
+                "defense": 160
             },
-            "friendship_hp": 0.1,
-            "friendship_shotattack": 1.0,
-            "friendship_defense": 1.0,
+            "friendship_hp": 2,
+            "friendship_shotattack": 1.5,
+            "friendship_defense": 1.5,
             "work_suitabilities": {
                 "EmitFlame": 0,
                 "Watering": 0,

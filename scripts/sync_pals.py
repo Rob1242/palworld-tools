@@ -17,7 +17,7 @@ from collections import Counter
 from pathlib import Path
 
 os.chdir(Path(__file__).resolve().parent.parent)
-from game_tables import pal_name, render, short, table, text  # noqa: E402
+from game_tables import COMPANION_ROWS, low, pal_name, pal_rows, render, short, table, text  # noqa: E402
 
 COMBAT = "palworld_combat_stats.json"
 CHARS = "game_data/characters.json"
@@ -41,7 +41,7 @@ JP_WORK = {"火おこし": "EmitFlame", "水やり": "Watering", "種まき": "S
            "手作業": "Handcraft", "採集": "Collection", "伐採": "Deforest", "採掘": "Mining", "製薬": "ProductMedicine",
            "冷却": "Cool", "運搬": "Transport", "牧場": "MonsterFarm"}
 # 仮文のまま公開されている説明文を、生の英語文で置き換える対象(図鑑に入れる物だけ)
-PLACEHOLDER_ASSETS = {"WorldTreeDragon": "BOSS_WorldTreeDragon_otomo"}  # 値: 文中の {ReferencePassiveN_...} を引く行
+PLACEHOLDER_ASSETS = {"WorldTreeDragon"}  # 文中の {ReferencePassiveN_...} は仲間用の行から引く
 
 changes = []
 
@@ -83,7 +83,7 @@ def asset_of_icon(icon):
 
 def reference_range(text_, param_row, en):
     """文中の {ReferencePassiveN_EffectValueM} を、ランク1〜5の値の範囲(例 50〜250)にする"""
-    ranks = table("PassiveSkill/DT_PartnerSkillParameter")[param_row]["TextReferencePassiveSkills"]
+    ranks = low(table("PassiveSkill/DT_PartnerSkillParameter"))[param_row]["TextReferencePassiveSkills"]
     passives = {k.lower(): v for k, v in table("PassiveSkill/DT_PassiveSkill_Main_Common").items()}
 
     def f(m):
@@ -95,7 +95,7 @@ def reference_range(text_, param_row, en):
 
 
 def main():
-    raw = {k.lower(): v for k, v in table("Character/DT_PalMonsterParameter").items()}
+    raw = pal_rows()
 
     # 1. combat_stats と characters
     s, combat = load(COMBAT)
@@ -122,13 +122,14 @@ def main():
         set_field(c["stats"], "zukan_index", val(r["ZukanIndex"]), "characters", c["asset"], c["name"], "stats.zukan_index")
         for k, rc in (("hp", "HP"), ("attack", "MeleeAttack"), ("defense", "Defense")):  # attack は近接攻撃と同じ値
             set_field(c["scaling"], k, val(r[rc]), "characters", c["asset"], c["name"], "scaling." + k)
+        for k, rc in (("friendship_hp", "Friendship_HP"), ("friendship_shotattack", "Friendship_ShotAttack"), ("friendship_defense", "Friendship_Defense")):
+            set_field(c, k, val(r[rc]), "characters", c["asset"], c["name"], k)
 
     # 5. 仮文の説明文
     for c in combat:
-        row = PLACEHOLDER_ASSETS.get(c["asset"])
-        if row and re.search(r"investigat", c["partner_skill_desc"]):
+        if c["asset"] in PLACEHOLDER_ASSETS and re.search(r"investigat", c["partner_skill_desc"]):
             new = render(text("DT_PalFirstActivatedInfoText", True)["pal_first_spawn_desc_" + c["asset"].lower()], en=True)
-            new = reference_range(new, row, en=True)
+            new = reference_range(new, COMPANION_ROWS[c["asset"].lower()], en=True)
             new = new.replace("\r\n\r\n", " ")  # 段落の区切りは他の説明文と同じ一続きの文にする
             assert "{" not in new, new
             set_field(c, "partner_skill_desc", new, "combat_stats", c["asset"], c["name"])
@@ -176,6 +177,9 @@ def main():
             if k in ent["movement"]:
                 new = str(val(r[rc]))
                 set_field(ent["movement"], k, new, "movement", a, pal_name(a) or a)
+        if "level80" in ent:  # 基礎 + 種族値×係数×80。max は個体値100(×1.3)
+            for k, base, rate in (("HP", 900, r["HP"] * 40), ("攻撃", 100, r["ShotAttack"] * 6), ("防御", 50, r["Defense"] * 6)):
+                set_field(ent["level80"], k, {"min": base + rate, "max": base + rate * 13 // 10}, "level80", a, pal_name(a) or a)
     save(MOVE, ms, move, 1)
 
     os.makedirs(os.path.dirname(REPORT), exist_ok=True)

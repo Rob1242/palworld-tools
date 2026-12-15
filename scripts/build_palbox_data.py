@@ -43,6 +43,7 @@ def build_learnset_data(dex, breeding, skills_jp, skill_details, skills_raw):
     # 無いskills.jsonでは補えない)のためだけに使う(2026-07-20、両ソースの役割分担を整理)。
     dex_ids = {p["id"] for p in dex}
     assets = {a for a, info in breeding["pals"].items() if info.get("dex_id") in dex_ids}
+    assets |= {p["icon"].rsplit("/T_", 1)[1].removesuffix("_icon_normal.webp") for p in dex}  # 配合に入らないパル(ゼロヴァース)も
     raw = json.load(open(LEARNSET_PATH, encoding="utf-8"))["learnset"]
     out = {}
     for asset in assets:

@@ -58741,6 +58741,48 @@
                 "WazaID": "EPalWazaID::DragonMeteor",
                 "source": "egg"
             }
+        ],
+        "WorldTreeDragon": [
+            {
+                "WazaID": "EPalWazaID::Unique_WorldTreeDragon_PaldiumShot",
+                "source": "levelup",
+                "level": 1
+            },
+            {
+                "WazaID": "EPalWazaID::Unique_WorldTreeDragon_PaldiumRain",
+                "source": "levelup",
+                "level": 7
+            },
+            {
+                "WazaID": "EPalWazaID::Unique_WorldTreeDragon_PaldiumCannon",
+                "source": "levelup",
+                "level": 15
+            },
+            {
+                "WazaID": "EPalWazaID::DragonMeteor",
+                "source": "levelup",
+                "level": 22
+            },
+            {
+                "WazaID": "EPalWazaID::RockBeat",
+                "source": "levelup",
+                "level": 30
+            },
+            {
+                "WazaID": "EPalWazaID::HolyBlast",
+                "source": "levelup",
+                "level": 40
+            },
+            {
+                "WazaID": "EPalWazaID::CommetRain",
+                "source": "levelup",
+                "level": 50
+            },
+            {
+                "WazaID": "EPalWazaID::Psychokinesis",
+                "source": "levelup",
+                "level": 70
+            }
         ]
     }
 }

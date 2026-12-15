@@ -80,6 +80,8 @@ def atlas_diff(build):
     loc = {p["asset"].lower(): p for p in chars}
     pal_changes, new_pals = [], sorted(set(atl) - set(loc))
     for k in sorted(set(atl) & set(loc)):
+        if k == "worldtreedragon":  # サイトは仲間用の行(game_tables.COMPANION_ROWS)、atlas は野生の行なので比べられない
+            continue
         s = loc[k]["stats"]
         for lf, af in PAL_FIELDS:
             if s.get(lf) != atl[k].get(af):

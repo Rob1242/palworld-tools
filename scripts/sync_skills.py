@@ -164,6 +164,15 @@ def sync_waza():
                     d[f] = v
     sk.save(), det.save()
 
+    # 習得技・戦闘のデータは別の名前の表(skills_jp)を引くので、そこで名前が空の技も埋める
+    names = Doc("game_data/skills_jp.json", 2)
+    for d in det.data.values() if isinstance(det.data, dict) else det.data:
+        e = names.data["active_skills"].get(d["asset"])
+        if e and not e["jp_name"] and d["jp_name"] not in (None, "-", d["asset"]):
+            chg("skill", d["asset"], d["jp_name"], "skills_jp.jp_name", None, d["jp_name"])
+            e["jp_name"], e["match_status"] = d["jp_name"], "game_table"
+    names.save()
+
 
 def jp_en(s):
     return re.sub(r"</?[A-Za-z_0-9]*>", "", G.render(s, en=True))
@@ -181,6 +190,10 @@ def sync_learnset():
         raw["levelup"][key(v["PalID"])].append({"WazaID": v["WazaID"], "source": "levelup", "level": v["Level"]})
     for v in G.table("Waza/DT_WazaMasterTamago").values():
         raw["egg"][key(v["PalID"])].append({"WazaID": v["WazaID"], "source": "egg"})
+
+    for k, row in G.COMPANION_ROWS.items():  # 仲間用の行にだけ習得技があるパル
+        raw["levelup"][k] = raw["levelup"][row]
+        ls.setdefault(chars[k], [])
 
     groups = defaultdict(list)  # 小文字の名前 -> 今のキー(GhostAnglerFish / GhostAnglerfish のように綴りの揺れがある)
     for k in ls:
@@ -218,10 +231,6 @@ def sync_learnset():
         out[canon] = entries
     doc.data["learnset"] = out
     doc.save()
-
-    if "worldtreedragon" not in raw["levelup"] and "worldtreedragon" not in raw["egg"]:
-        say("ゼロヴァース(WorldTreeDragon)の習得技: 生の WazaMasterLevel / Tamago に PalID=WorldTreeDragon の行が無いので入れなかった"
-            "(Unique_WorldTreeDragon_* を持つのは BOSS_WorldTreeDragon_otomo と GYM_WorldTreeDragon*)")
 
 
 # ===================================================================== 3. パッシブのランク
@@ -378,7 +387,7 @@ def sync_post():
     pals = [(d["id"], re.search(r"T_(.+?)_icon_normal", d["icon"]).group(1), d["name"]) for d in dex]
     if "299" not in {i for i, _, _ in pals}:  # ゼロヴァース。別の担当が図鑑に足すまでは、ここで 299 として作る
         pals.append(("299", "WorldTreeDragon", G.pal_name("WorldTreeDragon")))
-    mon = G.low(G.table("Character/DT_PalMonsterParameter"))
+    mon = G.pal_rows()
     pn = G.text("DT_SkillNameText_Common")
     doc = Doc("game_data/paldb_extra.json", 2)
     stats = defaultdict(int)

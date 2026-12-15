@@ -21,6 +21,7 @@ SKILLS_PATH = "game_data/skills.json"
 DETAILS_PATH = "game_data/skill_details_raw.json"
 LEARNSET_PATH = "game_data/pals_learnset.json"
 BREEDING_PATH = "game_data/breeding_data.js"
+DEX_PATH = "palworld_dex_data.json"
 OUTPUT_PATH = "game_data/skills_page_data.js"
 
 
@@ -42,6 +43,9 @@ def main():
     details = json.load(open(DETAILS_PATH, encoding="utf-8"))
     learnset = json.load(open(LEARNSET_PATH, encoding="utf-8"))["learnset"]
     pals = load_breeding_pals()
+    for p in json.load(open(DEX_PATH, encoding="utf-8")):  # 配合に入らないパル(ゼロヴァース)も習得パルに出す
+        pals.setdefault(icon_stem(p["icon"]).removeprefix("T_").removesuffix("_icon_normal"),
+                        {"dex_id": p["id"], "jp_name": p["name"], "icon": p["icon"]})
 
     # asset(BOSS_接頭辞を畳み込んだ実パル) -> [{asset, source, level}]
     reverse = {}

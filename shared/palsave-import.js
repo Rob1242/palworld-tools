@@ -319,7 +319,9 @@ function simplifyCharacterEntry(entryValueProps, entryKeyProps) {
   const instanceId = guidBytesToStringSafe(entryKeyProps?.InstanceId?.value);
   const val = (name) => sp[name]?.value;
   const isPlayer = !!val('IsPlayer');
-  const characterId = val('CharacterID') ?? null;
+  const rawCharacterId = val('CharacterID') ?? null;
+  // ゼロヴァースは仲間用の個体も BOSS_ で始まる(BOSS_WorldTreeDragon_otomo)。アルファではない
+  const characterId = rawCharacterId === 'BOSS_WorldTreeDragon_otomo' ? 'WorldTreeDragon' : rawCharacterId;
   const isAlpha = typeof characterId === 'string' && characterId.startsWith('BOSS_');
   const baseCharacterId = isAlpha ? characterId.slice('BOSS_'.length) : characterId;
   const genderRaw = sp['Gender']?.value?.value ?? null; // "EPalGenderType::Male" 等

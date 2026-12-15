@@ -670,7 +670,7 @@
       {
         "asset": "Railbolt",
         "jp_name": "サンダーレール",
-        "en_name": "Railbolt",
+        "en_name": "Thunder Rail",
         "element": "Electricity",
         "power": 600,
         "cooldown": 30.0,
@@ -1159,7 +1159,7 @@
       {
         "asset": "Railbolt",
         "jp_name": "サンダーレール",
-        "en_name": "Railbolt",
+        "en_name": "Thunder Rail",
         "element": "Electricity",
         "power": 600,
         "cooldown": 30.0,
@@ -3606,7 +3606,7 @@
       {
         "asset": "Railbolt",
         "jp_name": "サンダーレール",
-        "en_name": "Railbolt",
+        "en_name": "Thunder Rail",
         "element": "Electricity",
         "power": 600,
         "cooldown": 30.0,
@@ -4474,6 +4474,105 @@
         "jp_name": "ストーンビート",
         "en_name": "Rocky Impact",
         "element": "Earth",
+        "power": 600,
+        "cooldown": 30.0,
+        "level": 70
+      }
+    ]
+  },
+  {
+    "dex_id": "47",
+    "zukan": "109",
+    "name": "トドドドン",
+    "en_name": "Dumud",
+    "icon": "game_data/icons/pals/T_LazyCatfish_icon_normal.webp",
+    "types": [
+      "地",
+      "水"
+    ],
+    "types_en": [
+      "Earth",
+      "Water"
+    ],
+    "stats": {
+      "hp": 100,
+      "melee_attack": 100,
+      "shot_attack": 70,
+      "defense": 95
+    },
+    "partner_skill": {
+      "name": "土壌改善",
+      "effect": "手持ちにいる間、地属性のパルの攻撃力が増加する。家畜牧場にアサインすると、上質なパルオイルを落とすことがある。"
+    },
+    "skills": [
+      {
+        "asset": "MudShot",
+        "jp_name": "マッドシュート",
+        "en_name": "Bog Blast",
+        "element": "Earth",
+        "power": 40,
+        "cooldown": 2.0,
+        "level": 1
+      },
+      {
+        "asset": "WaterGun",
+        "jp_name": "アクアショット",
+        "en_name": "Aqua Gun",
+        "element": "Water",
+        "power": 50,
+        "cooldown": 2.0,
+        "level": 7
+      },
+      {
+        "asset": "StoneShotgun",
+        "jp_name": "ストーンブラスト",
+        "en_name": "Stone Blast",
+        "element": "Earth",
+        "power": 80,
+        "cooldown": 4.0,
+        "level": 15
+      },
+      {
+        "asset": "BubbleShot",
+        "jp_name": "バブルショット",
+        "en_name": "Bubble Blast",
+        "element": "Water",
+        "power": 80,
+        "cooldown": 4.0,
+        "level": 22
+      },
+      {
+        "asset": "WaterBall",
+        "jp_name": "スプラッシュボム",
+        "en_name": "Aqua Burst",
+        "element": "Water",
+        "power": 200,
+        "cooldown": 12.0,
+        "level": 30
+      },
+      {
+        "asset": "RockLance",
+        "jp_name": "ロックランス",
+        "en_name": "Rock Lance",
+        "element": "Earth",
+        "power": 400,
+        "cooldown": 20.0,
+        "level": 40
+      },
+      {
+        "asset": "HydroPump",
+        "jp_name": "ハイドロストリーム",
+        "en_name": "Hydro Laser",
+        "element": "Water",
+        "power": 450,
+        "cooldown": 20.0,
+        "level": 50
+      },
+      {
+        "asset": "SeaGush",
+        "jp_name": "水柱噴出",
+        "en_name": "Geyser Gush",
+        "element": "Water",
         "power": 600,
         "cooldown": 30.0,
         "level": 70
@@ -5958,7 +6057,7 @@
       {
         "asset": "Railbolt",
         "jp_name": "サンダーレール",
-        "en_name": "Railbolt",
+        "en_name": "Thunder Rail",
         "element": "Electricity",
         "power": 600,
         "cooldown": 30.0,
@@ -9407,7 +9506,7 @@
       {
         "asset": "Railbolt",
         "jp_name": "サンダーレール",
-        "en_name": "Railbolt",
+        "en_name": "Thunder Rail",
         "element": "Electricity",
         "power": 600,
         "cooldown": 30.0,
@@ -14673,7 +14772,7 @@
       {
         "asset": "Railbolt",
         "jp_name": "サンダーレール",
-        "en_name": "Railbolt",
+        "en_name": "Thunder Rail",
         "element": "Electricity",
         "power": 600,
         "cooldown": 30.0,
@@ -15534,7 +15633,7 @@
       {
         "asset": "Unique_ScorpionMan_Uppercut",
         "jp_name": "アッパースマッシュ",
-        "en_name": "Unique_ScorpionMan_Uppercut",
+        "en_name": "Upper Smash",
         "element": "Dark",
         "power": 350,
         "cooldown": 16.0,
@@ -17232,7 +17331,7 @@
       {
         "asset": "Railbolt",
         "jp_name": "サンダーレール",
-        "en_name": "Railbolt",
+        "en_name": "Thunder Rail",
         "element": "Electricity",
         "power": 600,
         "cooldown": 30.0,
@@ -18454,7 +18553,7 @@
       {
         "asset": "Railbolt",
         "jp_name": "サンダーレール",
-        "en_name": "Railbolt",
+        "en_name": "Thunder Rail",
         "element": "Electricity",
         "power": 600,
         "cooldown": 30.0,
@@ -18551,7 +18650,7 @@
       {
         "asset": "Railbolt",
         "jp_name": "サンダーレール",
-        "en_name": "Railbolt",
+        "en_name": "Thunder Rail",
         "element": "Electricity",
         "power": 600,
         "cooldown": 30.0,
@@ -19244,6 +19343,105 @@
         "jp_name": "サンダーストーム",
         "en_name": "Thunderstorm",
         "element": "Electricity",
+        "power": 600,
+        "cooldown": 30.0,
+        "level": 70
+      }
+    ]
+  },
+  {
+    "dex_id": "194",
+    "zukan": "109B",
+    "name": "ゴルドドン",
+    "en_name": "Dumud Gild",
+    "icon": "game_data/icons/pals/T_LazyCatfish_Gold_icon_normal.webp",
+    "types": [
+      "地",
+      "水"
+    ],
+    "types_en": [
+      "Earth",
+      "Water"
+    ],
+    "stats": {
+      "hp": 105,
+      "melee_attack": 100,
+      "shot_attack": 75,
+      "defense": 100
+    },
+    "partner_skill": {
+      "name": "ゴールドハーベスト",
+      "effect": "手持ちにいる間、地属性のパルの攻撃力が上昇する。家畜牧場にアサインすると、上質なパルオイルか、低確率で金貨を落とす。"
+    },
+    "skills": [
+      {
+        "asset": "MudShot",
+        "jp_name": "マッドシュート",
+        "en_name": "Bog Blast",
+        "element": "Earth",
+        "power": 40,
+        "cooldown": 2.0,
+        "level": 1
+      },
+      {
+        "asset": "WaterGun",
+        "jp_name": "アクアショット",
+        "en_name": "Aqua Gun",
+        "element": "Water",
+        "power": 50,
+        "cooldown": 2.0,
+        "level": 7
+      },
+      {
+        "asset": "StoneShotgun",
+        "jp_name": "ストーンブラスト",
+        "en_name": "Stone Blast",
+        "element": "Earth",
+        "power": 80,
+        "cooldown": 4.0,
+        "level": 15
+      },
+      {
+        "asset": "SandTornado",
+        "jp_name": "サンドトルネード",
+        "en_name": "Sand Tornado",
+        "element": "Earth",
+        "power": 200,
+        "cooldown": 12.0,
+        "level": 22
+      },
+      {
+        "asset": "DiversionLaser",
+        "jp_name": "高圧水撃",
+        "en_name": "Torrential Blast",
+        "element": "Water",
+        "power": 250,
+        "cooldown": 12.0,
+        "level": 30
+      },
+      {
+        "asset": "Tremor",
+        "jp_name": "ロックバースト",
+        "en_name": "Rockburst",
+        "element": "Earth",
+        "power": 300,
+        "cooldown": 16.0,
+        "level": 40
+      },
+      {
+        "asset": "SandTwister",
+        "jp_name": "サンドツイスター",
+        "en_name": "Sand Twister",
+        "element": "Earth",
+        "power": 500,
+        "cooldown": 24.0,
+        "level": 50
+      },
+      {
+        "asset": "RockBeat",
+        "jp_name": "ストーンビート",
+        "en_name": "Rocky Impact",
+        "element": "Earth",
         "power": 600,
         "cooldown": 30.0,
         "level": 70
@@ -20474,7 +20672,7 @@
       {
         "asset": "Unique_OctopursGirl_InkJet",
         "jp_name": "ジェットスモーク",
-        "en_name": "Unique_OctopursGirl_InkJet",
+        "en_name": "Smoke Jet",
         "element": "Water",
         "power": 120,
         "cooldown": 8.0,
@@ -20710,6 +20908,204 @@
         "element": "Fire",
         "power": 600,
         "cooldown": 30.0,
+        "level": 50
+      },
+      {
+        "asset": "SeaGush",
+        "jp_name": "水柱噴出",
+        "en_name": "Geyser Gush",
+        "element": "Water",
+        "power": 600,
+        "cooldown": 30.0,
+        "level": 70
+      }
+    ]
+  },
+  {
+    "dex_id": "210",
+    "zukan": "97",
+    "name": "アンドーン",
+    "en_name": "Ghangler",
+    "icon": "game_data/icons/pals/T_GhostAnglerfish_icon_normal.webp",
+    "types": [
+      "闇",
+      "水"
+    ],
+    "types_en": [
+      "Dark",
+      "Water"
+    ],
+    "stats": {
+      "hp": 90,
+      "melee_attack": 100,
+      "shot_attack": 125,
+      "defense": 105
+    },
+    "partner_skill": {
+      "name": "夜釣り名人",
+      "effect": "背中に乗って水上を高速で移動できる。一緒に戦っている間、夜に釣りを行うとパルがエサに食いつくまでの時間が短くなる。"
+    },
+    "skills": [
+      {
+        "asset": "WaterGun",
+        "jp_name": "アクアショット",
+        "en_name": "Aqua Gun",
+        "element": "Water",
+        "power": 50,
+        "cooldown": 2.0,
+        "level": 1
+      },
+      {
+        "asset": "DarkBall",
+        "jp_name": "ダークボール",
+        "en_name": "Dark Ball",
+        "element": "Dark",
+        "power": 50,
+        "cooldown": 2.0,
+        "level": 7
+      },
+      {
+        "asset": "DarkArrow",
+        "jp_name": "ダークアロー",
+        "en_name": "Dark Arrow",
+        "element": "Dark",
+        "power": 120,
+        "cooldown": 8.0,
+        "level": 15
+      },
+      {
+        "asset": "GhostFlame",
+        "jp_name": "スピリットフレイム",
+        "en_name": "Spirit Flame",
+        "element": "Dark",
+        "power": 200,
+        "cooldown": 12.0,
+        "level": 22
+      },
+      {
+        "asset": "Unique_GhostAnglerfish_SweepBait",
+        "jp_name": "提灯払い",
+        "en_name": "Lantern Sweep",
+        "element": "Water",
+        "power": 450,
+        "cooldown": 20.0,
+        "level": 30
+      },
+      {
+        "asset": "DarkLaser",
+        "jp_name": "ダークレーザー",
+        "en_name": "Dark Laser",
+        "element": "Dark",
+        "power": 450,
+        "cooldown": 20.0,
+        "level": 40
+      },
+      {
+        "asset": "RipTide",
+        "jp_name": "アクアサージ",
+        "en_name": "Aqua Surge",
+        "element": "Water",
+        "power": 500,
+        "cooldown": 24.0,
+        "level": 50
+      },
+      {
+        "asset": "SeaGush",
+        "jp_name": "水柱噴出",
+        "en_name": "Geyser Gush",
+        "element": "Water",
+        "power": 600,
+        "cooldown": 30.0,
+        "level": 70
+      }
+    ]
+  },
+  {
+    "dex_id": "211",
+    "zukan": "97B",
+    "name": "メラドーン",
+    "en_name": "Ghangler Ignis",
+    "icon": "game_data/icons/pals/T_GhostAnglerfish_Fire_icon_normal.webp",
+    "types": [
+      "炎",
+      "水"
+    ],
+    "types_en": [
+      "Fire",
+      "Water"
+    ],
+    "stats": {
+      "hp": 90,
+      "melee_attack": 100,
+      "shot_attack": 130,
+      "defense": 105
+    },
+    "partner_skill": {
+      "name": "フレイムランタン",
+      "effect": "背中に乗って水上を高速で移動できる。一緒に戦っている間、夜に釣りを行うとパルがエサに食いつくまでの時間が短くなる。"
+    },
+    "skills": [
+      {
+        "asset": "FireBlast",
+        "jp_name": "ファイアーショット",
+        "en_name": "Ignis Blast",
+        "element": "Fire",
+        "power": 40,
+        "cooldown": 2.0,
+        "level": 1
+      },
+      {
+        "asset": "FlareArrow",
+        "jp_name": "フレアアロー",
+        "en_name": "Flare Arrow",
+        "element": "Fire",
+        "power": 120,
+        "cooldown": 8.0,
+        "level": 7
+      },
+      {
+        "asset": "BubbleShot",
+        "jp_name": "バブルショット",
+        "en_name": "Bubble Blast",
+        "element": "Water",
+        "power": 80,
+        "cooldown": 4.0,
+        "level": 15
+      },
+      {
+        "asset": "FlameWall",
+        "jp_name": "フレイムウォール",
+        "en_name": "Flame Wall",
+        "element": "Fire",
+        "power": 250,
+        "cooldown": 12.0,
+        "level": 22
+      },
+      {
+        "asset": "Unique_GhostAnglerfish_Fire_SweepBait_Fire",
+        "jp_name": "灼熱提灯払い",
+        "en_name": "Scorching Lantern Sweep",
+        "element": "Fire",
+        "power": 450,
+        "cooldown": 20.0,
+        "level": 30
+      },
+      {
+        "asset": "FireBall",
+        "jp_name": "ファイアーボール",
+        "en_name": "Fire Ball",
+        "element": "Fire",
+        "power": 600,
+        "cooldown": 30.0,
+        "level": 40
+      },
+      {
+        "asset": "RipTide",
+        "jp_name": "アクアサージ",
+        "en_name": "Aqua Surge",
+        "element": "Water",
+        "power": 500,
+        "cooldown": 24.0,
         "level": 50
       },
       {
@@ -22466,7 +22862,7 @@
       {
         "asset": "Unique_OctopursGirl_InkJet",
         "jp_name": "ジェットスモーク",
-        "en_name": "Unique_OctopursGirl_InkJet",
+        "en_name": "Smoke Jet",
         "element": "Water",
         "power": 120,
         "cooldown": 8.0,
@@ -23210,7 +23606,7 @@
       {
         "asset": "Railbolt",
         "jp_name": "サンダーレール",
-        "en_name": "Railbolt",
+        "en_name": "Thunder Rail",
         "element": "Electricity",
         "power": 600,
         "cooldown": 30.0,
@@ -25457,7 +25853,7 @@
       {
         "asset": "Railbolt",
         "jp_name": "サンダーレール",
-        "en_name": "Railbolt",
+        "en_name": "Thunder Rail",
         "element": "Electricity",
         "power": 600,
         "cooldown": 30.0,
@@ -25944,7 +26340,7 @@
       {
         "asset": "Railbolt",
         "jp_name": "サンダーレール",
-        "en_name": "Railbolt",
+        "en_name": "Thunder Rail",
         "element": "Electricity",
         "power": 600,
         "cooldown": 30.0,
@@ -28572,6 +28968,99 @@
         "power": 70,
         "cooldown": 1.0,
         "level": 1
+      }
+    ]
+  },
+  {
+    "dex_id": "299",
+    "zukan": "204",
+    "name": "ゼロヴァース",
+    "en_name": "Astralym",
+    "icon": "game_data/icons/pals/T_WorldTreeDragon_icon_normal.webp",
+    "types": [],
+    "types_en": [],
+    "stats": {
+      "hp": 180,
+      "melee_attack": 100,
+      "shot_attack": 160,
+      "defense": 160
+    },
+    "partner_skill": {
+      "name": "アナジェネシス",
+      "effect": "ゼロヴァースと一体になって空を飛ぶことができ、あらゆる状態異常を無効化する。ライド中にエイムするとアースグレイザーを使用できる。エイムしながら発動すると、ゼロヴァースの攻撃力と防御力が50〜250%上昇し、アクティブスキルが専用のものに入れ替わる。一定時間が経過すると超高威力の大爆発を起こし、元の状態に戻る。拠点に1匹までしか召喚できない。拠点にいる間、常に拠点上空に留まり、侵入者が現れると応戦する。"
+    },
+    "skills": [
+      {
+        "asset": "Unique_WorldTreeDragon_PaldiumShot",
+        "jp_name": "アースグレイザー",
+        "en_name": "Earthgrazer",
+        "element": "None",
+        "power": 400,
+        "cooldown": 5.0,
+        "level": 1
+      },
+      {
+        "asset": "Unique_WorldTreeDragon_PaldiumRain",
+        "jp_name": "カスケードシャワー",
+        "en_name": "Cascade Shower",
+        "element": "None",
+        "power": 500,
+        "cooldown": 5.0,
+        "level": 7
+      },
+      {
+        "asset": "Unique_WorldTreeDragon_PaldiumCannon",
+        "jp_name": "ハイパーブレーザー",
+        "en_name": "Hyper Blazar",
+        "element": "None",
+        "power": 700,
+        "cooldown": 20.0,
+        "level": 15
+      },
+      {
+        "asset": "DragonMeteor",
+        "jp_name": "ドラゴンメテオ",
+        "en_name": "Dragon Meteor",
+        "element": "Dragon",
+        "power": 600,
+        "cooldown": 30.0,
+        "level": 22
+      },
+      {
+        "asset": "RockBeat",
+        "jp_name": "ストーンビート",
+        "en_name": "Rocky Impact",
+        "element": "Earth",
+        "power": 600,
+        "cooldown": 30.0,
+        "level": 30
+      },
+      {
+        "asset": "HolyBlast",
+        "jp_name": "ホーリーバースト",
+        "en_name": "Holy Burst",
+        "element": "Normal",
+        "power": 700,
+        "cooldown": 30.0,
+        "level": 40
+      },
+      {
+        "asset": "CommetRain",
+        "jp_name": "メテオレイン",
+        "en_name": "Meteorain",
+        "element": "Dragon",
+        "power": 700,
+        "cooldown": 30.0,
+        "level": 50
+      },
+      {
+        "asset": "Psychokinesis",
+        "jp_name": "サイコグラビティ",
+        "en_name": "Psycho Gravity",
+        "element": "Dark",
+        "power": 700,
+        "cooldown": 30.0,
+        "level": 70
       }
     ]
   }

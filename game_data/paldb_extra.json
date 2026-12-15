@@ -44872,7 +44872,9 @@
     }
   },
   "299": {
-    "innate_passives": [],
+    "innate_passives": [
+      "ホメオスタシス"
+    ],
     "drops": [],
     "obtain": {
       "locations": [],

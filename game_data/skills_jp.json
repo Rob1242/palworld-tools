@@ -1526,9 +1526,9 @@
       "match_status": "wiki確認済み"
     },
     "Unique_WorldTreeDragon_PaldiumCannon": {
-      "jp_name": null,
+      "jp_name": "ハイパーブレーザー",
       "en_name": "Unique_WorldTreeDragon_PaldiumCannon",
-      "match_status": "missing"
+      "match_status": "game_table"
     },
     "Unique_WorldTreeDragon_PaldiumExplosion": {
       "jp_name": null,
@@ -1536,14 +1536,14 @@
       "match_status": "missing"
     },
     "Unique_WorldTreeDragon_PaldiumRain": {
-      "jp_name": null,
+      "jp_name": "カスケードシャワー",
       "en_name": "Unique_WorldTreeDragon_PaldiumRain",
-      "match_status": "missing"
+      "match_status": "game_table"
     },
     "Unique_WorldTreeDragon_PaldiumShot": {
-      "jp_name": null,
+      "jp_name": "アースグレイザー",
       "en_name": "Unique_WorldTreeDragon_PaldiumShot",
-      "match_status": "missing"
+      "match_status": "game_table"
     },
     "Unique_YakushimaBoss001_Green_2_PhantasmalBolt": {
       "jp_name": null,

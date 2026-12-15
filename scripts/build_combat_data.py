@@ -28,6 +28,8 @@ def main():
     for asset, info in breeding["pals"].items():
         if info.get("dex_id"):
             asset_by_dex_id.setdefault(info["dex_id"], asset)
+    for p in dex:  # 配合に入らないパル(ゼロヴァース)はアイコン名から引く
+        asset_by_dex_id.setdefault(p["id"], p["icon"].rsplit("/T_", 1)[1].removesuffix("_icon_normal.webp"))
 
     learnset = json.load(open(LEARNSET_PATH, encoding="utf-8"))["learnset"]
     skills_by_asset = {s["asset"]: s for s in json.load(open(SKILLS_PATH, encoding="utf-8"))["skills"]}
