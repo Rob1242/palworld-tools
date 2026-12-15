@@ -1,6 +1,7 @@
 [
   {
     "dex_id": "1",
+    "zukan": "1",
     "name": "モコロン",
     "en_name": "Lamball",
     "icon": "game_data/icons/pals/T_SheepBall_icon_normal.webp",
@@ -97,6 +98,7 @@
   },
   {
     "dex_id": "2",
+    "zukan": "2",
     "name": "ツッパニャン",
     "en_name": "Cattiva",
     "icon": "game_data/icons/pals/T_PinkCat_icon_normal.webp",
@@ -193,6 +195,7 @@
   },
   {
     "dex_id": "3",
+    "zukan": "3",
     "name": "タマコッコ",
     "en_name": "Chikipi",
     "icon": "game_data/icons/pals/T_ChickenPal_icon_normal.webp",
@@ -289,6 +292,7 @@
   },
   {
     "dex_id": "4",
+    "zukan": "4",
     "name": "クルリス",
     "en_name": "Lifmunk",
     "icon": "game_data/icons/pals/T_Carbunclo_icon_normal.webp",
@@ -385,6 +389,7 @@
   },
   {
     "dex_id": "5",
+    "zukan": "29",
     "name": "キツネビ",
     "en_name": "Foxparks",
     "icon": "game_data/icons/pals/T_Kitsunebi_icon_normal.webp",
@@ -481,6 +486,7 @@
   },
   {
     "dex_id": "6",
+    "zukan": "5",
     "name": "カモノスケ",
     "en_name": "Fuack",
     "icon": "game_data/icons/pals/T_BluePlatypus_icon_normal.webp",
@@ -577,6 +583,7 @@
   },
   {
     "dex_id": "7",
+    "zukan": "42",
     "name": "ボルトラ",
     "en_name": "Sparkit",
     "icon": "game_data/icons/pals/T_ElecCat_icon_normal.webp",
@@ -673,6 +680,7 @@
   },
   {
     "dex_id": "8",
+    "zukan": "23",
     "name": "エテッパ",
     "en_name": "Tanzee",
     "icon": "game_data/icons/pals/T_Monkey_icon_normal.webp",
@@ -769,6 +777,7 @@
   },
   {
     "dex_id": "9",
+    "zukan": "26",
     "name": "ヒノコジカ",
     "en_name": "Rooby",
     "icon": "game_data/icons/pals/T_FlameBambi_icon_normal.webp",
@@ -865,6 +874,7 @@
   },
   {
     "dex_id": "10",
+    "zukan": "17",
     "name": "ペンタマ",
     "en_name": "Pengullet",
     "icon": "game_data/icons/pals/T_Penguin_icon_normal.webp",
@@ -963,6 +973,7 @@
   },
   {
     "dex_id": "11",
+    "zukan": "18",
     "name": "キャプペン",
     "en_name": "Penking",
     "icon": "game_data/icons/pals/T_CaptainPenguin_icon_normal.webp",
@@ -1061,6 +1072,7 @@
   },
   {
     "dex_id": "12",
+    "zukan": "15",
     "name": "パチグリ",
     "en_name": "Jolthog",
     "icon": "game_data/icons/pals/T_Hedgehog_icon_normal.webp",
@@ -1157,20 +1169,21 @@
   },
   {
     "dex_id": "13",
+    "zukan": "15B",
     "name": "コチグリ",
-    "en_name": "Jolthog_Cryst",
+    "en_name": "Jolthog Cryst",
     "icon": "game_data/icons/pals/T_Hedgehog_Ice_icon_normal.webp",
     "types": [
       "氷"
     ],
     "types_en": [
-      "Electricity"
+      "Ice"
     ],
     "stats": {
       "hp": 70,
       "melee_attack": 70,
       "shot_attack": 75,
-      "defense": 70
+      "defense": 80
     },
     "partner_skill": {
       "name": "カチコチボム",
@@ -1253,6 +1266,7 @@
   },
   {
     "dex_id": "14",
+    "zukan": "12",
     "name": "ナエモチ",
     "en_name": "Gumoss",
     "icon": "game_data/icons/pals/T_PlantSlime_icon_normal.webp",
@@ -1351,6 +1365,7 @@
   },
   {
     "dex_id": "15",
+    "zukan": "6",
     "name": "タマモ",
     "en_name": "Vixy",
     "icon": "game_data/icons/pals/T_CuteFox_icon_normal.webp",
@@ -1447,6 +1462,7 @@
   },
   {
     "dex_id": "16",
+    "zukan": "19",
     "name": "ホウロック",
     "en_name": "Hoocrates",
     "icon": "game_data/icons/pals/T_WizardOwl_icon_normal.webp",
@@ -1543,6 +1559,7 @@
   },
   {
     "dex_id": "17",
+    "zukan": "11",
     "name": "チョロゾウ",
     "en_name": "Teafant",
     "icon": "game_data/icons/pals/T_Ganesha_icon_normal.webp",
@@ -1639,6 +1656,7 @@
   },
   {
     "dex_id": "18",
+    "zukan": "16",
     "name": "ンダコアラ",
     "en_name": "Depresso",
     "icon": "game_data/icons/pals/T_NegativeKoala_icon_normal.webp",
@@ -1735,6 +1753,7 @@
   },
   {
     "dex_id": "19",
+    "zukan": "8",
     "name": "ミルフィー",
     "en_name": "Cremis",
     "icon": "game_data/icons/pals/T_WoolFox_icon_normal.webp",
@@ -1831,6 +1850,7 @@
   },
   {
     "dex_id": "20",
+    "zukan": "22",
     "name": "ネムラム",
     "en_name": "Daedream",
     "icon": "game_data/icons/pals/T_DreamDemon_icon_normal.webp",
@@ -1927,6 +1947,7 @@
   },
   {
     "dex_id": "21",
+    "zukan": "28",
     "name": "イノボウ",
     "en_name": "Rushoar",
     "icon": "game_data/icons/pals/T_Boar_icon_normal.webp",
@@ -2023,6 +2044,7 @@
   },
   {
     "dex_id": "22",
+    "zukan": "24",
     "name": "ルナティ",
     "en_name": "Nox",
     "icon": "game_data/icons/pals/T_NightFox_icon_normal.webp",
@@ -2119,6 +2141,7 @@
   },
   {
     "dex_id": "23",
+    "zukan": "31",
     "name": "モグルン",
     "en_name": "Fuddler",
     "icon": "game_data/icons/pals/T_CuteMole_icon_normal.webp",
@@ -2224,6 +2247,7 @@
   },
   {
     "dex_id": "24",
+    "zukan": "30",
     "name": "ヤミイカ",
     "en_name": "Killamari",
     "icon": "game_data/icons/pals/T_NegativeOctopus_icon_normal.webp",
@@ -2322,6 +2346,7 @@
   },
   {
     "dex_id": "25",
+    "zukan": "27",
     "name": "ニャオテト",
     "en_name": "Mau",
     "icon": "game_data/icons/pals/T_Bastet_icon_normal.webp",
@@ -2418,19 +2443,20 @@
   },
   {
     "dex_id": "26",
+    "zukan": "27B",
     "name": "チルテト",
-    "en_name": "Mau_Cryst",
+    "en_name": "Mau Cryst",
     "icon": "game_data/icons/pals/T_Bastet_Ice_icon_normal.webp",
     "types": [
       "氷"
     ],
     "types_en": [
-      "Dark"
+      "Ice"
     ],
     "stats": {
       "hp": 70,
       "melee_attack": 70,
-      "shot_attack": 60,
+      "shot_attack": 65,
       "defense": 70
     },
     "partner_skill": {
@@ -2514,6 +2540,7 @@
   },
   {
     "dex_id": "27",
+    "zukan": "7",
     "name": "ルミカイト",
     "en_name": "Celaray",
     "icon": "game_data/icons/pals/T_FlyingManta_icon_normal.webp",
@@ -2610,6 +2637,7 @@
   },
   {
     "dex_id": "28",
+    "zukan": "33",
     "name": "ガウルフ",
     "en_name": "Direhowl",
     "icon": "game_data/icons/pals/T_Garm_icon_normal.webp",
@@ -2715,6 +2743,7 @@
   },
   {
     "dex_id": "29",
+    "zukan": "53",
     "name": "クルットリ",
     "en_name": "Tocotoco",
     "icon": "game_data/icons/pals/T_ColorfulBird_icon_normal.webp",
@@ -2811,6 +2840,7 @@
   },
   {
     "dex_id": "30",
+    "zukan": "77",
     "name": "ポプリーナ",
     "en_name": "Flopie",
     "icon": "game_data/icons/pals/T_FlowerRabbit_icon_normal.webp",
@@ -2907,6 +2937,7 @@
   },
   {
     "dex_id": "31",
+    "zukan": "40",
     "name": "ミルカルビ",
     "en_name": "Mozzarina",
     "icon": "game_data/icons/pals/T_CowPal_icon_normal.webp",
@@ -3003,6 +3034,7 @@
   },
   {
     "dex_id": "32",
+    "zukan": "60",
     "name": "イバラヒメ",
     "en_name": "Bristla",
     "icon": "game_data/icons/pals/T_LittleBriarRose_icon_normal.webp",
@@ -3099,6 +3131,7 @@
   },
   {
     "dex_id": "33",
+    "zukan": "55",
     "name": "シャーキッド",
     "en_name": "Gobfin",
     "icon": "game_data/icons/pals/T_SharkKid_icon_normal.webp",
@@ -3195,14 +3228,15 @@
   },
   {
     "dex_id": "34",
+    "zukan": "55B",
     "name": "シャーマンダー",
-    "en_name": "Gobfin_Ignis",
+    "en_name": "Gobfin Ignis",
     "icon": "game_data/icons/pals/T_SharkKid_Fire_icon_normal.webp",
     "types": [
       "炎"
     ],
     "types_en": [
-      "Water"
+      "Fire"
     ],
     "stats": {
       "hp": 90,
@@ -3291,6 +3325,7 @@
   },
   {
     "dex_id": "35",
+    "zukan": "38",
     "name": "シメナワ",
     "en_name": "Hangyu",
     "icon": "game_data/icons/pals/T_WindChimes_icon_normal.webp",
@@ -3387,6 +3422,7 @@
   },
   {
     "dex_id": "36",
+    "zukan": "102",
     "name": "ササゾー",
     "en_name": "Mossanda",
     "icon": "game_data/icons/pals/T_GrassPanda_icon_normal.webp",
@@ -3483,20 +3519,21 @@
   },
   {
     "dex_id": "37",
+    "zukan": "102B",
     "name": "ライゾー",
-    "en_name": "Mossanda_Lux",
+    "en_name": "Mossanda Lux",
     "icon": "game_data/icons/pals/T_GrassPanda_Electric_icon_normal.webp",
     "types": [
       "雷"
     ],
     "types_en": [
-      "Leaf"
+      "Electricity"
     ],
     "stats": {
       "hp": 100,
       "melee_attack": 100,
-      "shot_attack": 90,
-      "defense": 90
+      "shot_attack": 100,
+      "defense": 100
     },
     "partner_skill": {
       "name": "グレパンダ",
@@ -3579,6 +3616,7 @@
   },
   {
     "dex_id": "38",
+    "zukan": "39",
     "name": "メリポップ",
     "en_name": "Woolipop",
     "icon": "game_data/icons/pals/T_SweetsSheep_icon_normal.webp",
@@ -3675,6 +3713,7 @@
   },
   {
     "dex_id": "39",
+    "zukan": "34",
     "name": "ベリゴート",
     "en_name": "Caprity",
     "icon": "game_data/icons/pals/T_BerryGoat_icon_normal.webp",
@@ -3771,6 +3810,7 @@
   },
   {
     "dex_id": "40",
+    "zukan": "20",
     "name": "メルパカ",
     "en_name": "Melpaca",
     "icon": "game_data/icons/pals/T_Alpaca_icon_normal.webp",
@@ -3867,6 +3907,7 @@
   },
   {
     "dex_id": "41",
+    "zukan": "32",
     "name": "ツノガミ",
     "en_name": "Eikthyrdeer",
     "icon": "game_data/icons/pals/T_Deer_icon_normal.webp",
@@ -3963,6 +4004,7 @@
   },
   {
     "dex_id": "42",
+    "zukan": "51",
     "name": "ホークウィン",
     "en_name": "Nitewing",
     "icon": "game_data/icons/pals/T_HawkBird_icon_normal.webp",
@@ -4059,6 +4101,7 @@
   },
   {
     "dex_id": "43",
+    "zukan": "44",
     "name": "ヒメウサ",
     "en_name": "Ribbuny",
     "icon": "game_data/icons/pals/T_PinkRabbit_icon_normal.webp",
@@ -4155,6 +4198,7 @@
   },
   {
     "dex_id": "44",
+    "zukan": "91",
     "name": "ヘルゴート",
     "en_name": "Incineram",
     "icon": "game_data/icons/pals/T_Baphomet_icon_normal.webp",
@@ -4253,6 +4297,7 @@
   },
   {
     "dex_id": "45",
+    "zukan": "61",
     "name": "パピテフ",
     "en_name": "Cinnamoth",
     "icon": "game_data/icons/pals/T_CuteButterfly_icon_normal.webp",
@@ -4340,6 +4385,7 @@
   },
   {
     "dex_id": "46",
+    "zukan": "58",
     "name": "ブルフェルノ",
     "en_name": "Arsox",
     "icon": "game_data/icons/pals/T_FlameBuffalo_icon_normal.webp",
@@ -4436,6 +4482,7 @@
   },
   {
     "dex_id": "48",
+    "zukan": "57",
     "name": "マスクロウ",
     "en_name": "Cawgnito",
     "icon": "game_data/icons/pals/T_DarkCrow_icon_normal.webp",
@@ -4532,6 +4579,7 @@
   },
   {
     "dex_id": "49",
+    "zukan": "73",
     "name": "ダリザード",
     "en_name": "Leezpunk",
     "icon": "game_data/icons/pals/T_LizardMan_icon_normal.webp",
@@ -4628,14 +4676,15 @@
   },
   {
     "dex_id": "50",
+    "zukan": "73B",
     "name": "チリザード",
-    "en_name": "Leezpunk_Ignis",
+    "en_name": "Leezpunk Ignis",
     "icon": "game_data/icons/pals/T_LizardMan_Fire_icon_normal.webp",
     "types": [
       "炎"
     ],
     "types_en": [
-      "Dark"
+      "Fire"
     ],
     "stats": {
       "hp": 80,
@@ -4724,6 +4773,7 @@
   },
   {
     "dex_id": "51",
+    "zukan": "56",
     "name": "ツキカゲ",
     "en_name": "Loupmoon",
     "icon": "game_data/icons/pals/T_Werewolf_icon_normal.webp",
@@ -4820,6 +4870,7 @@
   },
   {
     "dex_id": "52",
+    "zukan": "49",
     "name": "エアムルグ",
     "en_name": "Galeclaw",
     "icon": "game_data/icons/pals/T_Eagle_icon_normal.webp",
@@ -4916,6 +4967,7 @@
   },
   {
     "dex_id": "53",
+    "zukan": "76",
     "name": "フェザーロ",
     "en_name": "Robinquill",
     "icon": "game_data/icons/pals/T_RobinHood_icon_normal.webp",
@@ -5012,15 +5064,17 @@
   },
   {
     "dex_id": "54",
+    "zukan": "76B",
     "name": "サンドロ",
-    "en_name": "Robinquill_Terra",
+    "en_name": "Robinquill Terra",
     "icon": "game_data/icons/pals/T_RobinHood_Ground_icon_normal.webp",
     "types": [
       "草",
       "地"
     ],
     "types_en": [
-      "Leaf"
+      "Leaf",
+      "Earth"
     ],
     "stats": {
       "hp": 90,
@@ -5109,6 +5163,7 @@
   },
   {
     "dex_id": "55",
+    "zukan": "74",
     "name": "ゴリレイジ",
     "en_name": "Gorirat",
     "icon": "game_data/icons/pals/T_Gorilla_icon_normal.webp",
@@ -5205,6 +5260,7 @@
   },
   {
     "dex_id": "56",
+    "zukan": "67",
     "name": "ビーナイト",
     "en_name": "Beegarde",
     "icon": "game_data/icons/pals/T_SoldierBee_icon_normal.webp",
@@ -5310,6 +5366,7 @@
   },
   {
     "dex_id": "57",
+    "zukan": "68",
     "name": "クインビーナ",
     "en_name": "Elizabee",
     "icon": "game_data/icons/pals/T_QueenBee_icon_normal.webp",
@@ -5406,6 +5463,7 @@
   },
   {
     "dex_id": "58",
+    "zukan": "70",
     "name": "ニャンギマリ",
     "en_name": "Grintale",
     "icon": "game_data/icons/pals/T_NaughtyCat_icon_normal.webp",
@@ -5502,6 +5560,7 @@
   },
   {
     "dex_id": "59",
+    "zukan": "35",
     "name": "コモップ",
     "en_name": "Swee",
     "icon": "game_data/icons/pals/T_MopBaby_icon_normal.webp",
@@ -5598,6 +5657,7 @@
   },
   {
     "dex_id": "60",
+    "zukan": "36",
     "name": "ドンモップ",
     "en_name": "Sweepa",
     "icon": "game_data/icons/pals/T_MopKing_icon_normal.webp",
@@ -5694,6 +5754,7 @@
   },
   {
     "dex_id": "61",
+    "zukan": "103",
     "name": "オコチョ",
     "en_name": "Chillet",
     "icon": "game_data/icons/pals/T_WeaselDragon_icon_normal.webp",
@@ -5801,6 +5862,7 @@
   },
   {
     "dex_id": "62",
+    "zukan": "54",
     "name": "ライコーン",
     "en_name": "Univolt",
     "icon": "game_data/icons/pals/T_Kirin_icon_normal.webp",
@@ -5906,6 +5968,7 @@
   },
   {
     "dex_id": "63",
+    "zukan": "95",
     "name": "フブキツネ",
     "en_name": "Foxcicle",
     "icon": "game_data/icons/pals/T_IceFox_icon_normal.webp",
@@ -6002,6 +6065,7 @@
   },
   {
     "dex_id": "64",
+    "zukan": "93",
     "name": "サラブレイズ",
     "en_name": "Pyrin",
     "icon": "game_data/icons/pals/T_FireKirin_icon_normal.webp",
@@ -6098,15 +6162,17 @@
   },
   {
     "dex_id": "65",
+    "zukan": "93B",
     "name": "サラブラック",
-    "en_name": "Pyrin_Noct",
+    "en_name": "Pyrin Noct",
     "icon": "game_data/icons/pals/T_FireKirin_Dark_icon_normal.webp",
     "types": [
       "炎",
       "闇"
     ],
     "types_en": [
-      "Fire"
+      "Fire",
+      "Dark"
     ],
     "stats": {
       "hp": 100,
@@ -6195,6 +6261,7 @@
   },
   {
     "dex_id": "66",
+    "zukan": "101",
     "name": "ツララジカ",
     "en_name": "Reindrix",
     "icon": "game_data/icons/pals/T_IceDeer_icon_normal.webp",
@@ -6291,6 +6358,7 @@
   },
   {
     "dex_id": "67",
+    "zukan": "98",
     "name": "イヌズマ",
     "en_name": "Rayhound",
     "icon": "game_data/icons/pals/T_ThunderDog_icon_normal.webp",
@@ -6414,6 +6482,7 @@
   },
   {
     "dex_id": "68",
+    "zukan": "111",
     "name": "シラヌイ",
     "en_name": "Kitsun",
     "icon": "game_data/icons/pals/T_AmaterasuWolf_icon_normal.webp",
@@ -6528,6 +6597,7 @@
   },
   {
     "dex_id": "69",
+    "zukan": "92",
     "name": "カミナラシ",
     "en_name": "Dazzi",
     "icon": "game_data/icons/pals/T_RaijinDaughter_icon_normal.webp",
@@ -6624,6 +6694,7 @@
   },
   {
     "dex_id": "70",
+    "zukan": "82",
     "name": "ミステリア",
     "en_name": "Lunaris",
     "icon": "game_data/icons/pals/T_Mutant_icon_normal.webp",
@@ -6720,6 +6791,7 @@
   },
   {
     "dex_id": "71",
+    "zukan": "84",
     "name": "アロアリュー",
     "en_name": "Dinossom",
     "icon": "game_data/icons/pals/T_FlowerDinosaur_icon_normal.webp",
@@ -6818,21 +6890,22 @@
   },
   {
     "dex_id": "72",
+    "zukan": "84B",
     "name": "ビリビリュー",
-    "en_name": "Dinossom_Lux",
+    "en_name": "Dinossom Lux",
     "icon": "game_data/icons/pals/T_FlowerDinosaur_Electric_icon_normal.webp",
     "types": [
       "雷",
       "竜"
     ],
     "types_en": [
-      "Leaf",
+      "Electricity",
       "Dragon"
     ],
     "stats": {
       "hp": 110,
       "melee_attack": 90,
-      "shot_attack": 85,
+      "shot_attack": 90,
       "defense": 90
     },
     "partner_skill": {
@@ -6925,6 +6998,7 @@
   },
   {
     "dex_id": "73",
+    "zukan": "75",
     "name": "シーペント",
     "en_name": "Surfent",
     "icon": "game_data/icons/pals/T_Serpent_icon_normal.webp",
@@ -7021,6 +7095,7 @@
   },
   {
     "dex_id": "74",
+    "zukan": "117",
     "name": "ソルレイス",
     "en_name": "Maraith",
     "icon": "game_data/icons/pals/T_GhostBeast_icon_normal.webp",
@@ -7126,6 +7201,7 @@
   },
   {
     "dex_id": "75",
+    "zukan": "107",
     "name": "ドリタス",
     "en_name": "Digtoise",
     "icon": "game_data/icons/pals/T_DrillGame_icon_normal.webp",
@@ -7222,6 +7298,7 @@
   },
   {
     "dex_id": "76",
+    "zukan": "52",
     "name": "ニャンバット",
     "en_name": "Tombat",
     "icon": "game_data/icons/pals/T_CatBat_icon_normal.webp",
@@ -7318,11 +7395,12 @@
   },
   {
     "dex_id": "77",
+    "zukan": "69",
     "name": "ラブマンダー",
     "en_name": "Lovander",
     "icon": "game_data/icons/pals/T_PinkLizard_icon_normal.webp",
     "types": [
-      "無"
+      "闇"
     ],
     "types_en": [
       "Dark"
@@ -7432,6 +7510,7 @@
   },
   {
     "dex_id": "78",
+    "zukan": "25",
     "name": "ラヴィ",
     "en_name": "Flambelle",
     "icon": "game_data/icons/pals/T_LavaGirl_icon_normal.webp",
@@ -7528,6 +7607,7 @@
   },
   {
     "dex_id": "79",
+    "zukan": "64",
     "name": "カバネドリ",
     "en_name": "Vanwyrm",
     "icon": "game_data/icons/pals/T_BirdDragon_icon_normal.webp",
@@ -7635,6 +7715,7 @@
   },
   {
     "dex_id": "80",
+    "zukan": "85",
     "name": "ツジギリ",
     "en_name": "Bushi",
     "icon": "game_data/icons/pals/T_Ronin_icon_normal.webp",
@@ -7731,6 +7812,7 @@
   },
   {
     "dex_id": "81",
+    "zukan": "96",
     "name": "ライバード",
     "en_name": "Beakon",
     "icon": "game_data/icons/pals/T_ThunderBird_icon_normal.webp",
@@ -7836,6 +7918,7 @@
   },
   {
     "dex_id": "82",
+    "zukan": "104",
     "name": "イグニクス",
     "en_name": "Ragnahawk",
     "icon": "game_data/icons/pals/T_RedArmorBird_icon_normal.webp",
@@ -7941,6 +8024,7 @@
   },
   {
     "dex_id": "83",
+    "zukan": "79",
     "name": "クレメーオ",
     "en_name": "Katress",
     "icon": "game_data/icons/pals/T_CatMage_icon_normal.webp",
@@ -8037,6 +8121,7 @@
   },
   {
     "dex_id": "84",
+    "zukan": "78",
     "name": "フォレーナ",
     "en_name": "Wixen",
     "icon": "game_data/icons/pals/T_FoxMage_icon_normal.webp",
@@ -8133,6 +8218,7 @@
   },
   {
     "dex_id": "85",
+    "zukan": "152",
     "name": "ラベロット",
     "en_name": "Verdash",
     "icon": "game_data/icons/pals/T_GrassRabbitMan_icon_normal.webp",
@@ -8238,6 +8324,7 @@
   },
   {
     "dex_id": "86",
+    "zukan": "66",
     "name": "ヴィオレッタ",
     "en_name": "Vaelet",
     "icon": "game_data/icons/pals/T_VioletFairy_icon_normal.webp",
@@ -8325,6 +8412,7 @@
   },
   {
     "dex_id": "87",
+    "zukan": "116",
     "name": "シルキーヌ",
     "en_name": "Sibelyx",
     "icon": "game_data/icons/pals/T_WhiteMoth_icon_normal.webp",
@@ -8421,6 +8509,7 @@
   },
   {
     "dex_id": "88",
+    "zukan": "63",
     "name": "シルフィア",
     "en_name": "Elphidran",
     "icon": "game_data/icons/pals/T_FairyDragon_icon_normal.webp",
@@ -8517,6 +8606,7 @@
   },
   {
     "dex_id": "89",
+    "zukan": "43",
     "name": "ケルピス",
     "en_name": "Kelpsea",
     "icon": "game_data/icons/pals/T_Kelpie_icon_normal.webp",
@@ -8613,14 +8703,15 @@
   },
   {
     "dex_id": "90",
+    "zukan": "43B",
     "name": "マグピス",
-    "en_name": "Kelpsea_Ignis",
+    "en_name": "Kelpsea Ignis",
     "icon": "game_data/icons/pals/T_Kelpie_Fire_icon_normal.webp",
     "types": [
       "炎"
     ],
     "types_en": [
-      "Water"
+      "Fire"
     ],
     "stats": {
       "hp": 70,
@@ -8709,6 +8800,7 @@
   },
   {
     "dex_id": "91",
+    "zukan": "41",
     "name": "アズレーン",
     "en_name": "Azurobe",
     "icon": "game_data/icons/pals/T_BlueDragon_icon_normal.webp",
@@ -8807,6 +8899,7 @@
   },
   {
     "dex_id": "92",
+    "zukan": "132",
     "name": "ツンドラー",
     "en_name": "Cryolinx",
     "icon": "game_data/icons/pals/T_WhiteTiger_icon_normal.webp",
@@ -8912,6 +9005,7 @@
   },
   {
     "dex_id": "93",
+    "zukan": "112",
     "name": "ゴクエンオ",
     "en_name": "Blazehowl",
     "icon": "game_data/icons/pals/T_Manticore_icon_normal.webp",
@@ -9017,20 +9111,22 @@
   },
   {
     "dex_id": "94",
+    "zukan": "112B",
     "name": "シンエンオ",
-    "en_name": "Blazehowl_Noct",
+    "en_name": "Blazehowl Noct",
     "icon": "game_data/icons/pals/T_Manticore_Dark_icon_normal.webp",
     "types": [
       "炎",
       "闇"
     ],
     "types_en": [
-      "Fire"
+      "Fire",
+      "Dark"
     ],
     "stats": {
       "hp": 105,
       "melee_attack": 100,
-      "shot_attack": 110,
+      "shot_attack": 115,
       "defense": 80
     },
     "partner_skill": {
@@ -9123,6 +9219,7 @@
   },
   {
     "dex_id": "95",
+    "zukan": "94",
     "name": "ペコドン",
     "en_name": "Relaxaurus",
     "icon": "game_data/icons/pals/T_LazyDragon_icon_normal.webp",
@@ -9221,8 +9318,9 @@
   },
   {
     "dex_id": "96",
+    "zukan": "94B",
     "name": "パリピドン",
-    "en_name": "Relaxaurus_Lux",
+    "en_name": "Relaxaurus Lux",
     "icon": "game_data/icons/pals/T_LazyDragon_Electric_icon_normal.webp",
     "types": [
       "竜",
@@ -9230,12 +9328,12 @@
     ],
     "types_en": [
       "Dragon",
-      "Water"
+      "Electricity"
     ],
     "stats": {
       "hp": 120,
       "melee_attack": 110,
-      "shot_attack": 115,
+      "shot_attack": 120,
       "defense": 110
     },
     "partner_skill": {
@@ -9319,6 +9417,7 @@
   },
   {
     "dex_id": "97",
+    "zukan": "108",
     "name": "ラブラドン",
     "en_name": "Broncherry",
     "icon": "game_data/icons/pals/T_SakuraSaurus_icon_normal.webp",
@@ -9415,20 +9514,22 @@
   },
   {
     "dex_id": "98",
+    "zukan": "108B",
     "name": "スプラドン",
-    "en_name": "Broncherry_Aqua",
+    "en_name": "Broncherry Aqua",
     "icon": "game_data/icons/pals/T_SakuraSaurus_Water_icon_normal.webp",
     "types": [
       "草",
       "水"
     ],
     "types_en": [
-      "Leaf"
+      "Leaf",
+      "Water"
     ],
     "stats": {
       "hp": 120,
       "melee_attack": 80,
-      "shot_attack": 90,
+      "shot_attack": 95,
       "defense": 100
     },
     "partner_skill": {
@@ -9521,6 +9622,7 @@
   },
   {
     "dex_id": "99",
+    "zukan": "89",
     "name": "フラリーナ",
     "en_name": "Petallia",
     "icon": "game_data/icons/pals/T_FlowerDoll_icon_normal.webp",
@@ -9617,6 +9719,7 @@
   },
   {
     "dex_id": "100",
+    "zukan": "129",
     "name": "ボルカノン",
     "en_name": "Reptyro",
     "icon": "game_data/icons/pals/T_VolcanicMonster_icon_normal.webp",
@@ -9715,6 +9818,7 @@
   },
   {
     "dex_id": "101",
+    "zukan": "21",
     "name": "アルパオー",
     "en_name": "Kingpaca",
     "icon": "game_data/icons/pals/T_KingAlpaca_icon_normal.webp",
@@ -9811,6 +9915,7 @@
   },
   {
     "dex_id": "102",
+    "zukan": "87",
     "name": "グランモス",
     "en_name": "Mammorest",
     "icon": "game_data/icons/pals/T_GrassMammoth_icon_normal.webp",
@@ -9909,15 +10014,16 @@
   },
   {
     "dex_id": "103",
+    "zukan": "87B",
     "name": "ブリザモス",
-    "en_name": "Mammorest_Cryst",
+    "en_name": "Mammorest Cryst",
     "icon": "game_data/icons/pals/T_GrassMammoth_Ice_icon_normal.webp",
     "types": [
       "氷",
       "地"
     ],
     "types_en": [
-      "Leaf",
+      "Ice",
       "Earth"
     ],
     "stats": {
@@ -10007,6 +10113,7 @@
   },
   {
     "dex_id": "104",
+    "zukan": "134",
     "name": "ヒエティ",
     "en_name": "Wumpo",
     "icon": "game_data/icons/pals/T_Yeti_icon_normal.webp",
@@ -10112,20 +10219,21 @@
   },
   {
     "dex_id": "105",
+    "zukan": "134B",
     "name": "トロピティ",
-    "en_name": "Wumpo_Botan",
+    "en_name": "Wumpo Botan",
     "icon": "game_data/icons/pals/T_Yeti_Grass_icon_normal.webp",
     "types": [
       "草"
     ],
     "types_en": [
-      "Ice"
+      "Leaf"
     ],
     "stats": {
       "hp": 140,
       "melee_attack": 100,
       "shot_attack": 80,
-      "defense": 100
+      "defense": 110
     },
     "partner_skill": {
       "name": "南国の巨人",
@@ -10217,6 +10325,7 @@
   },
   {
     "dex_id": "106",
+    "zukan": "113",
     "name": "グラクレス",
     "en_name": "Warsect",
     "icon": "game_data/icons/pals/T_HerculesBeetle_icon_normal.webp",
@@ -10315,6 +10424,7 @@
   },
   {
     "dex_id": "107",
+    "zukan": "83",
     "name": "ムラクモ",
     "en_name": "Fenglope",
     "icon": "game_data/icons/pals/T_FengyunDeeper_icon_normal.webp",
@@ -10411,6 +10521,7 @@
   },
   {
     "dex_id": "108",
+    "zukan": "65",
     "name": "ヤミトバリ",
     "en_name": "Felbat",
     "icon": "game_data/icons/pals/T_CatVampire_icon_normal.webp",
@@ -10507,6 +10618,7 @@
   },
   {
     "dex_id": "109",
+    "zukan": "124",
     "name": "フェスキー",
     "en_name": "Quivern",
     "icon": "game_data/icons/pals/T_SkyDragon_icon_normal.webp",
@@ -10603,6 +10715,7 @@
   },
   {
     "dex_id": "110",
+    "zukan": "137",
     "name": "ボルカイザー",
     "en_name": "Blazamut",
     "icon": "game_data/icons/pals/T_KingBahamut_icon_normal.webp",
@@ -10708,6 +10821,7 @@
   },
   {
     "dex_id": "111",
+    "zukan": "80",
     "name": "ヘルガルダ",
     "en_name": "Helzephyr",
     "icon": "game_data/icons/pals/T_HadesBird_icon_normal.webp",
@@ -10804,6 +10918,7 @@
   },
   {
     "dex_id": "112",
+    "zukan": "139",
     "name": "アヌビス",
     "en_name": "Anubis",
     "icon": "game_data/icons/pals/T_Anubis_icon_normal.webp",
@@ -10909,6 +11024,7 @@
   },
   {
     "dex_id": "113",
+    "zukan": "121",
     "name": "レヴィドラ",
     "en_name": "Jormuntide",
     "icon": "game_data/icons/pals/T_Umihebi_icon_normal.webp",
@@ -11016,8 +11132,9 @@
   },
   {
     "dex_id": "114",
+    "zukan": "121B",
     "name": "アグニドラ",
-    "en_name": "Jormuntide_Ignis",
+    "en_name": "Jormuntide Ignis",
     "icon": "game_data/icons/pals/T_Umihebi_Fire_icon_normal.webp",
     "types": [
       "竜",
@@ -11025,12 +11142,12 @@
     ],
     "types_en": [
       "Dragon",
-      "Water"
+      "Fire"
     ],
     "stats": {
       "hp": 130,
       "melee_attack": 150,
-      "shot_attack": 120,
+      "shot_attack": 130,
       "defense": 100
     },
     "partner_skill": {
@@ -11123,6 +11240,7 @@
   },
   {
     "dex_id": "115",
+    "zukan": "122",
     "name": "スザク",
     "en_name": "Suzaku",
     "icon": "game_data/icons/pals/T_Suzaku_icon_normal.webp",
@@ -11219,6 +11337,7 @@
   },
   {
     "dex_id": "116",
+    "zukan": "185",
     "name": "エレパンダ",
     "en_name": "Grizzbolt",
     "icon": "game_data/icons/pals/T_ElecPanda_icon_normal.webp",
@@ -11324,6 +11443,7 @@
   },
   {
     "dex_id": "117",
+    "zukan": "186",
     "name": "リリクイン",
     "en_name": "Lyleen",
     "icon": "game_data/icons/pals/T_LilyQueen_icon_normal.webp",
@@ -11420,20 +11540,21 @@
   },
   {
     "dex_id": "118",
+    "zukan": "186B",
     "name": "ルナクイン",
-    "en_name": "Lyleen_Noct",
+    "en_name": "Lyleen Noct",
     "icon": "game_data/icons/pals/T_LilyQueen_Dark_icon_normal.webp",
     "types": [
       "闇"
     ],
     "types_en": [
-      "Leaf"
+      "Dark"
     ],
     "stats": {
-      "hp": 120,
+      "hp": 115,
       "melee_attack": 100,
       "shot_attack": 120,
-      "defense": 110
+      "defense": 115
     },
     "partner_skill": {
       "name": "幽光の女神",
@@ -11525,6 +11646,7 @@
   },
   {
     "dex_id": "119",
+    "zukan": "188",
     "name": "ホルス",
     "en_name": "Faleris",
     "icon": "game_data/icons/pals/T_Horus_icon_normal.webp",
@@ -11630,6 +11752,7 @@
   },
   {
     "dex_id": "120",
+    "zukan": "187",
     "name": "ボルゼクス",
     "en_name": "Orserk",
     "icon": "game_data/icons/pals/T_ThunderDragonMan_icon_normal.webp",
@@ -11737,6 +11860,7 @@
   },
   {
     "dex_id": "121",
+    "zukan": "189",
     "name": "ゼノグリフ",
     "en_name": "Shadowbeak",
     "icon": "game_data/icons/pals/T_BlackGriffon_icon_normal.webp",
@@ -11842,6 +11966,7 @@
   },
   {
     "dex_id": "122",
+    "zukan": "198",
     "name": "セイントール",
     "en_name": "Paladius",
     "icon": "game_data/icons/pals/T_SaintCentaur_icon_normal.webp",
@@ -11956,6 +12081,7 @@
   },
   {
     "dex_id": "123",
+    "zukan": "199",
     "name": "ベイントール",
     "en_name": "Necromus",
     "icon": "game_data/icons/pals/T_BlackCentaur_icon_normal.webp",
@@ -12070,6 +12196,7 @@
   },
   {
     "dex_id": "124",
+    "zukan": "200",
     "name": "グレイシャル",
     "en_name": "Frostallion",
     "icon": "game_data/icons/pals/T_IceHorse_icon_normal.webp",
@@ -12184,6 +12311,7 @@
   },
   {
     "dex_id": "125",
+    "zukan": "202",
     "name": "ジェッドラン",
     "en_name": "Jetragon",
     "icon": "game_data/icons/pals/T_JetDragon_icon_normal.webp",
@@ -12298,22 +12426,23 @@
   },
   {
     "dex_id": "126",
+    "zukan": "64B",
     "name": "シロカバネ",
-    "en_name": "Vanwyrm_Cryst",
+    "en_name": "Vanwyrm Cryst",
     "icon": "game_data/icons/pals/T_BirdDragon_Ice_icon_normal.webp",
     "types": [
       "氷",
       "闇"
     ],
     "types_en": [
-      "Fire",
+      "Ice",
       "Dark"
     ],
     "stats": {
       "hp": 90,
       "melee_attack": 100,
-      "shot_attack": 115,
-      "defense": 90
+      "shot_attack": 120,
+      "defense": 95
     },
     "partner_skill": {
       "name": "空からの襲撃者",
@@ -12405,14 +12534,15 @@
   },
   {
     "dex_id": "127",
+    "zukan": "21B",
     "name": "アオパオー",
-    "en_name": "Kingpaca_Cryst",
+    "en_name": "Kingpaca Cryst",
     "icon": "game_data/icons/pals/T_KingAlpaca_Ice_icon_normal.webp",
     "types": [
       "氷"
     ],
     "types_en": [
-      "Normal"
+      "Ice"
     ],
     "stats": {
       "hp": 120,
@@ -12510,22 +12640,23 @@
   },
   {
     "dex_id": "128",
+    "zukan": "129B",
     "name": "フロスカノン",
-    "en_name": "Reptyro_Cryst",
+    "en_name": "Reptyro Cryst",
     "icon": "game_data/icons/pals/T_VolcanicMonster_Ice_icon_normal.webp",
     "types": [
       "氷",
       "地"
     ],
     "types_en": [
-      "Fire",
+      "Ice",
       "Earth"
     ],
     "stats": {
       "hp": 110,
       "melee_attack": 100,
       "shot_attack": 105,
-      "defense": 120
+      "defense": 130
     },
     "partner_skill": {
       "name": "氷塊を貪る獣",
@@ -12608,19 +12739,20 @@
   },
   {
     "dex_id": "129",
+    "zukan": "38B",
     "name": "オバケナワ",
-    "en_name": "Hangyu_Cryst",
+    "en_name": "Hangyu Cryst",
     "icon": "game_data/icons/pals/T_WindChimes_Ice_icon_normal.webp",
     "types": [
       "氷"
     ],
     "types_en": [
-      "Earth"
+      "Ice"
     ],
     "stats": {
       "hp": 80,
       "melee_attack": 70,
-      "shot_attack": 70,
+      "shot_attack": 80,
       "defense": 70
     },
     "partner_skill": {
@@ -12704,14 +12836,15 @@
   },
   {
     "dex_id": "130",
+    "zukan": "32B",
     "name": "ヤマガミ",
-    "en_name": "Eikthyrdeer_Terra",
+    "en_name": "Eikthyrdeer Terra",
     "icon": "game_data/icons/pals/T_Deer_Ground_icon_normal.webp",
     "types": [
       "地"
     ],
     "types_en": [
-      "Normal"
+      "Earth"
     ],
     "stats": {
       "hp": 95,
@@ -12809,20 +12942,20 @@
   },
   {
     "dex_id": "131",
+    "zukan": "91B",
     "name": "アビスゴート",
-    "en_name": "Incineram_Noct",
+    "en_name": "Incineram Noct",
     "icon": "game_data/icons/pals/T_Baphomet_Dark_icon_normal.webp",
     "types": [
       "闇"
     ],
     "types_en": [
-      "Fire",
       "Dark"
     ],
     "stats": {
       "hp": 95,
       "melee_attack": 150,
-      "shot_attack": 100,
+      "shot_attack": 105,
       "defense": 85
     },
     "partner_skill": {
@@ -12915,20 +13048,21 @@
   },
   {
     "dex_id": "132",
+    "zukan": "75B",
     "name": "スナペント",
-    "en_name": "Surfent_Terra",
+    "en_name": "Surfent Terra",
     "icon": "game_data/icons/pals/T_Serpent_Ground_icon_normal.webp",
     "types": [
       "地"
     ],
     "types_en": [
-      "Water"
+      "Earth"
     ],
     "stats": {
       "hp": 90,
       "melee_attack": 70,
       "shot_attack": 90,
-      "defense": 80
+      "defense": 100
     },
     "partner_skill": {
       "name": "スナスナスイマー",
@@ -13011,21 +13145,23 @@
   },
   {
     "dex_id": "133",
+    "zukan": "63B",
     "name": "シルティア",
-    "en_name": "Elphidran_Aqua",
+    "en_name": "Elphidran Aqua",
     "icon": "game_data/icons/pals/T_FairyDragon_Water_icon_normal.webp",
     "types": [
       "竜",
       "水"
     ],
     "types_en": [
-      "Dragon"
+      "Dragon",
+      "Water"
     ],
     "stats": {
-      "hp": 110,
+      "hp": 115,
       "melee_attack": 80,
       "shot_attack": 80,
-      "defense": 90
+      "defense": 95
     },
     "partner_skill": {
       "name": "心やさしい水竜",
@@ -13108,6 +13244,7 @@
   },
   {
     "dex_id": "134",
+    "zukan": "158",
     "name": "ジオラーヴァ",
     "en_name": "Astegon",
     "icon": "game_data/icons/pals/T_BlackMetalDragon_icon_normal.webp",
@@ -13215,6 +13352,7 @@
   },
   {
     "dex_id": "135",
+    "zukan": "99",
     "name": "デスティング",
     "en_name": "Menasting",
     "icon": "game_data/icons/pals/T_DarkScorpion_icon_normal.webp",
@@ -13322,17 +13460,18 @@
   },
   {
     "dex_id": "136",
+    "zukan": "122B",
     "name": "シヴァ",
-    "en_name": "Suzaku_Aqua",
+    "en_name": "Suzaku Aqua",
     "icon": "game_data/icons/pals/T_Suzaku_Water_icon_normal.webp",
     "types": [
       "水"
     ],
     "types_en": [
-      "Fire"
+      "Water"
     ],
     "stats": {
-      "hp": 120,
+      "hp": 125,
       "melee_attack": 100,
       "shot_attack": 105,
       "defense": 105
@@ -13418,20 +13557,21 @@
   },
   {
     "dex_id": "137",
+    "zukan": "200B",
     "name": "グレイシャドウ",
-    "en_name": "Frostallion_Noct",
+    "en_name": "Frostallion Noct",
     "icon": "game_data/icons/pals/T_IceHorse_Dark_icon_normal.webp",
     "types": [
       "闇"
     ],
     "types_en": [
-      "Ice"
+      "Dark"
     ],
     "stats": {
       "hp": 140,
       "melee_attack": 100,
       "shot_attack": 140,
-      "defense": 120
+      "defense": 135
     },
     "partner_skill": {
       "name": "黒天馬",
@@ -13541,6 +13681,7 @@
   },
   {
     "dex_id": "138",
+    "zukan": "195",
     "name": "ベラノワール",
     "en_name": "Bellanoir",
     "icon": "game_data/icons/pals/T_NightLady_icon_normal.webp",
@@ -13637,8 +13778,9 @@
   },
   {
     "dex_id": "139",
+    "zukan": "195B",
     "name": "ベラルージュ",
-    "en_name": "Bellanoir_Libero",
+    "en_name": "Bellanoir Libero",
     "icon": "game_data/icons/pals/T_NightLady_Dark_icon_normal.webp",
     "types": [
       "闇"
@@ -13733,19 +13875,20 @@
   },
   {
     "dex_id": "140",
+    "zukan": "74B",
     "name": "ゴリガイア",
-    "en_name": "Gorirat_Terra",
+    "en_name": "Gorirat Terra",
     "icon": "game_data/icons/pals/T_Gorilla_Ground_icon_normal.webp",
     "types": [
       "地"
     ],
     "types_en": [
-      "Normal"
+      "Earth"
     ],
     "stats": {
       "hp": 90,
       "melee_attack": 110,
-      "shot_attack": 95,
+      "shot_attack": 100,
       "defense": 90
     },
     "partner_skill": {
@@ -13838,21 +13981,22 @@
   },
   {
     "dex_id": "141",
+    "zukan": "103B",
     "name": "モモチョ",
-    "en_name": "Chillet_Ignis",
+    "en_name": "Chillet Ignis",
     "icon": "game_data/icons/pals/T_WeaselDragon_Fire_icon_normal.webp",
     "types": [
       "炎",
       "竜"
     ],
     "types_en": [
-      "Ice",
+      "Fire",
       "Dragon"
     ],
     "stats": {
       "hp": 90,
       "melee_attack": 100,
-      "shot_attack": 80,
+      "shot_attack": 85,
       "defense": 80
     },
     "partner_skill": {
@@ -13936,20 +14080,22 @@
   },
   {
     "dex_id": "142",
+    "zukan": "85B",
     "name": "ヤミウチ",
-    "en_name": "Bushi_Noct",
+    "en_name": "Bushi Noct",
     "icon": "game_data/icons/pals/T_Ronin_Dark_icon_normal.webp",
     "types": [
       "炎",
       "闇"
     ],
     "types_en": [
-      "Fire"
+      "Fire",
+      "Dark"
     ],
     "stats": {
       "hp": 80,
       "melee_attack": 100,
-      "shot_attack": 125,
+      "shot_attack": 130,
       "defense": 80
     },
     "partner_skill": {
@@ -14042,18 +14188,20 @@
   },
   {
     "dex_id": "143",
+    "zukan": "79B",
     "name": "クレメーナ",
-    "en_name": "Katress_Ignis",
+    "en_name": "Katress Ignis",
     "icon": "game_data/icons/pals/T_CatMage_Fire_icon_normal.webp",
     "types": [
       "闇",
       "炎"
     ],
     "types_en": [
-      "Dark"
+      "Dark",
+      "Fire"
     ],
     "stats": {
-      "hp": 90,
+      "hp": 95,
       "melee_attack": 100,
       "shot_attack": 105,
       "defense": 90
@@ -14139,21 +14287,23 @@
   },
   {
     "dex_id": "144",
+    "zukan": "78B",
     "name": "フォレーオ",
-    "en_name": "Wixen_Noct",
+    "en_name": "Wixen Noct",
     "icon": "game_data/icons/pals/T_FoxMage_Dark_icon_normal.webp",
     "types": [
       "炎",
       "闇"
     ],
     "types_en": [
-      "Fire"
+      "Fire",
+      "Dark"
     ],
     "stats": {
       "hp": 90,
       "melee_attack": 50,
       "shot_attack": 110,
-      "defense": 80
+      "defense": 85
     },
     "partner_skill": {
       "name": "くろぎつねさま",
@@ -14236,20 +14386,22 @@
   },
   {
     "dex_id": "145",
+    "zukan": "124B",
     "name": "フォレスキー",
-    "en_name": "Quivern_Botan",
+    "en_name": "Quivern Botan",
     "icon": "game_data/icons/pals/T_SkyDragon_Grass_icon_normal.webp",
     "types": [
       "竜",
       "草"
     ],
     "types_en": [
-      "Dragon"
+      "Dragon",
+      "Leaf"
     ],
     "stats": {
       "hp": 105,
       "melee_attack": 100,
-      "shot_attack": 100,
+      "shot_attack": 105,
       "defense": 100
     },
     "partner_skill": {
@@ -14333,21 +14485,23 @@
   },
   {
     "dex_id": "146",
+    "zukan": "137B",
     "name": "ボルドラゴ",
-    "en_name": "Blazamut_Ryu",
+    "en_name": "Blazamut Ryu",
     "icon": "game_data/icons/pals/T_KingBahamut_Dragon_icon_normal.webp",
     "types": [
       "竜",
       "炎"
     ],
     "types_en": [
+      "Dragon",
       "Fire"
     ],
     "stats": {
-      "hp": 100,
+      "hp": 105,
       "melee_attack": 150,
-      "shot_attack": 125,
-      "defense": 120
+      "shot_attack": 130,
+      "defense": 125
     },
     "partner_skill": {
       "name": "ドラゴンカイザー",
@@ -14430,18 +14584,20 @@
   },
   {
     "dex_id": "147",
+    "zukan": "80B",
     "name": "ライガルダ",
-    "en_name": "Helzephyr_Lux",
+    "en_name": "Helzephyr Lux",
     "icon": "game_data/icons/pals/T_HadesBird_Electric_icon_normal.webp",
     "types": [
       "闇",
       "雷"
     ],
     "types_en": [
-      "Dark"
+      "Dark",
+      "Electricity"
     ],
     "stats": {
-      "hp": 100,
+      "hp": 105,
       "melee_attack": 100,
       "shot_attack": 125,
       "defense": 100
@@ -14527,20 +14683,20 @@
   },
   {
     "dex_id": "148",
+    "zukan": "99B",
     "name": "ゴルディング",
-    "en_name": "Menasting_Terra",
+    "en_name": "Menasting Terra",
     "icon": "game_data/icons/pals/T_DarkScorpion_Ground_icon_normal.webp",
     "types": [
       "地"
     ],
     "types_en": [
-      "Dark",
       "Earth"
     ],
     "stats": {
       "hp": 100,
       "melee_attack": 100,
-      "shot_attack": 100,
+      "shot_attack": 105,
       "defense": 130
     },
     "partner_skill": {
@@ -14624,6 +14780,7 @@
   },
   {
     "dex_id": "149",
+    "zukan": "190",
     "name": "セレムーン",
     "en_name": "Selyne",
     "icon": "game_data/icons/pals/T_MoonQueen_icon_normal.webp",
@@ -14731,6 +14888,7 @@
   },
   {
     "dex_id": "150",
+    "zukan": "9",
     "name": "ブシガエル",
     "en_name": "Croajiro",
     "icon": "game_data/icons/pals/T_KendoFrog_icon_normal.webp",
@@ -14827,6 +14985,7 @@
   },
   {
     "dex_id": "151",
+    "zukan": "125",
     "name": "フワフラワ",
     "en_name": "Lullu",
     "icon": "game_data/icons/pals/T_LeafPrincess_icon_normal.webp",
@@ -14923,6 +15082,7 @@
   },
   {
     "dex_id": "152",
+    "zukan": "118",
     "name": "キノッポ",
     "en_name": "Shroomer",
     "icon": "game_data/icons/pals/T_MushroomDragon_icon_normal.webp",
@@ -15019,20 +15179,22 @@
   },
   {
     "dex_id": "153",
+    "zukan": "118B",
     "name": "ベノッポ",
-    "en_name": "Shroomer_Noct",
+    "en_name": "Shroomer Noct",
     "icon": "game_data/icons/pals/T_MushroomDragon_Dark_icon_normal.webp",
     "types": [
       "草",
       "闇"
     ],
     "types_en": [
-      "Leaf"
+      "Leaf",
+      "Dark"
     ],
     "stats": {
       "hp": 110,
       "melee_attack": 100,
-      "shot_attack": 80,
+      "shot_attack": 85,
       "defense": 90
     },
     "partner_skill": {
@@ -15116,6 +15278,7 @@
   },
   {
     "dex_id": "154",
+    "zukan": "126",
     "name": "コロマジロ",
     "en_name": "Kikit",
     "icon": "game_data/icons/pals/T_SmallArmadillo_icon_normal.webp",
@@ -15212,6 +15375,7 @@
   },
   {
     "dex_id": "155",
+    "zukan": "123",
     "name": "トリステップ",
     "en_name": "Dazemu",
     "icon": "game_data/icons/pals/T_FeatherOstrich_icon_normal.webp",
@@ -15308,6 +15472,7 @@
   },
   {
     "dex_id": "156",
+    "zukan": "141",
     "name": "ブッサソリ",
     "en_name": "Prixter",
     "icon": "game_data/icons/pals/T_ScorpionMan_icon_normal.webp",
@@ -15406,6 +15571,7 @@
   },
   {
     "dex_id": "157",
+    "zukan": "159",
     "name": "テラナイト",
     "en_name": "Knocklem",
     "icon": "game_data/icons/pals/T_WingGolem_icon_normal.webp",
@@ -15502,6 +15668,7 @@
   },
   {
     "dex_id": "158",
+    "zukan": "127",
     "name": "ヤクモマル",
     "en_name": "Yakumo",
     "icon": "game_data/icons/pals/T_GuardianDog_icon_normal.webp",
@@ -15616,6 +15783,7 @@
   },
   {
     "dex_id": "159",
+    "zukan": "155",
     "name": "ワンフー",
     "en_name": "Dogen",
     "icon": "game_data/icons/pals/T_SifuDog_icon_normal.webp",
@@ -15712,6 +15880,7 @@
   },
   {
     "dex_id": "160",
+    "zukan": "135",
     "name": "オドロクロ",
     "en_name": "Sootseer",
     "icon": "game_data/icons/pals/T_CandleGhost_icon_normal.webp",
@@ -15810,6 +15979,7 @@
   },
   {
     "dex_id": "161",
+    "zukan": "144",
     "name": "ミミドッグ",
     "en_name": "Mimog",
     "icon": "game_data/icons/pals/T_MimicDog_icon_normal.webp",
@@ -15906,6 +16076,7 @@
   },
   {
     "dex_id": "162",
+    "zukan": "145",
     "name": "ゼノベーダ",
     "en_name": "Xenovader",
     "icon": "game_data/icons/pals/T_DarkAlien_icon_normal.webp",
@@ -16002,6 +16173,7 @@
   },
   {
     "dex_id": "163",
+    "zukan": "146",
     "name": "ゼノルーダ",
     "en_name": "Xenogard",
     "icon": "game_data/icons/pals/T_WhiteAlienDragon_icon_normal.webp",
@@ -16098,6 +16270,7 @@
   },
   {
     "dex_id": "164",
+    "zukan": "196",
     "name": "ゼノドラン",
     "en_name": "Xenolord",
     "icon": "game_data/icons/pals/T_DarkMechaDragon_icon_normal.webp",
@@ -16196,6 +16369,7 @@
   },
   {
     "dex_id": "165",
+    "zukan": "148",
     "name": "ナイトメアリ",
     "en_name": "Nitemary",
     "icon": "game_data/icons/pals/T_GhostRabbit_icon_normal.webp",
@@ -16292,6 +16466,7 @@
   },
   {
     "dex_id": "166",
+    "zukan": "130",
     "name": "ナイトロット",
     "en_name": "Starryon",
     "icon": "game_data/icons/pals/T_NightBlueHorse_icon_normal.webp",
@@ -16397,6 +16572,7 @@
   },
   {
     "dex_id": "167",
+    "zukan": "160",
     "name": "アイギルガ",
     "en_name": "Silvegis",
     "icon": "game_data/icons/pals/T_WhiteShieldDragon_icon_normal.webp",
@@ -16493,6 +16669,7 @@
   },
   {
     "dex_id": "168",
+    "zukan": "149",
     "name": "クロマル",
     "en_name": "Smokie",
     "icon": "game_data/icons/pals/T_BlackPuppy_icon_normal.webp",
@@ -16607,6 +16784,7 @@
   },
   {
     "dex_id": "169",
+    "zukan": "157",
     "name": "セレスディア",
     "en_name": "Celesdir",
     "icon": "game_data/icons/pals/T_WhiteDeer_icon_normal.webp",
@@ -16703,6 +16881,7 @@
   },
   {
     "dex_id": "170",
+    "zukan": "150",
     "name": "オーメン",
     "en_name": "Omascul",
     "icon": "game_data/icons/pals/T_MysteryMask_icon_normal.webp",
@@ -16799,6 +16978,7 @@
   },
   {
     "dex_id": "171",
+    "zukan": "153",
     "name": "ヤンデリナ",
     "en_name": "Splatterina",
     "icon": "game_data/icons/pals/T_GrimGirl_icon_normal.webp",
@@ -16895,6 +17075,7 @@
   },
   {
     "dex_id": "172",
+    "zukan": "71",
     "name": "モモンチュラ",
     "en_name": "Tarantriss",
     "icon": "game_data/icons/pals/T_PurpleSpider_icon_normal.webp",
@@ -16982,6 +17163,7 @@
   },
   {
     "dex_id": "173",
+    "zukan": "161",
     "name": "オーマサンダ",
     "en_name": "Azurmane",
     "icon": "game_data/icons/pals/T_BlueThunderHorse_icon_normal.webp",
@@ -17087,6 +17269,7 @@
   },
   {
     "dex_id": "174",
+    "zukan": "191",
     "name": "ヒョウガオー",
     "en_name": "Bastigor",
     "icon": "game_data/icons/pals/T_SnowTigerBeastman_icon_normal.webp",
@@ -17192,6 +17375,7 @@
   },
   {
     "dex_id": "175",
+    "zukan": "147",
     "name": "プラムルリム",
     "en_name": "Prunelia",
     "icon": "game_data/icons/pals/T_BlueberryFairy_icon_normal.webp",
@@ -17281,6 +17465,7 @@
   },
   {
     "dex_id": "176",
+    "zukan": "143",
     "name": "ニャニミテ",
     "en_name": "Nyafia",
     "icon": "game_data/icons/pals/T_BadCatgirl_icon_normal.webp",
@@ -17368,6 +17553,7 @@
   },
   {
     "dex_id": "177",
+    "zukan": "154",
     "name": "キンガゼル",
     "en_name": "Gildane",
     "icon": "game_data/icons/pals/T_GoldenHorse_icon_normal.webp",
@@ -17482,19 +17668,20 @@
   },
   {
     "dex_id": "178",
+    "zukan": "29B",
     "name": "ユキツネ",
-    "en_name": "Foxparks_Cryst",
+    "en_name": "Foxparks Cryst",
     "icon": "game_data/icons/pals/T_Kitsunebi_Ice_icon_normal.webp",
     "types": [
       "氷"
     ],
     "types_en": [
-      "Fire"
+      "Ice"
     ],
     "stats": {
       "hp": 65,
       "melee_attack": 70,
-      "shot_attack": 75,
+      "shot_attack": 80,
       "defense": 70
     },
     "partner_skill": {
@@ -17578,19 +17765,20 @@
   },
   {
     "dex_id": "179",
+    "zukan": "34B",
     "name": "ベノゴート",
-    "en_name": "Caprity_Noct",
+    "en_name": "Caprity Noct",
     "icon": "game_data/icons/pals/T_BerryGoat_Dark_icon_normal.webp",
     "types": [
       "闇"
     ],
     "types_en": [
-      "Leaf"
+      "Dark"
     ],
     "stats": {
       "hp": 100,
       "melee_attack": 70,
-      "shot_attack": 70,
+      "shot_attack": 75,
       "defense": 90
     },
     "partner_skill": {
@@ -17665,17 +17853,18 @@
   },
   {
     "dex_id": "180",
+    "zukan": "44B",
     "name": "ヨモギウサ",
-    "en_name": "Ribbuny_Botan",
+    "en_name": "Ribbuny Botan",
     "icon": "game_data/icons/pals/T_PinkRabbit_Grass_icon_normal.webp",
     "types": [
       "草"
     ],
     "types_en": [
-      "Normal"
+      "Leaf"
     ],
     "stats": {
-      "hp": 75,
+      "hp": 80,
       "melee_attack": 100,
       "shot_attack": 65,
       "defense": 70
@@ -17761,19 +17950,20 @@
   },
   {
     "dex_id": "181",
+    "zukan": "56B",
     "name": "ユキカゲ",
-    "en_name": "Loupmoon_Cryst",
+    "en_name": "Loupmoon Cryst",
     "icon": "game_data/icons/pals/T_Werewolf_Ice_icon_normal.webp",
     "types": [
       "氷"
     ],
     "types_en": [
-      "Dark"
+      "Ice"
     ],
     "stats": {
       "hp": 80,
       "melee_attack": 130,
-      "shot_attack": 100,
+      "shot_attack": 105,
       "defense": 80
     },
     "partner_skill": {
@@ -17857,20 +18047,21 @@
   },
   {
     "dex_id": "182",
+    "zukan": "111B",
     "name": "カゲヌイ",
-    "en_name": "Kitsun_Noct",
+    "en_name": "Kitsun Noct",
     "icon": "game_data/icons/pals/T_AmaterasuWolf_Dark_icon_normal.webp",
     "types": [
       "闇"
     ],
     "types_en": [
-      "Fire"
+      "Dark"
     ],
     "stats": {
       "hp": 100,
       "melee_attack": 70,
       "shot_attack": 115,
-      "defense": 100
+      "defense": 105
     },
     "partner_skill": {
       "name": "影縛り",
@@ -17971,21 +18162,23 @@
   },
   {
     "dex_id": "183",
+    "zukan": "92B",
     "name": "ヤミナラシ",
-    "en_name": "Dazzi_Noct",
+    "en_name": "Dazzi Noct",
     "icon": "game_data/icons/pals/T_RaijinDaughter_Water_icon_normal.webp",
     "types": [
       "闇",
       "雷"
     ],
     "types_en": [
+      "Dark",
       "Electricity"
     ],
     "stats": {
       "hp": 70,
       "melee_attack": 110,
       "shot_attack": 80,
-      "defense": 70
+      "defense": 75
     },
     "partner_skill": {
       "name": "ヤミナリ娘",
@@ -18068,19 +18261,20 @@
   },
   {
     "dex_id": "184",
+    "zukan": "132B",
     "name": "グランドラー",
-    "en_name": "Cryolinx_Terra",
+    "en_name": "Cryolinx Terra",
     "icon": "game_data/icons/pals/T_WhiteTiger_Ground_icon_normal.webp",
     "types": [
       "地"
     ],
     "types_en": [
-      "Ice"
+      "Earth"
     ],
     "stats": {
       "hp": 100,
       "melee_attack": 140,
-      "shot_attack": 100,
+      "shot_attack": 105,
       "defense": 110
     },
     "partner_skill": {
@@ -18173,20 +18367,20 @@
   },
   {
     "dex_id": "185",
+    "zukan": "113B",
     "name": "ゴルクレス",
-    "en_name": "Warsect_Terra",
+    "en_name": "Warsect Terra",
     "icon": "game_data/icons/pals/T_HerculesBeetle_Ground_icon_normal.webp",
     "types": [
       "地"
     ],
     "types_en": [
-      "Earth",
-      "Leaf"
+      "Earth"
     ],
     "stats": {
       "hp": 120,
       "melee_attack": 100,
-      "shot_attack": 100,
+      "shot_attack": 105,
       "defense": 120
     },
     "partner_skill": {
@@ -18270,19 +18464,20 @@
   },
   {
     "dex_id": "186",
+    "zukan": "83B",
     "name": "ムラサメ",
-    "en_name": "Fenglope_Lux",
+    "en_name": "Fenglope Lux",
     "icon": "game_data/icons/pals/T_FengyunDeeper_Electric_icon_normal.webp",
     "types": [
       "雷"
     ],
     "types_en": [
-      "Normal"
+      "Electricity"
     ],
     "stats": {
       "hp": 110,
       "melee_attack": 110,
-      "shot_attack": 110,
+      "shot_attack": 115,
       "defense": 90
     },
     "partner_skill": {
@@ -18366,17 +18561,18 @@
   },
   {
     "dex_id": "187",
+    "zukan": "188B",
     "name": "イシス",
-    "en_name": "Faleris_Aqua",
+    "en_name": "Faleris Aqua",
     "icon": "game_data/icons/pals/T_Horus_Water_icon_normal.webp",
     "types": [
       "水"
     ],
     "types_en": [
-      "Fire"
+      "Water"
     ],
     "stats": {
-      "hp": 105,
+      "hp": 110,
       "melee_attack": 100,
       "shot_attack": 110,
       "defense": 115
@@ -18462,22 +18658,23 @@
   },
   {
     "dex_id": "188",
+    "zukan": "41B",
     "name": "アズルーナ",
-    "en_name": "Azurobe_Cryst",
+    "en_name": "Azurobe Cryst",
     "icon": "game_data/icons/pals/T_BlueDragon_Ice_icon_normal.webp",
     "types": [
       "氷",
       "竜"
     ],
     "types_en": [
-      "Water",
+      "Ice",
       "Dragon"
     ],
     "stats": {
-      "hp": 110,
-      "melee_attack": 70,
-      "shot_attack": 100,
-      "defense": 100
+      "hp": 115,
+      "melee_attack": 100,
+      "shot_attack": 105,
+      "defense": 105
     },
     "partner_skill": {
       "name": "氷翔の舞",
@@ -18560,20 +18757,22 @@
   },
   {
     "dex_id": "189",
+    "zukan": "5B",
     "name": "モモノスケ",
-    "en_name": "Fuack_Ignis",
+    "en_name": "Fuack Ignis",
     "icon": "game_data/icons/pals/T_BluePlatypus_Fire_icon_normal.webp",
     "types": [
       "水",
       "炎"
     ],
     "types_en": [
-      "Water"
+      "Water",
+      "Fire"
     ],
     "stats": {
       "hp": 60,
-      "melee_attack": 80,
-      "shot_attack": 80,
+      "melee_attack": 100,
+      "shot_attack": 85,
       "defense": 60
     },
     "partner_skill": {
@@ -18657,8 +18856,9 @@
   },
   {
     "dex_id": "190",
+    "zukan": "17B",
     "name": "デンタマ",
-    "en_name": "Pengullet_Lux",
+    "en_name": "Pengullet Lux",
     "icon": "game_data/icons/pals/T_Penguin_Electric_icon_normal.webp",
     "types": [
       "水",
@@ -18666,12 +18866,12 @@
     ],
     "types_en": [
       "Water",
-      "Ice"
+      "Electricity"
     ],
     "stats": {
       "hp": 70,
-      "melee_attack": 70,
-      "shot_attack": 75,
+      "melee_attack": 100,
+      "shot_attack": 80,
       "defense": 70
     },
     "partner_skill": {
@@ -18755,8 +18955,9 @@
   },
   {
     "dex_id": "191",
+    "zukan": "18B",
     "name": "ペンキッド",
-    "en_name": "Penking_Lux",
+    "en_name": "Penking Lux",
     "icon": "game_data/icons/pals/T_CaptainPenguin_Black_icon_normal.webp",
     "types": [
       "水",
@@ -18764,13 +18965,13 @@
     ],
     "types_en": [
       "Water",
-      "Ice"
+      "Electricity"
     ],
     "stats": {
-      "hp": 95,
-      "melee_attack": 70,
-      "shot_attack": 95,
-      "defense": 95
+      "hp": 100,
+      "melee_attack": 100,
+      "shot_attack": 100,
+      "defense": 100
     },
     "partner_skill": {
       "name": "不屈の電撃水将",
@@ -18853,19 +19054,20 @@
   },
   {
     "dex_id": "192",
+    "zukan": "30B",
     "name": "ユメイカ",
-    "en_name": "Killamari_Primo",
+    "en_name": "Killamari Primo",
     "icon": "game_data/icons/pals/T_NegativeOctopus_Neutral_icon_normal.webp",
     "types": [
       "無",
       "水"
     ],
     "types_en": [
-      "Dark",
+      "Normal",
       "Water"
     ],
     "stats": {
-      "hp": 60,
+      "hp": 70,
       "melee_attack": 100,
       "shot_attack": 60,
       "defense": 70
@@ -18951,20 +19153,22 @@
   },
   {
     "dex_id": "193",
+    "zukan": "7B",
     "name": "エレカイト",
-    "en_name": "Celaray_Lux",
+    "en_name": "Celaray Lux",
     "icon": "game_data/icons/pals/T_FlyingManta_Thunder_icon_normal.webp",
     "types": [
       "水",
       "雷"
     ],
     "types_en": [
-      "Water"
+      "Water",
+      "Electricity"
     ],
     "stats": {
       "hp": 80,
       "melee_attack": 100,
-      "shot_attack": 70,
+      "shot_attack": 75,
       "defense": 80
     },
     "partner_skill": {
@@ -19048,21 +19252,23 @@
   },
   {
     "dex_id": "195",
+    "zukan": "9B",
     "name": "ドスガエル",
-    "en_name": "Croajiro_Noct",
+    "en_name": "Croajiro Noct",
     "icon": "game_data/icons/pals/T_KendoFrog_Dark_icon_normal.webp",
     "types": [
       "水",
       "闇"
     ],
     "types_en": [
-      "Water"
+      "Water",
+      "Dark"
     ],
     "stats": {
-      "hp": 80,
+      "hp": 85,
       "melee_attack": 100,
-      "shot_attack": 100,
-      "defense": 85
+      "shot_attack": 110,
+      "defense": 90
     },
     "partner_skill": {
       "name": "暗躍の構え",
@@ -19145,6 +19351,7 @@
   },
   {
     "dex_id": "196",
+    "zukan": "10",
     "name": "モモンパ",
     "en_name": "Herbil",
     "icon": "game_data/icons/pals/T_LeafMomonga_icon_normal.webp",
@@ -19243,6 +19450,7 @@
   },
   {
     "dex_id": "197",
+    "zukan": "119",
     "name": "チルウィッチ",
     "en_name": "Icelyn",
     "icon": "game_data/icons/pals/T_IceWitch_icon_normal.webp",
@@ -19339,6 +19547,7 @@
   },
   {
     "dex_id": "198",
+    "zukan": "114",
     "name": "クジャンナ",
     "en_name": "Frostplume",
     "icon": "game_data/icons/pals/T_SnowPeafowl_icon_normal.webp",
@@ -19435,6 +19644,7 @@
   },
   {
     "dex_id": "199",
+    "zukan": "106",
     "name": "ココヤンバ",
     "en_name": "Palumba",
     "icon": "game_data/icons/pals/T_TropicalOstrich_icon_normal.webp",
@@ -19531,6 +19741,7 @@
   },
   {
     "dex_id": "200",
+    "zukan": "110",
     "name": "トコナッツ",
     "en_name": "Braloha",
     "icon": "game_data/icons/pals/T_Plesiosaur_icon_normal.webp",
@@ -19629,6 +19840,7 @@
   },
   {
     "dex_id": "201",
+    "zukan": "86",
     "name": "コチワニ",
     "en_name": "Munchill",
     "icon": "game_data/icons/pals/T_IceCrocodile_icon_normal.webp",
@@ -19727,6 +19939,7 @@
   },
   {
     "dex_id": "202",
+    "zukan": "72",
     "name": "バニザラシ",
     "en_name": "Polapup",
     "icon": "game_data/icons/pals/T_IceSeal_icon_normal.webp",
@@ -19825,6 +20038,7 @@
   },
   {
     "dex_id": "203",
+    "zukan": "37",
     "name": "ヘルメッコ",
     "en_name": "Turtacle",
     "icon": "game_data/icons/pals/T_TentacleTurtle_icon_normal.webp",
@@ -19921,21 +20135,23 @@
   },
   {
     "dex_id": "204",
+    "zukan": "37B",
     "name": "ゴルメッコ",
-    "en_name": "Turtacle_Terra",
+    "en_name": "Turtacle Terra",
     "icon": "game_data/icons/pals/T_TentacleTurtle_Ground_icon_normal.webp",
     "types": [
       "水",
       "地"
     ],
     "types_en": [
-      "Water"
+      "Water",
+      "Earth"
     ],
     "stats": {
-      "hp": 75,
+      "hp": 85,
       "melee_attack": 100,
-      "shot_attack": 75,
-      "defense": 115
+      "shot_attack": 85,
+      "defense": 125
     },
     "partner_skill": {
       "name": "ピカピカキャリー",
@@ -20018,6 +20234,7 @@
   },
   {
     "dex_id": "205",
+    "zukan": "46",
     "name": "ユララン",
     "en_name": "Jellroy",
     "icon": "game_data/icons/pals/T_JellyfishGhost_icon_normal.webp",
@@ -20116,6 +20333,7 @@
   },
   {
     "dex_id": "206",
+    "zukan": "45",
     "name": "クララン",
     "en_name": "Jelliette",
     "icon": "game_data/icons/pals/T_JellyfishFairy_icon_normal.webp",
@@ -20212,6 +20430,7 @@
   },
   {
     "dex_id": "207",
+    "zukan": "48",
     "name": "ヒメンダコ",
     "en_name": "Gloopie",
     "icon": "game_data/icons/pals/T_OctopusGirl_icon_normal.webp",
@@ -20310,6 +20529,7 @@
   },
   {
     "dex_id": "208",
+    "zukan": "88",
     "name": "ガブルミ",
     "en_name": "Finsider",
     "icon": "game_data/icons/pals/T_StuffedShark_icon_normal.webp",
@@ -20406,20 +20626,22 @@
   },
   {
     "dex_id": "209",
+    "zukan": "88B",
     "name": "ヒグルミ",
-    "en_name": "Finsider_Ignis",
+    "en_name": "Finsider Ignis",
     "icon": "game_data/icons/pals/T_StuffedShark_Fire_icon_normal.webp",
     "types": [
       "水",
       "炎"
     ],
     "types_en": [
-      "Water"
+      "Water",
+      "Fire"
     ],
     "stats": {
       "hp": 75,
       "melee_attack": 100,
-      "shot_attack": 85,
+      "shot_attack": 90,
       "defense": 80
     },
     "partner_skill": {
@@ -20503,6 +20725,7 @@
   },
   {
     "dex_id": "212",
+    "zukan": "151",
     "name": "コゴエール",
     "en_name": "Whalaska",
     "icon": "game_data/icons/pals/T_IceNarwhal_icon_normal.webp",
@@ -20601,8 +20824,9 @@
   },
   {
     "dex_id": "213",
+    "zukan": "151B",
     "name": "モモエール",
-    "en_name": "Whalaska_Ignis",
+    "en_name": "Whalaska Ignis",
     "icon": "game_data/icons/pals/T_IceNarwhal_Fire_icon_normal.webp",
     "types": [
       "氷",
@@ -20610,12 +20834,12 @@
     ],
     "types_en": [
       "Ice",
-      "Water"
+      "Fire"
     ],
     "stats": {
       "hp": 105,
       "melee_attack": 100,
-      "shot_attack": 115,
+      "shot_attack": 120,
       "defense": 110
     },
     "partner_skill": {
@@ -20699,6 +20923,7 @@
   },
   {
     "dex_id": "214",
+    "zukan": "201",
     "name": "ネプティオス",
     "en_name": "Neptilius",
     "icon": "game_data/icons/pals/T_PoseidonOrca_icon_normal.webp",
@@ -20804,19 +21029,20 @@
   },
   {
     "dex_id": "215",
+    "zukan": "23B",
     "name": "カレッパ",
-    "en_name": "Tanzee_Ignis",
+    "en_name": "Tanzee Ignis",
     "icon": "game_data/icons/pals/T_Monkey_Fire_icon_normal.webp",
     "types": [
       "炎"
     ],
     "types_en": [
-      "Leaf"
+      "Fire"
     ],
     "stats": {
       "hp": 80,
       "melee_attack": 100,
-      "shot_attack": 70,
+      "shot_attack": 75,
       "defense": 70
     },
     "partner_skill": {
@@ -20900,20 +21126,21 @@
   },
   {
     "dex_id": "216",
+    "zukan": "39B",
     "name": "メリコロネ",
-    "en_name": "Woolipop_Terra",
+    "en_name": "Woolipop Terra",
     "icon": "game_data/icons/pals/T_SweetsSheep_Ground_icon_normal.webp",
     "types": [
       "地"
     ],
     "types_en": [
-      "Normal"
+      "Earth"
     ],
     "stats": {
       "hp": 70,
-      "melee_attack": 70,
+      "melee_attack": 100,
       "shot_attack": 70,
-      "defense": 90
+      "defense": 95
     },
     "partner_skill": {
       "name": "ビターポップ",
@@ -20996,20 +21223,21 @@
   },
   {
     "dex_id": "217",
+    "zukan": "54B",
     "name": "レイコーン",
-    "en_name": "Univolt_Cryst",
+    "en_name": "Univolt Cryst",
     "icon": "game_data/icons/pals/T_Kirin_Ice_icon_normal.webp",
     "types": [
       "氷"
     ],
     "types_en": [
-      "Electricity"
+      "Ice"
     ],
     "stats": {
       "hp": 80,
       "melee_attack": 110,
       "shot_attack": 105,
-      "defense": 105
+      "defense": 110
     },
     "partner_skill": {
       "name": "凍風乱華",
@@ -21092,19 +21320,20 @@
   },
   {
     "dex_id": "218",
+    "zukan": "98B",
     "name": "フリーズマ",
-    "en_name": "Rayhound_Cryst",
+    "en_name": "Rayhound Cryst",
     "icon": "game_data/icons/pals/T_ThunderDog_Ice_icon_normal.webp",
     "types": [
       "氷"
     ],
     "types_en": [
-      "Electricity"
+      "Ice"
     ],
     "stats": {
       "hp": 90,
       "melee_attack": 100,
-      "shot_attack": 100,
+      "shot_attack": 105,
       "defense": 80
     },
     "partner_skill": {
@@ -21206,20 +21435,21 @@
   },
   {
     "dex_id": "219",
+    "zukan": "96B",
     "name": "チルバード",
-    "en_name": "Beakon_Cryst",
+    "en_name": "Beakon Cryst",
     "icon": "game_data/icons/pals/T_ThunderBird_Ice_icon_normal.webp",
     "types": [
       "氷"
     ],
     "types_en": [
-      "Electricity"
+      "Ice"
     ],
     "stats": {
       "hp": 105,
       "melee_attack": 100,
       "shot_attack": 115,
-      "defense": 80
+      "defense": 85
     },
     "partner_skill": {
       "name": "天霞",
@@ -21302,18 +21532,19 @@
   },
   {
     "dex_id": "220",
+    "zukan": "116B",
     "name": "ソワレーヌ",
-    "en_name": "Sibelyx_Primo",
+    "en_name": "Sibelyx Primo",
     "icon": "game_data/icons/pals/T_WhiteMoth_Neutral_icon_normal.webp",
     "types": [
       "無"
     ],
     "types_en": [
-      "Ice"
+      "Normal"
     ],
     "stats": {
-      "hp": 110,
-      "melee_attack": 90,
+      "hp": 115,
+      "melee_attack": 100,
       "shot_attack": 90,
       "defense": 100
     },
@@ -21398,20 +21629,22 @@
   },
   {
     "dex_id": "221",
+    "zukan": "89B",
     "name": "チェリーナ",
-    "en_name": "Petallia_Ignis",
+    "en_name": "Petallia Ignis",
     "icon": "game_data/icons/pals/T_FlowerDoll_Fire_icon_normal.webp",
     "types": [
       "草",
       "炎"
     ],
     "types_en": [
-      "Leaf"
+      "Leaf",
+      "Fire"
     ],
     "stats": {
-      "hp": 100,
+      "hp": 95,
       "melee_attack": 100,
-      "shot_attack": 95,
+      "shot_attack": 105,
       "defense": 100
     },
     "partner_skill": {
@@ -21495,21 +21728,22 @@
   },
   {
     "dex_id": "222",
+    "zukan": "141B",
     "name": "ブッサンダー",
-    "en_name": "Prixter_Lux",
+    "en_name": "Prixter Lux",
     "icon": "game_data/icons/pals/T_ScorpionMan_Electric_icon_normal.webp",
     "types": [
       "雷",
       "地"
     ],
     "types_en": [
-      "Dark",
+      "Electricity",
       "Earth"
     ],
     "stats": {
       "hp": 90,
       "melee_attack": 100,
-      "shot_attack": 110,
+      "shot_attack": 115,
       "defense": 90
     },
     "partner_skill": {
@@ -21593,19 +21827,20 @@
   },
   {
     "dex_id": "223",
+    "zukan": "159B",
     "name": "マグナイト",
-    "en_name": "Knocklem_Ignis",
+    "en_name": "Knocklem Ignis",
     "icon": "game_data/icons/pals/T_WingGolem_Fire_icon_normal.webp",
     "types": [
       "炎"
     ],
     "types_en": [
-      "Earth"
+      "Fire"
     ],
     "stats": {
       "hp": 105,
       "melee_attack": 100,
-      "shot_attack": 110,
+      "shot_attack": 115,
       "defense": 135
     },
     "partner_skill": {
@@ -21689,17 +21924,18 @@
   },
   {
     "dex_id": "224",
+    "zukan": "148B",
     "name": "グラスメアリ",
-    "en_name": "Nitemary_Botan",
+    "en_name": "Nitemary Botan",
     "icon": "game_data/icons/pals/T_GhostRabbit_Grass_icon_normal.webp",
     "types": [
       "草"
     ],
     "types_en": [
-      "Dark"
+      "Leaf"
     ],
     "stats": {
-      "hp": 105,
+      "hp": 110,
       "melee_attack": 100,
       "shot_attack": 95,
       "defense": 105
@@ -21785,19 +22021,20 @@
   },
   {
     "dex_id": "225",
+    "zukan": "130B",
     "name": "ライトロット",
-    "en_name": "Starryon_Primo",
+    "en_name": "Starryon Primo",
     "icon": "game_data/icons/pals/T_NightBlueHorse_Neutral_icon_normal.webp",
     "types": [
       "無"
     ],
     "types_en": [
-      "Dark"
+      "Normal"
     ],
     "stats": {
       "hp": 110,
       "melee_attack": 100,
-      "shot_attack": 100,
+      "shot_attack": 105,
       "defense": 100
     },
     "partner_skill": {
@@ -21881,21 +22118,23 @@
   },
   {
     "dex_id": "226",
+    "zukan": "149B",
     "name": "フユマル",
-    "en_name": "Smokie_Cryst",
+    "en_name": "Smokie Cryst",
     "icon": "game_data/icons/pals/T_BlackPuppy_Ice_icon_normal.webp",
     "types": [
       "闇",
       "氷"
     ],
     "types_en": [
-      "Dark"
+      "Dark",
+      "Ice"
     ],
     "stats": {
       "hp": 85,
       "melee_attack": 100,
       "shot_attack": 90,
-      "defense": 85
+      "defense": 90
     },
     "partner_skill": {
       "name": "忠犬フユマル",
@@ -21987,19 +22226,20 @@
   },
   {
     "dex_id": "227",
+    "zukan": "157B",
     "name": "コスモディア",
-    "en_name": "Celesdir_Noct",
+    "en_name": "Celesdir Noct",
     "icon": "game_data/icons/pals/T_WhiteDeer_Dark_icon_normal.webp",
     "types": [
       "闇"
     ],
     "types_en": [
-      "Normal"
+      "Dark"
     ],
     "stats": {
       "hp": 120,
       "melee_attack": 100,
-      "shot_attack": 110,
+      "shot_attack": 115,
       "defense": 100
     },
     "partner_skill": {
@@ -22083,8 +22323,9 @@
   },
   {
     "dex_id": "228",
+    "zukan": "72B",
     "name": "チョコザラシ",
-    "en_name": "Polapup_Terra",
+    "en_name": "Polapup Terra",
     "icon": "game_data/icons/pals/T_IceSeal_Ground_icon_normal.webp",
     "types": [
       "氷",
@@ -22092,13 +22333,13 @@
     ],
     "types_en": [
       "Ice",
-      "Water"
+      "Earth"
     ],
     "stats": {
       "hp": 95,
       "melee_attack": 100,
       "shot_attack": 105,
-      "defense": 105
+      "defense": 110
     },
     "partner_skill": {
       "name": "雪山のスライダー",
@@ -22181,8 +22422,9 @@
   },
   {
     "dex_id": "229",
+    "zukan": "48B",
     "name": "ユメンダコ",
-    "en_name": "Gloopie_Primo",
+    "en_name": "Gloopie Primo",
     "icon": "game_data/icons/pals/T_OctopusGirl_Neutral_icon_normal.webp",
     "types": [
       "水",
@@ -22190,10 +22432,10 @@
     ],
     "types_en": [
       "Water",
-      "Dark"
+      "Normal"
     ],
     "stats": {
-      "hp": 70,
+      "hp": 75,
       "melee_attack": 100,
       "shot_attack": 85,
       "defense": 70
@@ -22279,6 +22521,7 @@
   },
   {
     "dex_id": "230",
+    "zukan": "197",
     "name": "レジェンディア",
     "en_name": "Hartalis",
     "icon": "game_data/icons/pals/T_LegendDeer_icon_normal.webp",
@@ -22375,6 +22618,7 @@
   },
   {
     "dex_id": "231",
+    "zukan": "13",
     "name": "ポチムネ",
     "en_name": "Pupperai",
     "icon": "game_data/icons/pals/T_SamuraiDog_icon_normal.webp",
@@ -22480,6 +22724,7 @@
   },
   {
     "dex_id": "232",
+    "zukan": "14",
     "name": "ポワワ",
     "en_name": "Clovee",
     "icon": "game_data/icons/pals/T_CloverFairy_icon_normal.webp",
@@ -22578,6 +22823,7 @@
   },
   {
     "dex_id": "233",
+    "zukan": "47",
     "name": "リオリネ",
     "en_name": "Amione",
     "icon": "game_data/icons/pals/T_ClioneTwins_icon_normal.webp",
@@ -22674,6 +22920,7 @@
   },
   {
     "dex_id": "234",
+    "zukan": "50",
     "name": "ニャンシー",
     "en_name": "Wispaw",
     "icon": "game_data/icons/pals/T_GhostBlackCat_icon_normal.webp",
@@ -22770,6 +23017,7 @@
   },
   {
     "dex_id": "235",
+    "zukan": "59",
     "name": "モコチッチ",
     "en_name": "Muffly",
     "icon": "game_data/icons/pals/T_FluffyBird_icon_normal.webp",
@@ -22866,6 +23114,7 @@
   },
   {
     "dex_id": "236",
+    "zukan": "62",
     "name": "パチマル",
     "en_name": "Puffolt",
     "icon": "game_data/icons/pals/T_ElecPomeranian_icon_normal.webp",
@@ -22971,6 +23220,7 @@
   },
   {
     "dex_id": "237",
+    "zukan": "81",
     "name": "モリタロス",
     "en_name": "Elgrove",
     "icon": "game_data/icons/pals/T_GrassMinotaur_icon_normal.webp",
@@ -23067,19 +23317,20 @@
   },
   {
     "dex_id": "238",
+    "zukan": "81B",
     "name": "ユキタロス",
-    "en_name": "Elgrove_Cryst",
+    "en_name": "Elgrove Cryst",
     "icon": "game_data/icons/pals/T_GrassMinotaur_Ice_icon_normal.webp",
     "types": [
       "氷"
     ],
     "types_en": [
-      "Leaf"
+      "Ice"
     ],
     "stats": {
-      "hp": 110,
+      "hp": 120,
       "melee_attack": 100,
-      "shot_attack": 105,
+      "shot_attack": 100,
       "defense": 105
     },
     "partner_skill": {
@@ -23163,6 +23414,7 @@
   },
   {
     "dex_id": "239",
+    "zukan": "90",
     "name": "リーファン",
     "en_name": "Leafan",
     "icon": "game_data/icons/pals/T_PandaGirl_icon_normal.webp",
@@ -23259,6 +23511,7 @@
   },
   {
     "dex_id": "240",
+    "zukan": "100",
     "name": "ハグミー",
     "en_name": "Needoll",
     "icon": "game_data/icons/pals/T_CactusDoll_icon_normal.webp",
@@ -23355,20 +23608,22 @@
   },
   {
     "dex_id": "241",
+    "zukan": "100B",
     "name": "ハグユー",
-    "en_name": "Needoll_Noct",
+    "en_name": "Needoll Noct",
     "icon": "game_data/icons/pals/T_CactusDoll_Dark_icon_normal.webp",
     "types": [
       "闇",
       "草"
     ],
     "types_en": [
+      "Dark",
       "Leaf"
     ],
     "stats": {
       "hp": 75,
       "melee_attack": 100,
-      "shot_attack": 85,
+      "shot_attack": 90,
       "defense": 70
     },
     "partner_skill": {
@@ -23452,6 +23707,7 @@
   },
   {
     "dex_id": "242",
+    "zukan": "105",
     "name": "マグマンダー",
     "en_name": "Moldron",
     "icon": "game_data/icons/pals/T_VolcanoDragon_icon_normal.webp",
@@ -23550,22 +23806,23 @@
   },
   {
     "dex_id": "243",
+    "zukan": "105B",
     "name": "ブリザンダー",
-    "en_name": "Moldron_Cryst",
+    "en_name": "Moldron Cryst",
     "icon": "game_data/icons/pals/T_VolcanoDragon_Ice_icon_normal.webp",
     "types": [
       "氷",
       "地"
     ],
     "types_en": [
-      "Fire",
+      "Ice",
       "Earth"
     ],
     "stats": {
       "hp": 110,
       "melee_attack": 100,
       "shot_attack": 125,
-      "defense": 115
+      "defense": 120
     },
     "partner_skill": {
       "name": "アイスオーバーロード",
@@ -23648,6 +23905,7 @@
   },
   {
     "dex_id": "244",
+    "zukan": "115",
     "name": "マジョルナ",
     "en_name": "Majex",
     "icon": "game_data/icons/pals/T_DarkFlameFox_icon_normal.webp",
@@ -23746,6 +24004,7 @@
   },
   {
     "dex_id": "245",
+    "zukan": "120",
     "name": "ヨミーラ",
     "en_name": "Gildra",
     "icon": "game_data/icons/pals/T_MummyPal_icon_normal.webp",
@@ -23844,6 +24103,7 @@
   },
   {
     "dex_id": "246",
+    "zukan": "128",
     "name": "オオタチウオ",
     "en_name": "Skutlass",
     "icon": "game_data/icons/pals/T_SwordCutlassfish_icon_normal.webp",
@@ -23940,20 +24200,22 @@
   },
   {
     "dex_id": "247",
+    "zukan": "128B",
     "name": "ヒノタチウオ",
-    "en_name": "Skutlass_Ignis",
+    "en_name": "Skutlass Ignis",
     "icon": "game_data/icons/pals/T_SwordCutlassfish_Fire_icon_normal.webp",
     "types": [
       "水",
       "炎"
     ],
     "types_en": [
-      "Water"
+      "Water",
+      "Fire"
     ],
     "stats": {
       "hp": 70,
       "melee_attack": 100,
-      "shot_attack": 100,
+      "shot_attack": 105,
       "defense": 80
     },
     "partner_skill": {
@@ -24037,6 +24299,7 @@
   },
   {
     "dex_id": "248",
+    "zukan": "131",
     "name": "ジオルドン",
     "en_name": "Pierdon",
     "icon": "game_data/icons/pals/T_RockBeast_icon_normal.webp",
@@ -24133,19 +24396,20 @@
   },
   {
     "dex_id": "249",
+    "zukan": "131B",
     "name": "フロスドン",
-    "en_name": "Pierdon_Cryst",
+    "en_name": "Pierdon Cryst",
     "icon": "game_data/icons/pals/T_RockBeast_Ice_icon_normal.webp",
     "types": [
       "氷"
     ],
     "types_en": [
-      "Earth"
+      "Ice"
     ],
     "stats": {
       "hp": 100,
       "melee_attack": 100,
-      "shot_attack": 105,
+      "shot_attack": 110,
       "defense": 120
     },
     "partner_skill": {
@@ -24229,6 +24493,7 @@
   },
   {
     "dex_id": "250",
+    "zukan": "133",
     "name": "ユキボウ",
     "en_name": "Snugloo",
     "icon": "game_data/icons/pals/T_SmallYeti_icon_normal.webp",
@@ -24325,6 +24590,7 @@
   },
   {
     "dex_id": "251",
+    "zukan": "136",
     "name": "カプリリス",
     "en_name": "Carnibora",
     "icon": "game_data/icons/pals/T_VenusFlytrap_icon_normal.webp",
@@ -24421,6 +24687,7 @@
   },
   {
     "dex_id": "252",
+    "zukan": "138",
     "name": "ウゴクゾー",
     "en_name": "Dualith",
     "icon": "game_data/icons/pals/T_GrassGolem_icon_normal.webp",
@@ -24519,8 +24786,9 @@
   },
   {
     "dex_id": "253",
+    "zukan": "138B",
     "name": "ノロウゾー",
-    "en_name": "Dualith_Noct",
+    "en_name": "Dualith Noct",
     "icon": "game_data/icons/pals/T_GrassGolem_Dark_icon_normal.webp",
     "types": [
       "地",
@@ -24528,12 +24796,12 @@
     ],
     "types_en": [
       "Earth",
-      "Leaf"
+      "Dark"
     ],
     "stats": {
       "hp": 110,
       "melee_attack": 100,
-      "shot_attack": 105,
+      "shot_attack": 110,
       "defense": 125
     },
     "partner_skill": {
@@ -24617,6 +24885,7 @@
   },
   {
     "dex_id": "254",
+    "zukan": "140",
     "name": "セクメト",
     "en_name": "Sekhmet",
     "icon": "game_data/icons/pals/T_Sekhmet_icon_normal.webp",
@@ -24713,6 +24982,7 @@
   },
   {
     "dex_id": "255",
+    "zukan": "142",
     "name": "オモシガメ",
     "en_name": "Tetroise",
     "icon": "game_data/icons/pals/T_CubeTurtle_icon_normal.webp",
@@ -24809,20 +25079,21 @@
   },
   {
     "dex_id": "256",
+    "zukan": "142B",
     "name": "オシロガメ",
-    "en_name": "Tetroise_Primo",
+    "en_name": "Tetroise Primo",
     "icon": "game_data/icons/pals/T_CubeTurtle_Neutral_icon_normal.webp",
     "types": [
       "無"
     ],
     "types_en": [
-      "Earth"
+      "Normal"
     ],
     "stats": {
       "hp": 95,
       "melee_attack": 100,
       "shot_attack": 100,
-      "defense": 135
+      "defense": 140
     },
     "partner_skill": {
       "name": "石追いの古代亀",
@@ -24905,6 +25176,7 @@
   },
   {
     "dex_id": "257",
+    "zukan": "156",
     "name": "ドスコイヌ",
     "en_name": "Bulldosu",
     "icon": "game_data/icons/pals/T_SumoDog_icon_normal.webp",
@@ -25001,6 +25273,7 @@
   },
   {
     "dex_id": "258",
+    "zukan": "162",
     "name": "ニャルル",
     "en_name": "Valentail",
     "icon": "game_data/icons/pals/T_LongCat_icon_normal.webp",
@@ -25097,6 +25370,7 @@
   },
   {
     "dex_id": "259",
+    "zukan": "163",
     "name": "デンツム",
     "en_name": "Snock",
     "icon": "game_data/icons/pals/T_ElecSnail_icon_normal.webp",
@@ -25193,21 +25467,23 @@
   },
   {
     "dex_id": "260",
+    "zukan": "163B",
     "name": "ドンツム",
-    "en_name": "Snock_Lux",
+    "en_name": "Snock Terra",
     "icon": "game_data/icons/pals/T_ElecSnail_Ground_icon_normal.webp",
     "types": [
       "雷",
       "地"
     ],
     "types_en": [
-      "Electricity"
+      "Electricity",
+      "Earth"
     ],
     "stats": {
       "hp": 65,
       "melee_attack": 100,
       "shot_attack": 70,
-      "defense": 75
+      "defense": 80
     },
     "partner_skill": {
       "name": "ドンドンシェル",
@@ -25290,6 +25566,7 @@
   },
   {
     "dex_id": "261",
+    "zukan": "164",
     "name": "ポポフィア",
     "en_name": "Souffline",
     "icon": "game_data/icons/pals/T_DandelionGirl_icon_normal.webp",
@@ -25386,6 +25663,7 @@
   },
   {
     "dex_id": "262",
+    "zukan": "165",
     "name": "バトラビー",
     "en_name": "Lapiron",
     "icon": "game_data/icons/pals/T_BrownRabbit_icon_normal.webp",
@@ -25482,6 +25760,7 @@
   },
   {
     "dex_id": "263",
+    "zukan": "166",
     "name": "フードール",
     "en_name": "Hoodle",
     "icon": "game_data/icons/pals/T_HoodGhost_icon_normal.webp",
@@ -25578,6 +25857,7 @@
   },
   {
     "dex_id": "264",
+    "zukan": "167",
     "name": "ノンビリリ",
     "en_name": "Slowatt",
     "icon": "game_data/icons/pals/T_ElecLizard_icon_normal.webp",
@@ -25674,6 +25954,7 @@
   },
   {
     "dex_id": "265",
+    "zukan": "168",
     "name": "ウラミィ",
     "en_name": "Bakemi",
     "icon": "game_data/icons/pals/T_OniGhostGirl_icon_normal.webp",
@@ -25770,6 +26051,7 @@
   },
   {
     "dex_id": "266",
+    "zukan": "169",
     "name": "オーマンボ",
     "en_name": "Solmora",
     "icon": "game_data/icons/pals/T_KingSunfish_icon_normal.webp",
@@ -25866,20 +26148,22 @@
   },
   {
     "dex_id": "267",
+    "zukan": "169B",
     "name": "トノサマンボ",
-    "en_name": "Solmora_Lux",
+    "en_name": "Solmora Lux",
     "icon": "game_data/icons/pals/T_KingSunfish_Thunder_icon_normal.webp",
     "types": [
       "水",
       "雷"
     ],
     "types_en": [
-      "Water"
+      "Water",
+      "Electricity"
     ],
     "stats": {
       "hp": 90,
       "melee_attack": 100,
-      "shot_attack": 90,
+      "shot_attack": 95,
       "defense": 85
     },
     "partner_skill": {
@@ -25963,6 +26247,7 @@
   },
   {
     "dex_id": "268",
+    "zukan": "170",
     "name": "ネモフィ",
     "en_name": "Lapure",
     "icon": "game_data/icons/pals/T_SleeveRabbit_icon_normal.webp",
@@ -26059,6 +26344,7 @@
   },
   {
     "dex_id": "269",
+    "zukan": "171",
     "name": "レイバーン",
     "en_name": "Eidrolon",
     "icon": "game_data/icons/pals/T_GhostDragon_icon_normal.webp",
@@ -26157,8 +26443,9 @@
   },
   {
     "dex_id": "270",
+    "zukan": "171B",
     "name": "ヘルバーン",
-    "en_name": "Eidrolon_Ignis",
+    "en_name": "Eidrolon Ignis",
     "icon": "game_data/icons/pals/T_GhostDragon_Fire_icon_normal.webp",
     "types": [
       "竜",
@@ -26166,12 +26453,12 @@
     ],
     "types_en": [
       "Dragon",
-      "Dark"
+      "Fire"
     ],
     "stats": {
       "hp": 115,
       "melee_attack": 100,
-      "shot_attack": 125,
+      "shot_attack": 130,
       "defense": 120
     },
     "partner_skill": {
@@ -26255,6 +26542,7 @@
   },
   {
     "dex_id": "271",
+    "zukan": "172",
     "name": "ダイナモフ",
     "en_name": "Dynamoff",
     "icon": "game_data/icons/pals/T_ThunderFluffyBird_icon_normal.webp",
@@ -26351,6 +26639,7 @@
   },
   {
     "dex_id": "272",
+    "zukan": "173",
     "name": "フラペック",
     "en_name": "Tropicaw",
     "icon": "game_data/icons/pals/T_RedFlowerBird_icon_normal.webp",
@@ -26447,6 +26736,7 @@
   },
   {
     "dex_id": "273",
+    "zukan": "174",
     "name": "センコ",
     "en_name": "Flaracle",
     "icon": "game_data/icons/pals/T_FoxExorcist_icon_normal.webp",
@@ -26543,6 +26833,7 @@
   },
   {
     "dex_id": "274",
+    "zukan": "175",
     "name": "ハナミズチ",
     "en_name": "Ophydia",
     "icon": "game_data/icons/pals/T_LotusDragon_icon_normal.webp",
@@ -26641,6 +26932,7 @@
   },
   {
     "dex_id": "275",
+    "zukan": "176",
     "name": "ラピエール",
     "en_name": "Dupin",
     "icon": "game_data/icons/pals/T_ClownRabbit_icon_normal.webp",
@@ -26737,6 +27029,7 @@
   },
   {
     "dex_id": "276",
+    "zukan": "177",
     "name": "アルセーヴ",
     "en_name": "Roujay",
     "icon": "game_data/icons/pals/T_ThiefBird_icon_normal.webp",
@@ -26833,6 +27126,7 @@
   },
   {
     "dex_id": "277",
+    "zukan": "178",
     "name": "メドゥーナ",
     "en_name": "Venusa",
     "icon": "game_data/icons/pals/T_SnakeGirl_icon_normal.webp",
@@ -26920,6 +27214,7 @@
   },
   {
     "dex_id": "278",
+    "zukan": "179",
     "name": "マシュリー",
     "en_name": "Mycora",
     "icon": "game_data/icons/pals/T_MushroomLady_icon_normal.webp",
@@ -27016,6 +27311,7 @@
   },
   {
     "dex_id": "279",
+    "zukan": "180",
     "name": "ヴィランタン",
     "en_name": "Loomen",
     "icon": "game_data/icons/pals/T_LanternButler_icon_normal.webp",
@@ -27114,6 +27410,7 @@
   },
   {
     "dex_id": "280",
+    "zukan": "181",
     "name": "ホシノコ",
     "en_name": "Wistella",
     "icon": "game_data/icons/pals/T_MoonChild_icon_normal.webp",
@@ -27210,6 +27507,7 @@
   },
   {
     "dex_id": "281",
+    "zukan": "182",
     "name": "モノクローナ",
     "en_name": "Solenne",
     "icon": "game_data/icons/pals/T_MonochromeQueen_icon_normal.webp",
@@ -27308,6 +27606,7 @@
   },
   {
     "dex_id": "282",
+    "zukan": "183",
     "name": "ゴウカブキ",
     "en_name": "Renjishi",
     "icon": "game_data/icons/pals/T_KabukiMan_icon_normal.webp",
@@ -27404,6 +27703,7 @@
   },
   {
     "dex_id": "283",
+    "zukan": "184",
     "name": "シェルガドラ",
     "en_name": "Aegidron",
     "icon": "game_data/icons/pals/T_DomeArmorDragon_icon_normal.webp",
@@ -27502,6 +27802,7 @@
   },
   {
     "dex_id": "284",
+    "zukan": "192",
     "name": "シャオロン",
     "en_name": "Shaolong",
     "icon": "game_data/icons/pals/T_BlueSkyDragon_icon_normal.webp",
@@ -27600,6 +27901,7 @@
   },
   {
     "dex_id": "285",
+    "zukan": "193",
     "name": "モスローン",
     "en_name": "Silvance",
     "icon": "game_data/icons/pals/T_Mothman_icon_normal.webp",
@@ -27696,6 +27998,7 @@
   },
   {
     "dex_id": "286",
+    "zukan": "194",
     "name": "ノクサージュ",
     "en_name": "Dandilord",
     "icon": "game_data/icons/pals/T_FlowerPrince_icon_normal.webp",
@@ -27794,6 +28097,7 @@
   },
   {
     "dex_id": "287",
+    "zukan": "203",
     "name": "グランジーラ",
     "en_name": "Panthalus",
     "icon": "game_data/icons/pals/T_KingWhale_icon_normal.webp",
@@ -27890,6 +28194,7 @@
   },
   {
     "dex_id": "288",
+    "zukan": null,
     "name": "クトゥルフのめだま",
     "en_name": "Eye of Cthulhu",
     "icon": "game_data/icons/pals/T_YakushimaBoss001_icon_normal.webp",
@@ -27932,6 +28237,7 @@
   },
   {
     "dex_id": "289",
+    "zukan": null,
     "name": "あくまのめだま",
     "en_name": "Demon Eye",
     "icon": "game_data/icons/pals/T_YakushimaBoss001_Small_icon_normal.webp",
@@ -27965,6 +28271,7 @@
   },
   {
     "dex_id": "290",
+    "zukan": null,
     "name": "グリーンスライム",
     "en_name": "Green Slime",
     "icon": "game_data/icons/pals/T_YakushimaMonster001_icon_normal.webp",
@@ -27998,6 +28305,7 @@
   },
   {
     "dex_id": "291",
+    "zukan": null,
     "name": "ブルースライム",
     "en_name": "Blue Slime",
     "icon": "game_data/icons/pals/T_YakushimaMonster001_Blue_icon_normal.webp",
@@ -28031,6 +28339,7 @@
   },
   {
     "dex_id": "292",
+    "zukan": null,
     "name": "かがやくスライム",
     "en_name": "Illuminant Slime",
     "icon": "game_data/icons/pals/T_YakushimaMonster001_Pink_icon_normal.webp",
@@ -28064,6 +28373,7 @@
   },
   {
     "dex_id": "293",
+    "zukan": null,
     "name": "パープルスライム",
     "en_name": "Purple Slime",
     "icon": "game_data/icons/pals/T_YakushimaMonster001_Purple_icon_normal.webp",
@@ -28097,6 +28407,7 @@
   },
   {
     "dex_id": "294",
+    "zukan": null,
     "name": "レインボースライム",
     "en_name": "Rainbow Slime",
     "icon": "game_data/icons/pals/T_YakushimaMonster001_Rainbow_icon_normal.webp",
@@ -28130,6 +28441,7 @@
   },
   {
     "dex_id": "295",
+    "zukan": null,
     "name": "レッドスライム",
     "en_name": "Red Slime",
     "icon": "game_data/icons/pals/T_YakushimaMonster001_Red_icon_normal.webp",
@@ -28163,6 +28475,7 @@
   },
   {
     "dex_id": "296",
+    "zukan": null,
     "name": "まほうのつるぎ",
     "en_name": "Enchanted Sword",
     "icon": "game_data/icons/pals/T_YakushimaMonster002_icon_normal.webp",
@@ -28196,6 +28509,7 @@
   },
   {
     "dex_id": "297",
+    "zukan": null,
     "name": "どうくつコウモリ",
     "en_name": "Cave Bat",
     "icon": "game_data/icons/pals/T_YakushimaMonster003_icon_normal.webp",
@@ -28229,6 +28543,7 @@
   },
   {
     "dex_id": "298",
+    "zukan": null,
     "name": "かがやくコウモリ",
     "en_name": "Illuminant Bat",
     "icon": "game_data/icons/pals/T_YakushimaMonster003_Purple_icon_normal.webp",

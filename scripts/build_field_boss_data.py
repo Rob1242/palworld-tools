@@ -8,7 +8,7 @@ from js_data_writer import write_js_consts
 # フィールドボス(アルファ個体)83体をpaldb.ccのマップデータ(curated_landmarks_raw.json内
 # type="Alpha Pal")から抽出。asset欄は「二つ名(英語)+パルの英語名(+属性variant)」が
 # アンダースコアで連結された文字列(例: "Gold-Armored_Warrior_Warsect_Terra")なので、
-# dex_data.jsのen_nameと後方一致させて二つ名とパル本体を分離する(2026-07-20)。
+# dex_data.jsのen_name(空白を下線に直した形)と後方一致させて二つ名とパル本体を分離する(2026-07-20)。
 #
 # 2026-07-27追記: paldb.ccのこのデータは本島限定のため、世界樹エリアのフィールド
 # ボス9体(属性違いの伝説級パル)をパルワールド配合・攻略ラボの/map/fboss/ページから
@@ -102,7 +102,8 @@ def main():
     alphas = [x for x in landmarks if x["type"] == "Alpha Pal"]
 
     dex = load_const(DEX_PATH)
-    by_en = {p["en_name"]: p for p in dex if p.get("en_name")}
+    # asset 欄は空白が下線になっている。en_name は公式表記(Warsect Terra のように空白)なので合わせる
+    by_en = {p["en_name"].replace(" ", "_"): p for p in dex if p.get("en_name")}
 
     obtain = load_const(OBTAIN_PATH)
     items_dex = load_const(ITEMS_DEX_PATH)
@@ -183,7 +184,7 @@ def main():
             "title_en": title_en,
             "title_jp": title_jp,
             "jp_name": a["name"],
-            "en_name": pal_en,
+            "en_name": pal["en_name"],
             "asset": asset,
             "icon": pal["icon"],
             "level": a["lv"],

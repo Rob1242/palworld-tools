@@ -77,6 +77,7 @@ def main():
 
         results.append({
             "dex_id": p["id"],
+            "zukan": p.get("zukan"),
             "name": p["name"],
             "en_name": p["en_name"],
             "icon": p["icon"],

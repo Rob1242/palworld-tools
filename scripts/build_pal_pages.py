@@ -37,6 +37,17 @@ STAT_ROWS = [("HP", "hp"), ("近接攻撃", "melee_attack"), ("遠距離攻撃",
 esc = html.escape
 
 
+def no_label(p):
+    """図鑑番号(zukan は "5" や "5B"。コラボは null)。URL の id とは別物"""
+    return f"No.{p['zukan']}" if p.get("zukan") else "コラボ"
+
+
+def zukan_key(p):
+    """番号順は 数字 → B(亜種)の順、番号の無いコラボは最後(dex.js の byZukan と同じ)"""
+    z = p.get("zukan")
+    return (z is None, int(re.match(r"\d+", z).group()) if z else 0, re.sub(r"^\d+", "", z or ""), int(p["id"]))
+
+
 def load_js_const(path):
     # 1行目の `const X = <json>;` だけ読む(spawn_flags_data.js は後ろにJS関数が続く)
     s = Path(path).read_text(encoding="utf-8").split("\n", 1)[0]
@@ -124,7 +135,7 @@ def pal_body(p, prev, nxt, has_map):
         if st.get(k) is not None:
             rows.append((label, esc(str(st[k]))))
     if p.get("meal_amount") is not None:
-        rows.append(("食事量", f"{esc(str(p['meal_amount']))}/11"))
+        rows.append(("食事量", esc(str(p["meal_amount"]))))
     rows.append(("ライド可否", esc("・".join(rides)) if rides else "ライド不可"))
     stat_tbl = "\n".join(f"        <tr><th>{a}</th><td>{b}</td></tr>" for a, b in rows)
 
@@ -156,7 +167,7 @@ def pal_body(p, prev, nxt, has_map):
     </div>
     <div class="detail-info">
       <h1 class="dname">{name}</h1>
-      <div class="dname-en">{en} ・ No.{pid}</div>
+      <div class="dname-en">{en} ・ {no_label(p)}</div>
       <div class="badge-row">{types}</div>
     </div>
   </div>
@@ -176,7 +187,7 @@ def description(p):
 
 
 def main():
-    pals = sorted(load_js_const(ROOT / "game_data" / "dex_data.js"), key=lambda p: int(p["id"]))
+    pals = sorted(load_js_const(ROOT / "game_data" / "dex_data.js"), key=zukan_key)
     spawn = load_js_const(ROOT / "game_data" / "spawn_flags_data.js")
     sh = shell()
     out = {}
@@ -189,7 +200,7 @@ def main():
 
     items = "\n".join(
         f'    <li><a href="palworld_pal_{esc(p["id"])}.html"><img src="{esc(p["icon"])}" alt="" width="36" height="36" loading="lazy">'
-        f'<span>{esc(p["name"])}<small>No.{esc(p["id"])}</small></span></a></li>' for p in pals)
+        f'<span>{esc(p["name"])}<small>{no_label(p)}</small></span></a></li>' for p in pals)
     n = len(pals)
     out[LIST_NAME] = page(
         sh, title=f"パル一覧(全{n}体)| {SITE_NAME}",

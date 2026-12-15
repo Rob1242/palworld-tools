@@ -18,8 +18,10 @@ from js_data_writer import write_js_consts
 # 全面切り替えする。自前で配合アルゴリズムを再実装せず、計算済みの結果を
 # そのまま採用することで同種のロジックバグを再発させない。
 #
-# 固定レシピ(「unique」タグ表示用)の判定は、同じくゲームファイル直接抽出の
-# Awy64/palworld-atlas-data の uniquePairs(257件)と突き合わせて行う。
+# 固定レシピ(「unique」タグ表示用)の判定は、ゲームの専用サーバーから自分で取り出した
+# uniquePairs(Rob1242/palworld-data-extract。Awy64/palworld-atlas-data の道具で取り出したデータ)と
+# 突き合わせて行う。性別の指定が無い固定レシピは、palcalc の計算結果と食い違う時もこちらを正とする
+# (1.1 のビルド 27199143 では 8 組が食い違っていた。同点の時の選び方の違いなど、他の約1.4万組は今のまま)。
 #
 # JP名・アイコン・図鑑番号は、これまで通り自サイトの palworld_dex_data.json
 # (GameWithベースで実在確認済み、複数セッションかけて精査済み)を正とする。
@@ -29,13 +31,14 @@ from js_data_writer import write_js_consts
 
 PALCALC_DB_URL = "https://raw.githubusercontent.com/tylercamp/palcalc/master/PalCalc.Model/db.json"
 PALCALC_BREEDING_URL = "https://raw.githubusercontent.com/tylercamp/palcalc/master/PalCalc.Model/breeding.json"
-AWY64_BREEDING_URL = "https://raw.githubusercontent.com/Awy64/palworld-atlas-data/main/published/v1/builds/25247047/breeding.json"
+# 専用サーバーから取り出したデータ。ビルド番号は latest.json の物を使う
+EXTRACT_BASE_URL = "https://raw.githubusercontent.com/Rob1242/palworld-data-extract/main/published/v1"
 
 DEX_PATH = "palworld_dex_data.json"
 OUTPUT_PATH = "palworld_breeding_data.json"
 JS_OUTPUT_PATH = "game_data/breeding_data.js"
 
-# palworld_dex_data.json(287体+コラボ11体=298体)には載っていないが、
+# palworld_dex_data.json(287体+コラボ等12体=299体)には載っていないが、
 # paldb.cc/ja/<en_name> を直接確認してJP名を検証済みのパル(未実装・入手不可の
 # ゴーストデータ)。palcalc側にも存在しないため、配合対象からは自然に除外される。
 # 参考として名前だけは残す(他ページのEXTRA_JP_NAMESと同じ辞書)。
@@ -52,30 +55,23 @@ def fetch_json(url):
 
 
 def build_jp_index(dex):
-    idx = {}
+    """アイコン名の asset と英語名の2通りで引けるようにする。亜種は英語名がぶつかるので asset を先に見る"""
+    by_asset, by_en = {}, {}
     for p in dex:
+        if p.get("icon"):
+            by_asset[p["icon"].rsplit("/T_", 1)[1].removesuffix("_icon_normal.webp").lower()] = p
         if p.get("en_name"):
-            idx[p["en_name"].strip().lower()] = p
-    return idx
+            by_en[p["en_name"].strip().lower()] = p
+    return by_asset, by_en
 
 
-# palcalc側の英語名が、ゲーム更新(1.0.x)で変わった変種。自サイトの図鑑は旧表記のまま使うため別名で対応する
-# (2026-10-02: Snock Lux → Snock Terra。日本語名ドンツムは不変)
-EN_ALIASES = {"snock terra": "snock_lux"}
-
-
-def match_asset_to_jp(en_name, jp_idx):
-    key = EN_ALIASES.get(en_name.strip().lower(), en_name.strip().lower())
-    if key in jp_idx:
-        return jp_idx[key], "exact"
-    if " " in en_name:
-        variant_key = en_name.strip().lower().replace(" ", "_")
-        if variant_key in jp_idx:
-            return jp_idx[variant_key], "variant_fallback"
-    if "_" in en_name:
-        base = en_name.rsplit("_", 1)[0].strip().lower()
-        if base in jp_idx:
-            return jp_idx[base], "variant_fallback"
+def match_asset_to_jp(asset, en_name, jp_idx):
+    by_asset, by_en = jp_idx
+    if asset.lower() in by_asset:
+        return by_asset[asset.lower()], "exact"
+    # palcalc だけが別 asset にしている同名の別形態(Gumoss の花つき)は、英語名で同じ図鑑番号に寄せる
+    if en_name.strip().lower() in by_en:
+        return by_en[en_name.strip().lower()], "name_fallback"
     return None, "missing"
 
 
@@ -90,7 +86,7 @@ def build_pals(palcalc_pals, jp_idx):
     for p in palcalc_pals:
         asset = p["InternalName"]
         en_name = p["Name"]
-        jp, status = match_asset_to_jp(en_name, jp_idx)
+        jp, status = match_asset_to_jp(asset, en_name, jp_idx)
         if jp:
             matched += 1
             pals[asset] = {
@@ -116,7 +112,8 @@ def build_pals(palcalc_pals, jp_idx):
     return pals, matched, unmatched
 
 
-def build_forward_and_reverse(palcalc_breeding, awy64_unique_pairs, known_assets):
+def build_forward_and_reverse(palcalc_breeding, unique_breeding, known_assets):
+    unique_pairs = unique_breeding["uniquePairs"]
     # WILDCARD(性別無関係)の組み合わせのみを正式採用する。
     # 性別依存で結果が変わるペアは44,850組中1組(CatMage/FoxMage)のみと確認済みで、
     # 片方を無言で選ぶと捏造になるため、意図的に除外する。
@@ -135,15 +132,29 @@ def build_forward_and_reverse(palcalc_breeding, awy64_unique_pairs, known_assets
     skipped_unknown = 0
     for key, child in wildcard_forward.items():
         a, b = key.split("|")
+        # palcalc の最新版に KingWhale×KingWhale→DomeArmorDragon のような同種の例外が混じるので、ゲーム側の規則で戻す
+        if a == b and unique_breeding["sameSpeciesProducesSelf"]:
+            child = a
         if a not in known_assets or b not in known_assets or child not in known_assets:
             skipped_unknown += 1
             continue
         forward[key] = child
 
+    # 固定レシピ(性別の指定が無い物)は計算結果より優先する。性別つきの物は片方を選べないので使わない
     unique_pair_keys = set()
-    for uc in awy64_unique_pairs:
-        k = pair_key(uc["parentAId"], uc["parentBId"])
-        if forward.get(k) == uc["childId"]:
+    overridden = []
+    for uc in unique_pairs:
+        if "parentAGender" in uc or "parentBGender" in uc:
+            continue
+        a, b, child = uc["parentAId"], uc["parentBId"], uc["childId"]
+        if a not in known_assets or b not in known_assets or child not in known_assets:
+            continue
+        k = pair_key(a, b)
+        # 同じパル同士は sameSpeciesProducesSelf の通り自分が生まれる(表の KingWhale×KingWhale 等は使わない)
+        if forward.get(k) != child and a != b:
+            overridden.append((k, forward.get(k), child))
+            forward[k] = child
+        if forward.get(k) == child:
             unique_pair_keys.add(k)
 
     reverse = {}
@@ -153,7 +164,7 @@ def build_forward_and_reverse(palcalc_breeding, awy64_unique_pairs, known_assets
         reverse.setdefault(child, {"unique": [], "formula": []})
         reverse[child][bucket].append([a, b])
 
-    return forward, reverse, len(gendered_only_pairs), skipped_unknown
+    return forward, reverse, len(gendered_only_pairs), skipped_unknown, overridden
 
 
 def main():
@@ -161,8 +172,9 @@ def main():
     palcalc_db = fetch_json(PALCALC_DB_URL)
     print("palcalc breeding.json 取得中...")
     palcalc_breeding = fetch_json(PALCALC_BREEDING_URL)
-    print("Awy64 breeding.json(固定レシピ判定用)取得中...")
-    awy64_breeding = fetch_json(AWY64_BREEDING_URL)
+    build = fetch_json(f"{EXTRACT_BASE_URL}/latest.json")["steamBuildId"]
+    print(f"固定レシピ(ビルド {build})取得中...")
+    unique_breeding = fetch_json(f"{EXTRACT_BASE_URL}/builds/{build}/breeding.json")
 
     dex = json.load(open(DEX_PATH, encoding="utf-8"))
     jp_idx = build_jp_index(dex)
@@ -170,8 +182,8 @@ def main():
     pals, matched, unmatched = build_pals(palcalc_db["Pals"], jp_idx)
     known_assets = {a for a, info in pals.items() if info["dex_id"] is not None}
 
-    forward, reverse, gendered_skipped, skipped_unknown = build_forward_and_reverse(
-        palcalc_breeding, awy64_breeding["uniquePairs"], known_assets
+    forward, reverse, gendered_skipped, skipped_unknown, overridden = build_forward_and_reverse(
+        palcalc_breeding, unique_breeding, known_assets
     )
 
     out = {"pals": pals, "forwardPairs": forward, "reverseParents": reverse}
@@ -184,6 +196,7 @@ def main():
     print(f"reverseParents件数(配合ルートが判明している子の数): {len(reverse)}")
     print(f"性別依存のため除外したペア数: {gendered_skipped}")
     print(f"未収録パル絡みで除外したペア数: {skipped_unknown}")
+    print(f"固定レシピで計算結果を上書きしたペア数: {len(overridden)} {overridden}")
     print(f"{OUTPUT_PATH} written")
 
     write_js_consts(JS_OUTPUT_PATH, [("BREEDING_DATA", out)])

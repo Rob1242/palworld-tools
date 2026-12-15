@@ -4,10 +4,11 @@ import urllib.request
 from js_data_writer import write_js_consts
 
 # ===== パルワールド スポーンマップ用データ生成 =====
-# データ元: https://github.com/Awy64/palworld-atlas-data (MITライセンス)
-# Palworld専用サーバーパッケージ自体が持つ生成テーブル(DT_PalWildSpawner /
-# DT_PalSpawnerPlacement / DT_BossSpawnerLoactionData)から直接抽出された、
-# 野生パルの出現座標データ。6時間ごとに自動更新される。
+# データ元: https://github.com/Rob1242/palworld-data-extract
+# Awy64/palworld-atlas-data (MITライセンス)の道具で、Palworld専用サーバーから自分で取り出したデータ。
+# 専用サーバーパッケージ自体が持つ生成テーブル(DT_PalWildSpawner /
+# DT_PalSpawnerPlacement / DT_BossSpawnerLoactionData)から直接抽出した、
+# 野生パルの出現座標データ。ゲームが更新されたら取り出し直して公開する(自動更新ではない)。
 #
 # 座標変換式は https://github.com/ARXII-13/Palworld-Interactive-Map (Apache-2.0ライセンス。
 # palworld-atlas-dataとライセンスが異なるので混同しないこと)
@@ -16,8 +17,8 @@ from js_data_writer import write_js_consts
 # 一致することを確認済み。マップ画像はT_WorldMap_85.webp(8192x8192、
 # 同リポジトリからそのまま取得・リサイズ)を使用。
 
-MANIFEST_URL = "https://awy64.github.io/palworld-atlas-data/v1/latest.json"
-SPAWN_URL_TEMPLATE = "https://awy64.github.io/palworld-atlas-data/v1/builds/{build}/maps/palpagos/spawns.json"
+MANIFEST_URL = "https://raw.githubusercontent.com/Rob1242/palworld-data-extract/main/published/v1/latest.json"
+SPAWN_URL_TEMPLATE = "https://raw.githubusercontent.com/Rob1242/palworld-data-extract/main/published/v1/builds/{build}/maps/palpagos/spawns.json"
 
 BREEDING_PATH = "palworld_breeding_data.json"
 JSON_OUTPUT_PATH = "palworld_spawn_data.json"
