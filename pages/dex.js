@@ -265,17 +265,28 @@ async function openDetail(id){
     </div>
   </div>` : "";
 
-  const dropsHtml = (extra && extra.drops && extra.drops.length) ? `<div class="section">
-    <h2>ドロップアイテム</h2>
-    <div class="drop-list">
-      ${extra.drops.map(d => `<div class="drop-item">
+  // ドロップは tier ごとに小見出しでまとめる(データは normal → Lv.N → 世界樹 → ボス の順で入っている)。
+  // tier は空白や日本語を含むので class には使わず、「ボスを含むか」「世界樹か」だけで色を分ける
+  const dropRow = d => `<div class="drop-item">
         ${(typeof ITEM_ICONS !== "undefined" ? ITEM_ICONS : {})[d.item] ? `<img class="drop-icon" src="${(typeof ITEM_ICONS !== "undefined" ? ITEM_ICONS : {})[d.item]}" alt="">` : ""}
-        ${d.tier && d.tier !== "normal" ? `<span class="drop-tier ${d.tier}">${d.tier}</span>` : ""}
         <span class="drop-name">${d.item}</span>
         <span class="drop-qty">×${d.qty}</span>
         <span class="drop-rate">${d.rate}</span>
-      </div>`).join("")}
-    </div>
+      </div>`;
+  const dropGroups = [];
+  ((extra && extra.drops) || []).forEach(d => {
+    const tier = d.tier || "normal";
+    let g = dropGroups.find(x => x.tier === tier);
+    if(!g){ g = { tier, rows: [] }; dropGroups.push(g); }
+    g.rows.push(d);
+  });
+  const dropTierClass = t => t.includes("ボス") ? "boss" : t.includes("世界樹") ? "lv70" : "";
+  const dropsHtml = dropGroups.length ? `<div class="section">
+    <h2>ドロップアイテム</h2>
+    ${dropGroups.length === 1 && dropGroups[0].tier === "normal"
+      ? `<div class="drop-list">${dropGroups[0].rows.map(dropRow).join("")}</div>`
+      : dropGroups.map(g => `<div class="drop-group-head"><span class="drop-tier ${dropTierClass(g.tier)}">${g.tier === "normal" ? "通常" : g.tier}</span></div>
+    <div class="drop-list">${g.rows.map(dropRow).join("")}</div>`).join("")}
   </div>` : "";
 
   const obtain = extra && extra.obtain;

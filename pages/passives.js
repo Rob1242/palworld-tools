@@ -1,5 +1,5 @@
 const state = { query: "", rank: "すべて" };
-const RANK_CHIPS = ["すべて", "5", "4", "3", "2", "1", "マイナス"];
+const RANK_CHIPS = ["すべて", "6", "5", "4", "3", "2", "1", "マイナス"];
 
 function renderChips(){
   document.getElementById("rankChips").innerHTML = RANK_CHIPS.map(r =>

@@ -260,7 +260,7 @@
     "name": "ベビーシッター",
     "asset": "MutationPal_Babysitter",
     "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_04.webp",
-    "rank": 4,
+    "rank": 6,
     "effects": [
       {
         "type": "PalEggHatchingSpeed",
@@ -421,7 +421,7 @@
     "name": "空渡り",
     "asset": "RideJumpCount_Increase2",
     "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_04.webp",
-    "rank": 4,
+    "rank": 6,
     "effects": [
       {
         "type": "RideJumpCount_Increase",
@@ -457,7 +457,7 @@
     "name": "重装甲",
     "asset": "MutationPal_ExplosionResist",
     "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_04.webp",
-    "rank": 4,
+    "rank": 6,
     "effects": [
       {
         "type": "ExplosionResist",
@@ -598,7 +598,7 @@
     "name": "特異体質",
     "asset": "MutationPal_Mutant",
     "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_04.webp",
-    "rank": 4,
+    "rank": 6,
     "effects": [
       {
         "type": "AutoHPRegeneRate",
@@ -649,7 +649,7 @@
     "name": "不死身",
     "asset": "MutationPal_Immortal",
     "icon": "/icons/passives/T_icon_skillstatus_rank_arrow_04.webp",
-    "rank": 4,
+    "rank": 6,
     "effects": [
       {
         "type": "LifeSteal",
