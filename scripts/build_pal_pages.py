@@ -210,7 +210,7 @@ def main():
     out[LIST_NAME] = page(
         sh, title=f"パルワールド パル一覧 全{n}体 | {SITE_NAME}",
         desc=f"パルワールドの全{n}体のパルを図鑑No.順に一覧表示。パルごとの作業適性・パートナースキル・ステータスのページへ移動できます。",
-        path=LIST_NAME, og_image=f"{SITE_URL}/game_data/art/hero_sphere_2.webp",
+        path=LIST_NAME, og_image=f"{SITE_URL}/game_data/art/share_card.png",
         body=f"""  <p class="crumbs"><a href="palworld_home.html">ホーム</a> › <a href="palworld_dex.html">パル図鑑</a> › 全パル一覧</p>
   <div class="section"><h2>パル一覧(全{n}体)</h2>
   <h1 class="dname" style="font-size:22px;margin-bottom:12px;">パル一覧 全{n}体</h1>

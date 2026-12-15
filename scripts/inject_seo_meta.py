@@ -4,7 +4,7 @@ import re
 # 検索結果のスニペットと、Discord/X共有時のリンクプレビューの両方に使われるため、
 # 実際の検索キーワード(パルワールド 鉱石、パルワールド 配合 等)を自然に含めた文にする。
 SITE_URL = "https://palworkbench.com"
-OG_IMAGE = f"{SITE_URL}/game_data/art/hero_sphere_2.webp"
+OG_IMAGE = f"{SITE_URL}/game_data/art/share_card.png"
 
 DESCRIPTIONS = {
     "palworld_home.html": "パルワールド(Palworld)の非公式攻略ツールまとめ。パル図鑑・配合検索・拠点プランナー・戦闘最適化・アイテム図鑑など全26種のツールを無料で使えます。",
