@@ -129,46 +129,8 @@ function skillDisplayName(asset){
 }
 function passiveByName(name){ return PASSIVES_DATA.find(p => p.name === name); }
 
-// 共有ボックスと個人バックアップの中身はFirestore上にあり、合言葉さえ知っていれば
-// 誰でも書き換えられる。ゲーム本来はパッシブ4個・技3個までなので、それを大きく超える
-// 配列や極端に長い文字列が入っていたら、受け取った時点で切り詰める。
-// (5万個のパッシブを持つ個体を置かれると、それを開いた人の画面が10秒以上固まることを
-//  2026-08の検証で確認したため。表示側ではなく取り込み口で止める)
-const MAX_PASSIVES = 4;
-const MAX_ACTIVE_SKILLS = 3;
-const MAX_NICKNAME_LEN = 100;
-function sanitizeUntrustedInstance(inst){
-  if(!inst || typeof inst !== "object") return null;
-  const arr = (v, n) => Array.isArray(v) ? v.slice(0, n).map(x => String(x).slice(0, 100)) : [];
-  // 数値のはずのフィールドは必ず数値にする。個体値などは normalizeIvs() が
-  // 「ivs.hp || 0」で通すだけなので、文字列が入っているとそのまま描画に流れてしまう
-  // (2026-08の検証でIV4項目すべてでタグが生成されることを確認済み)。
-  const num = (v, min, max) => {
-    const n = Number(v);
-    return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.trunc(n))) : 0;
-  };
-  const ivs = inst.ivs && typeof inst.ivs === "object" ? inst.ivs : {};
-  return {
-    ...inst,
-    uid: String(inst.uid || "").slice(0, 100),
-    nickname: typeof inst.nickname === "string" ? inst.nickname.slice(0, MAX_NICKNAME_LEN) : "",
-    passives: arr(inst.passives, MAX_PASSIVES),
-    activeSkills: arr(inst.activeSkills, MAX_ACTIVE_SKILLS),
-    ivs: {
-      hp: num(ivs.hp, 0, 100), melee: num(ivs.melee, 0, 100),
-      shot: num(ivs.shot, 0, 100), defense: num(ivs.defense, 0, 100),
-      // 旧スキーマ(attack)も数値化して残す。normalizeIvs()が参照するため。
-      ...(ivs.attack !== undefined ? { attack: num(ivs.attack, 0, 100) } : {}),
-    },
-    level: inst.level == null ? null : num(inst.level, 0, 9999),
-    rank: inst.rank == null ? null : num(inst.rank, 0, 99),
-    isAlpha: !!inst.isAlpha,
-    sex: ["male","female","unknown"].includes(inst.sex) ? inst.sex : "unknown",
-  };
-}
-function sanitizeUntrustedInstances(list){
-  return (Array.isArray(list) ? list : []).map(sanitizeUntrustedInstance).filter(Boolean);
-}
+// 共有・バックアップから受け取る個体の検査(sanitizeUntrustedInstance(s))は shared/box-share.js。
+// 戦闘最適化(palworld_combat.html)の共有パルボックスも同じ物を使う。
 
 // 個体値の正規化: 旧仕様({hp,attack,defense}、0-30目安)と新仕様({hp,melee,shot,defense}、
 // 実セーブデータ確認済みの0-100)の両方を受け取れるようにする(2026-08、旧データ移行対応)。
@@ -347,6 +309,10 @@ function buildDetailInnerHtml(inst, p){
         <span class="iv-chip">遠隔 <b>${ivs0.shot}</b></span>
         <span class="iv-chip">防御 <b>${ivs0.defense}</b></span>
       </div>`;
+  const souls0 = sanitizeSouls(inst.souls);
+  const soulHtml = inst.legacy ? "" : souls0
+    ? `<div class="iv-summary">${[["hp","HP"],["attack","攻撃"],["defense","防御"],["craftSpeed","作業速度"]].map(([k, n]) => `<span class="iv-chip">ソウル${n} <b>+${souls0[k] * 3}%</b>(${souls0[k]}段階)</span>`).join("")}</div>`
+    : `<div class="iv-summary"><span class="iv-chip">ソウル強化 <b>未登録</b></span></div>`;
   const skillsHtml = inst.activeSkills.length
     ? inst.activeSkills.map(a => `<span class="role-pill">${ico("sword")} ${skillDisplayName(a)}</span>`).join("")
     : '<span style="color:var(--parchment-dim);font-size:12px;">未登録</span>';
@@ -375,6 +341,7 @@ function buildDetailInnerHtml(inst, p){
       <div class="dname-en">${inst.nickname ? p.name + ' ・ ' : ''}${p.en_name || ""}</div>
       <div class="badge-row">${(p.types||[]).map(typeBadge).join("")}${timeBadge}${sexBadge(inst.sex)}${inst.isAlpha ? alphaBadge() : ""}${inst.level ? `<span class="badge">Lv.${escapeHtml(String(inst.level))}</span>` : ""}${inst.rank ? `<span class="badge">★${Math.max(0, inst.rank - 1)}</span>` : ""}</div>
       ${ivHtml}
+      ${soulHtml}
     </div>
     <div class="section">
       <h2>覚えている技</h2>
@@ -1589,7 +1556,9 @@ document.getElementById("quickRouteClose").addEventListener("click", () => docum
 document.getElementById("quickRouteOverlay").addEventListener("click", e => { if(e.target.id === "quickRouteOverlay") document.getElementById("quickRouteOverlay").classList.remove("open"); });
 
 // ---- パル登録フォーム(捕まえた個体を1体ずつボックスへ追加/編集) ----
-const pformState = { editUid: null, asset: null, skills: [], passives: [], sex: "unknown", target: "local" };
+const pformState = { editUid: null, asset: null, skills: [], passives: [], sex: "unknown", target: "local", soulTouched: false };
+// ソウル強化の4つの入力(キー → 入力欄のid接尾辞)
+const SOUL_FIELDS = { hp: 'Hp', attack: 'Attack', defense: 'Defense', craftSpeed: 'Craft' };
 
 function pickSpeciesForPform(asset){
   pformState.asset = asset;
@@ -1611,6 +1580,7 @@ function pickSpeciesForPform(asset){
   document.getElementById('pformSexSection').style.display = 'block';
   document.getElementById('pformAlphaSection').style.display = 'block';
   document.getElementById('pformIvSection').style.display = 'block';
+  document.getElementById('pformSoulSection').style.display = 'block';
   document.getElementById('pformSkillSection').style.display = 'block';
   document.getElementById('pformPassiveSection').style.display = 'block';
   document.getElementById('pformSaveBtn').disabled = false;
@@ -1753,6 +1723,7 @@ function openPform(editUid, target){
   document.getElementById('pformSexSection').style.display = 'none';
   document.getElementById('pformAlphaSection').style.display = 'none';
   document.getElementById('pformIvSection').style.display = 'none';
+  document.getElementById('pformSoulSection').style.display = 'none';
   document.getElementById('pformSkillSection').style.display = 'none';
   document.getElementById('pformPassiveSection').style.display = 'none';
   document.getElementById('pformNickname').value = '';
@@ -1762,6 +1733,8 @@ function openPform(editUid, target){
     document.getElementById(id).value = 0;
     document.getElementById(id+'Val').textContent = '0';
   });
+  pformState.soulTouched = false;
+  setPformSouls(null);
   document.getElementById('pformSaveBtn').disabled = true;
   document.getElementById('pformSaveBtn').textContent = '種族を選んでください';
 
@@ -1779,6 +1752,9 @@ function openPform(editUid, target){
         document.getElementById(id).value = ivs0[k];
         document.getElementById(id+'Val').textContent = ivs0[k];
       });
+      const souls0 = sanitizeSouls(inst.souls);
+      setPformSouls(souls0);
+      pformState.soulTouched = !!souls0; // 登録済みの個体は、そのまま保存しても値を残す
       pformState.skills = inst.activeSkills.slice();
       pformState.passives = inst.passives.slice();
       renderSkillPickList('');
@@ -1796,6 +1772,22 @@ function closePform(){
 ['Hp','Melee','Shot','Defense'].forEach(suffix => {
   document.getElementById('iv'+suffix).addEventListener('input', function(){
     document.getElementById('iv'+suffix+'Val').textContent = this.value;
+  });
+});
+
+// ソウル強化の入力欄 ↔ {hp,attack,defense,craftSpeed}。null なら全部0で表示する(保存時に未登録のままにするかは soulTouched で決める)
+function soulValText(n){ return `${n}段階 +${n * 3}%`; }
+function setPformSouls(souls){
+  Object.entries(SOUL_FIELDS).forEach(([k, suffix]) => {
+    const n = souls ? souls[k] : 0;
+    document.getElementById('soul'+suffix).value = n;
+    document.getElementById('soul'+suffix+'Val').textContent = soulValText(n);
+  });
+}
+Object.values(SOUL_FIELDS).forEach(suffix => {
+  document.getElementById('soul'+suffix).addEventListener('input', function(){
+    pformState.soulTouched = true;
+    document.getElementById('soul'+suffix+'Val').textContent = soulValText(Number(this.value));
   });
 });
 
@@ -1820,6 +1812,14 @@ document.getElementById('pformSaveBtn').addEventListener('click', () => {
     isAlpha: document.getElementById('pformIsAlpha').checked,
     createdAt: Date.now(),
   };
+  // フォームに欄の無い項目は、編集前の個体から引き継ぐ(消えるとレベル不明になり、セーブ再読み込みで二重登録になる)
+  const prev = pformState.editUid && (pformState.target === "shared" ? sharedBoxState.instances : getInstances()).find(x => x.uid === pformState.editUid);
+  if(prev) ["level", "rank", "sourceInstanceId"].forEach(k => { if(prev[k] != null) inst[k] = prev[k]; });
+  if(pformState.soulTouched){
+    inst.souls = {};
+    Object.entries(SOUL_FIELDS).forEach(([k, suffix]) => { inst.souls[k] = parseInt(document.getElementById('soul'+suffix).value) || 0; });
+    inst.souls = sanitizeSouls(inst.souls);
+  }
 
   if(pformState.target === "shared"){
     saveInstanceToSharedRoom(inst);
@@ -1899,8 +1899,6 @@ function roomPalsRef(code){
   return db.collection("palboxRooms").doc(code).collection("pals");
 }
 
-const SHARED_ROOM_CODE_KEY = "palworldSharedRoomCode";
-
 function enterSharedRoom(code){
   if(!firebaseReady()){
     setShareStatus("Firebaseが未設定のため、共有機能はまだ準備中です。", "err");
@@ -1958,12 +1956,6 @@ function createSharedRoom(){
   }
   enterSharedRoom(generateRoomCode());
 }
-
-// 合言葉はgenerateRoomCode()と同じ文字種6桁のみを許可する。Firestoreの.doc()は
-// "/"区切りを含む文字列を複数階層のパスとして解釈してしまうため、入力をここで
-// 厳密な形式にそろえておくことで、意図しないコレクション/ドキュメントへの
-// アクセスパスが組み立てられる余地を無くす。
-const ROOM_CODE_RE = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/;
 
 function joinSharedRoom(){
   const code = document.getElementById("shareJoinInput").value.trim().toUpperCase();
@@ -2182,6 +2174,7 @@ function buildInstFromParsedPal(p, idx){
     isAlpha: !!p.isAlpha,
     level: p.level || null,
     rank: p.rank || null,
+    souls: sanitizeSouls(p.souls) || null, // セーブには項目が無ければ0と確定している(0〜20)
     // ゲーム内部の個体固有ID。同じ個体を再インポートした時に「新規追加」ではなく
     // 「既存を上書き更新」と判定するための安定キー(2026-08、重複防止対応)。
     // 手入力で登録した個体にはこの値が無い(=常に新規追加として扱われる)。

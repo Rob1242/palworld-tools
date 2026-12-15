@@ -5,7 +5,9 @@
 // 計算の前提(画面の注記と同じ):
 //  - 技は3秒ごとに1回、待ち時間が明けた中で一番痛い物を撃つ。当たらない・避けられる分は入れていない
 //  - 攻撃%は全部足し算(パッシブ + 属性の攻撃強化 + 吸血 + 弾丸スタック)
-//  - 支援の効果は火力役にだけ効く(他の手持ちの火力は数えない)
+//  - 支援の効果は火力役にだけ効く(他の手持ちの火力は数えない)。拠点パルには効かない
+//    (説明文は「手持ちにいる間、プレイヤーとパルが…」。出しているパルには効くが、拠点パルに届くかは未確認なので入れない)
+//  - ソウル強化は個体ごとの攻撃の段階(0〜20、1段階+3%)。未登録(soul=null)は0%
 
 const TOWER_INTERVAL = 3;      // 秒。1回撃つ間隔
 const TOWER_LIMIT = 600;       // 秒。塔の制限時間(BossInfoMap の BattleTimeLimit 全部600)
@@ -16,6 +18,7 @@ const TOWER_SCREEN_TOP = 40;
 const TOWER_MOVE_POOL = 9;
 const TOWER_RESULTS = 5;
 const TOWER_SLOTS = 4;         // 火力役のほかに連れていく手持ちの数
+const TOWER_SOUL_PCT = 3;      // ソウル強化は1段階あたりの攻撃%
 
 let _towerPalByDex = null, _towerSkillByAsset = null;
 function towerPal(dexId){
@@ -28,9 +31,9 @@ function towerPal(dexId){
 }
 
 // 手持ち(localStorage "palworldBoxInstances" の中身)を計算用の個体に直す。壊れた物・レベル不明は除く。
-// 戻り値 {cands, unknownLevel, unknownPal, total}
+// 戻り値 {cands, unknownLevel, unknownPal, noSouls(ソウル強化が未登録の数), total}
 function towerParseBox(list){
-  const out = { cands: [], unknownLevel: 0, unknownPal: 0, total: 0 };
+  const out = { cands: [], unknownLevel: 0, unknownPal: 0, noSouls: 0, total: 0 };
   if(!Array.isArray(list)) return out;
   list.forEach((inst, i) => {
     if(!inst || typeof inst !== "object") return;
@@ -41,11 +44,15 @@ function towerParseBox(list){
     if(inst.level == null || !Number.isFinite(lv) || lv < 1){ out.unknownLevel++; return; }
     const rank = Number(inst.rank);
     const iv = Number(inst.ivs && inst.ivs.shot);
+    // ソウル攻撃の段階。数値でなければ未登録(null)、範囲外は0〜20に丸める
+    const sa = inst.souls && typeof inst.souls === "object" ? inst.souls.attack : null;
+    const soul = typeof sa === "number" && Number.isFinite(sa) ? Math.min(20, Math.max(0, Math.round(sa))) : null;
+    if(soul === null) out.noSouls++;
     const names = Array.isArray(inst.passives) ? inst.passives.filter(n => typeof n === "string").slice(0, 4) : [];
     out.cands.push({
       uid: String(inst.uid != null ? inst.uid : "i" + i), dexId: pal.dex_id, lv,
       star: Number.isFinite(rank) && rank >= 1 ? Math.min(4, Math.floor(rank) - 1) : 0, // セーブの rank は1〜5(palbox の ★ 表示と同じ)
-      iv: Number.isFinite(iv) ? Math.min(100, Math.max(0, iv)) : 0,
+      iv: Number.isFinite(iv) ? Math.min(100, Math.max(0, iv)) : 0, soul,
       passives: names.filter(n => COMBAT_PASSIVES_DATA.some(p => p.name === n)),
       activeSkills: Array.isArray(inst.activeSkills) ? inst.activeSkills.filter(a => typeof a === "string").slice(0, 3) : [],
       nickname: typeof inst.nickname === "string" ? inst.nickname.slice(0, 100) : "",
@@ -54,12 +61,18 @@ function towerParseBox(list){
   return out;
 }
 
-// 最大育成の例: 全種 Lv80・★4・個体値100・おすすめパッシブ。ランキング対象外の図鑑IDは除く
-function towerExampleCands(){
-  return COMBAT_PAL_DATA.filter(p => !RANKING_EXCLUDE_DEX_IDS.has(p.dex_id)).map(p => ({
-    uid: "ex" + p.dex_id, dexId: p.dex_id, lv: 80, star: 4, iv: 100,
-    passives: pickBestPresetForTypes(p.types_en), activeSkills: [], nickname: "",
-  }));
+// 最大育成の例: 全種 Lv80・★4・個体値100・ソウル攻撃20段階(+60%)・おすすめパッシブ。ランキング対象外の図鑑IDは除く
+// copies > 1 なら同じ種族を何体でも置ける(レイドの拠点パル用。uid は別々)
+function towerExampleCands(copies = 1){
+  const out = [];
+  COMBAT_PAL_DATA.filter(p => !RANKING_EXCLUDE_DEX_IDS.has(p.dex_id)).forEach(p => {
+    const passives = pickBestPresetForTypes(p.types_en);
+    for(let c = 0; c < copies; c++) out.push({
+      uid: "ex" + p.dex_id + (c ? "_" + c : ""), dexId: p.dex_id, lv: 80, star: 4, iv: 100, soul: 20,
+      passives, activeSkills: [], nickname: "",
+    });
+  });
+  return out;
 }
 
 function towerTypeMult(element, bossTypesEn){
@@ -68,7 +81,7 @@ function towerTypeMult(element, bossTypesEn){
 }
 
 // 個体の攻撃ステータス・パッシブ・使える技をまとめる
-function towerPrep(cand, soulPct){
+function towerPrep(cand){
   const pal = towerPal(cand.dexId);
   const chosen = cand.passives.map(n => COMBAT_PASSIVES_DATA.find(p => p.name === n)).filter(Boolean);
   const sum = type => chosen.reduce((s, ps) => s + passiveEffectValue(ps, type), 0);
@@ -85,7 +98,7 @@ function towerPrep(cand, soulPct){
   const ult = TOWER_TEAM_DATA.ultimates[pal.dex_id];
   return {
     cand, pal, lv: cand.lv,
-    atk: computeStat(pal.stats.shot_attack, 100, 0.075, cand.lv, cand.iv, cand.star * 5, soulPct),
+    atk: computeStat(pal.stats.shot_attack, 100, 0.075, cand.lv, cand.iv, cand.star * 5, (cand.soul || 0) * TOWER_SOUL_PCT),
     generic: sum("ShotAttack"), ctPct: sum("ActiveSkillCoolTime_Decrease"),
     boost: el => sum("ElementBoost_" + el),
     moves, ult: ult ? { ...ult, power: ult.power * ult.mult[cand.star] } : null,
@@ -164,6 +177,15 @@ function towerBestTriple(units, f, hp, ticks, mul, extra){
   for(let a = 0; a < n; a++) for(let b = a + 1; b < n; b++) for(let c = b + 1; c < n; c++) tryTriple([a, b, c]);
   return best;
 }
+// 選んだ組で撃った時の tick ごとのダメージ(割合の計算用)
+function towerMainRec(units, idx, f, ticks, mul){
+  let c = 0;
+  idx.forEach(i => { _tsDm[c] = units.moves[i].dmg; _tsCd[c] = units.moves[i].cd; c++; });
+  if(units.ult){ _tsDm[c] = units.ult.dmg; _tsCd[c] = units.ult.cd; c++; }
+  const r = new Float64Array(ticks);
+  towerSim(_tsDm, _tsCd, c, f, Infinity, ticks, mul, null, r);
+  return r;
+}
 // 大きいほど良い。削り切れたら早い方、届かなければ削れた割合
 function towerScore(r){ return r.killed ? 2 - r.t / TOWER_LIMIT : r.frac; }
 
@@ -188,15 +210,21 @@ function towerSupportText(s){
 }
 
 // 手持ち → 上位5件。target = {types_en, def, hp, name...}。
-// opt = {soulPct, players(与ダメージの倍率), baseCount(拠点パルの数。レイドだけ), limit}
+// opt = {players(与ダメージの倍率), baseCount(拠点パルの数。レイドだけ), limit}。ソウル強化は個体(cand.soul)ごと
 function towerSearch(cands, target, opt){
-  const soulPct = opt.soulPct || 0, mul = opt.players || 1, baseCount = opt.baseCount || 0;
+  const mul = opt.players || 1, baseCount = opt.baseCount || 0;
   const ticks = Math.floor((opt.limit || TOWER_LIMIT) / TOWER_INTERVAL);
-  const preps = cands.map(c => towerPrep(c, soulPct)).filter(p => p.moves.length);
+  const preps = cands.map(c => towerPrep(c)).filter(p => p.moves.length);
 
   // 1. 支援なしの総ダメージで並べる
-  const screened = preps.map(p => { const s = towerScreen(p, target, ticks); return { p, total: s.res.total, triple: s.triple }; })
-    .sort((a, b) => b.total - a.total);
+  // 同じ育ち(種族・Lv・★・個体値・ソウル・パッシブ・技)の個体は同じ結果なので、1回だけ計算する(「最大育成の例」の拠点パルは同じ個体を何十体も置くため)
+  const memo = new Map();
+  const screened = preps.map(p => {
+    const c = p.cand, key = JSON.stringify([c.dexId, c.lv, c.star, c.iv, c.soul, c.passives, c.activeSkills]);
+    let s = memo.get(key);
+    if(!s){ s = towerScreen(p, target, ticks); memo.set(key, s); }
+    return { p, total: s.res.total, triple: s.triple };
+  }).sort((a, b) => b.total - a.total);
 
   // 2. 支援を出せる個体(種族ごとに★最大の1体)
   const supportBest = new Map();
@@ -207,10 +235,23 @@ function towerSearch(cands, target, opt){
     if(!cur || c.star > cur.star) supportBest.set(c.dexId, c);
   });
 
-  // 拠点パル(レイド): 支援なしの火力順。同じ種族の複数体も可。火力役・支援に使った個体は除く
+  // 拠点パル(レイド): 支援なし・パートナースキルなしの火力順(拠点のパルはパートナースキルを撃てない)。
+  // 同じ種族の複数体も可。火力役・支援に使った個体は除く
+  const baseMemo = new Map();
+  const baseScreened = baseCount ? preps.map(p => {
+    const c = p.cand, key = JSON.stringify([c.dexId, c.lv, c.star, c.iv, c.soul, c.passives, c.activeSkills]);
+    let s = baseMemo.get(key);
+    if(!s){
+      const u = towerUnits(p, target, towerEffects([]));
+      // hp は有限の大きな値(Infinity だと割合が全部0になり、技の組を比べられない)
+      s = towerBestTriple({ moves: u.moves, ult: null }, towerFactors(p, towerEffects([]), ticks), 1e15, ticks, 1, null);
+      baseMemo.set(key, s);
+    }
+    return { p, total: s.res.total, triple: s.triple };
+  }).sort((a, b) => b.total - a.total) : [];
   const baseOf = used => {
     const rec = [], pals = [];
-    for(const s of screened){
+    for(const s of baseScreened){
       if(pals.length >= baseCount) break;
       if(used.has(s.p.cand.uid)) continue;
       const units = towerUnits(s.p, target, towerEffects([]));
@@ -218,7 +259,7 @@ function towerSearch(cands, target, opt){
       const r = new Float64Array(ticks);
       mv.forEach((m, i) => { _tsDm[i] = m.dmg; _tsCd[i] = m.cd; });
       towerSim(_tsDm, _tsCd, mv.length, towerFactors(s.p, towerEffects([]), ticks), Infinity, ticks, 1, null, r);
-      pals.push({ cand: s.p.cand, pal: s.p.pal }); rec.push(r);
+      pals.push({ cand: s.p.cand, pal: s.p.pal, moves: mv.map(m => m.m), rec: r }); rec.push(r);
     }
     const extra = new Float64Array(ticks);
     rec.forEach(r => { for(let k = 0; k < ticks; k++) extra[k] += r[k]; });
@@ -265,13 +306,21 @@ function towerSearch(cands, target, opt){
     const base = baseCount ? baseOf(used) : baseMain;
     const eff = towerEffects(free.concat(best.sub));
     const units = towerUnits(prep, target, eff);
-    const fin = towerBestTriple(units, towerFactors(prep, eff, ticks), target.hp, ticks, mul, base.extra);
+    const f = towerFactors(prep, eff, ticks);
+    const fin = towerBestTriple(units, f, target.hp, ticks, mul, base.extra);
+    // 全体のダメージに占める割合: 倒すまで(届かなければ制限時間まで)の、手持ちと拠点パルそれぞれの合計
+    const kt = fin.res.killed ? Math.round(fin.res.t / TOWER_INTERVAL) : ticks;
+    const sumTo = r => { let t = 0; for(let k = 0; k < kt; k++) t += r[k]; return t; };
+    const mainRec = towerMainRec(units, fin.triple, f, ticks, mul);
+    const shares = [sumTo(mainRec), ...base.pals.map(b => sumTo(b.rec))];
+    const grand = shares.reduce((a, b) => a + b, 0) || 1;
     results.push({
       cand: prep.cand, pal: prep.pal, res: fin.res, score: towerScore(fin.res),
       moves: fin.triple.map(i => units.moves[i].m), ult: units.ult ? units.ult.m : null,
       slots: best.sub.map(k => ({ cand: k.cand, pal: towerPal(k.cand.dexId), kind: k.kind, element: k.element, value: k.value })),
       own: free.map(k => ({ kind: k.kind, element: k.element, value: k.value })),
-      base: base.pals,
+      mainShare: shares[0] / grand,
+      base: base.pals.map((b, i) => ({ cand: b.cand, pal: b.pal, moves: b.moves, share: shares[i + 1] / grand })),
     });
   });
 

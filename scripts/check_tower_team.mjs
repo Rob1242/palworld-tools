@@ -25,16 +25,21 @@ console.log(`1. 式 OK(${rows.length}行 + computeStat 2件)`);
 const cands = E.towerExampleCands();
 const run = (b, diff, opt, form = 0) => {
   const d = b.diffs[diff], f = d.forms[form], mult = b.kind === "tower" ? E.TOWER_TEAM_DATA.hpMult[opt.players || 1] : 1;
-  return E.towerSearch(opt.cands || cands, { types_en: f.types_en, def: f.def, hp: Math.round(d.hp * mult) }, { soulPct: 60, players: 1, ...opt });
+  return E.towerSearch(opt.cands || cands, { types_en: f.types_en, def: f.def, hp: Math.round(d.hp * mult) }, { players: 1, ...opt });
 };
 const towers = E.TOWER_TEAM_DATA.bosses.filter(b => b.kind === "tower");
-console.log("2. 最大育成の例・ハード(魂60%・ソロ)");
+console.log("2. 最大育成の例・ハード(ソウル攻撃+60%・ソロ)");
+const towerSecs = [];
 for (const b of towers) {
   const r = run(b, "hard", {})[0];
   const s = r.res.killed ? `${Math.round(r.res.t)}秒` : `600秒で${Math.round(r.res.frac * 100)}%`;
   const ok = r.res.killed && r.res.t >= 20 && r.res.t <= 90;
+  towerSecs.push(Math.round(r.res.t));
   console.log(`   ${ok ? "OK  " : "WARN"} ${b.name}: ${r.pal.name} ${s} / ${r.slots.map(x => x.pal.name).join("・")}`);
 }
+
+assert.deepEqual(towerSecs, [60, 51, 51, 48, 39, 39, 42, 36], "塔ハード8ボスの例が変わった: " + towerSecs);
+console.log("   塔ハード8ボスの例は今の値のまま", towerSecs.join(","));
 
 // 3. 人数: n人 = 全員が同じ編成で殴る → ソロでHPが(人数倍率÷n)倍のボスと同じ秒数になるはず。
 //    スタックが時間で伸び、3秒刻みなので、秒数そのものは 0.7 倍ちょうどにはならない
@@ -44,7 +49,7 @@ for (const id of ["tower-1", "tower-6", "tower-8"]) {
   const ts = [1, 2, 4].map(n => {
     const t = run(b, "hard", { players: n })[0].res.t;
     const hp = d.hp * E.TOWER_TEAM_DATA.hpMult[n] / n;
-    assert.equal(t, E.towerSearch(cands, { types_en: f.types_en, def: f.def, hp }, { soulPct: 60 })[0].res.t, `${b.name} ${n}人`);
+    assert.equal(t, E.towerSearch(cands, { types_en: f.types_en, def: f.def, hp }, {})[0].res.t, `${b.name} ${n}人`);
     return t;
   });
   assert.ok(ts[0] > ts[1] && ts[1] > ts[2], `${b.name}: ${ts}`);
@@ -61,7 +66,7 @@ assert.equal(p.cands.length, 2);
 assert.equal(p.unknownLevel, 2);
 assert.equal(p.cands[1].star, 4);
 assert.equal(E.towerParseBox("壊れた").cands.length, 0);
-const r4 = E.towerSearch(p.cands, { types_en: ["Dark"], def: 600, hp: 1e6 }, { soulPct: 0 });
+const r4 = E.towerSearch(p.cands, { types_en: ["Dark"], def: 600, hp: 1e6 }, {});
 assert.ok(Array.isArray(r4));
 console.log(`4. 壊れた手持ち OK(使える${p.cands.length}体・レベル不明${p.unknownLevel}体)`);
 
@@ -77,3 +82,37 @@ run(bossH, "hard", { cands: big });
 const ms = Date.now() - t0;
 console.log(`5. 1000体 ${ms}ms`);
 assert.ok(ms < 1500, `1000体で${ms}ms`);
+
+// 6. ソウル強化(個体ごと)・拠点パルの数・同じ個体の二重使用
+const raid = E.TOWER_TEAM_DATA.bosses.find(b => b.kind === "raid" && b.diffs.hard) || E.TOWER_TEAM_DATA.bosses.find(b => b.kind === "raid");
+const rd = raid.diffs.hard || raid.diffs.normal, rf = rd.forms[0];
+const tgt = { types_en: rf.types_en, def: rf.def, hp: rd.hp };
+const zoe = towers[0].diffs.hard, ztgt = { types_en: zoe.forms[0].types_en, def: zoe.forms[0].def, hp: zoe.hp };
+// 6a. 同じ個体で、ソウル20段階は0段階より速い(あるいは同じ時間以内に倒せる)。未登録(null)は0段階と同じ
+const mk = (uid, soul) => ({ uid, dexId: 7, lv: 50, star: 0, iv: 50, soul, passives: [], activeSkills: [], nickname: "" });
+const one = soul => E.towerSearch([mk("a", soul)], ztgt, {})[0].res;
+const r0 = one(0), r20 = one(20), rn = one(null);
+assert.ok(r20.killed ? (!r0.killed || r20.t < r0.t) : r20.frac > r0.frac, `ソウル20が0より強くない: ${r0.t} ${r20.t}`);
+assert.deepEqual(rn, r0, "未登録は0段階と同じ計算のはず");
+// 6b. 片方だけ強化した時、その個体だけ変わる(手持ち2体の同種。弱い方の火力が変わっても、もう片方は同じ)
+const rec2 = E.towerSearch([mk("a", 20), mk("b", 0)], ztgt, { baseCount: 0 });
+const solo = E.towerSearch([mk("a", 20)], ztgt, {})[0].res, soloB = E.towerSearch([mk("b", 0)], ztgt, {})[0].res;
+const res2 = rec2.find(r => r.cand.uid === "a");
+assert.ok(res2 && res2.res.t === solo.t && res2.res.frac === solo.frac, "強化した個体の結果が単独と違う");
+assert.ok(soloB.t > solo.t || !soloB.killed, "強化していない個体が速くなっている");
+// 6c. 拠点の数 1→15→50 で秒数が増えない。同じ uid が火力役・支援・拠点で重ならない
+const ex = E.towerExampleCands(51);
+const secs = [1, 15, 50].map(n => {
+  const r = E.towerSearch(ex, tgt, { baseCount: n })[0];
+  const uids = [r.cand.uid, ...r.slots.map(s => s.cand.uid), ...r.base.map(b => b.cand.uid)];
+  assert.equal(new Set(uids).size, uids.length, `${n}体: uid が重なっている`);
+  assert.equal(r.base.length, n);
+  const share = r.mainShare + r.base.reduce((a, b) => a + b.share, 0);
+  assert.ok(Math.abs(share - 1) < 1e-9, `割合の合計 ${share}`);
+  return r.res.killed ? r.res.t : Infinity;
+});
+assert.ok(secs[0] >= secs[1] && secs[1] >= secs[2], `拠点を増やして遅くなった: ${secs}`);
+// 手持ちが足りない時は、居る分だけ(空きは画面側で出す)
+const few = E.towerSearch(ex.slice(0, 6), tgt, { baseCount: 50 })[0];
+assert.ok(few.base.length < 50);
+console.log(`6. ソウル(0→20: ${r0.killed ? Math.round(r0.t) + "秒" : Math.round(r0.frac * 100) + "%"}→${r20.killed ? Math.round(r20.t) + "秒" : Math.round(r20.frac * 100) + "%"}) / 拠点 1→15→50体 ${secs.map(Math.round).join("→")}秒 (${raid.name}) / uid重なり無し OK`);

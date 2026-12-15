@@ -70,7 +70,7 @@ function teamCalcBlock(id){
         → ${r.killed ? `約${r.seconds}秒` : `600秒で約${r.frac}%`}${r.base.length ? `<br>拠点パル: ${r.base.join("、")}` : ""}</div>`).join("")}`).join("");
   return `<div class="subhead">手持ちで計算</div><p class="section-lead">${button}</p>
     <div class="archetype-box"><div class="archetype-title">最大育成での計算例(ソロ・${diffLabel})</div>${forms}
-      <div class="archetype-note">計算上の目安で、実戦では未検証です。全種Lv80・★4・個体値100・魂60%で計算しています。${ex.rough ? "ムーンロードは手・頭・本体のHPの合計で、目安が粗いです。" : ""}</div></div>`;
+      <div class="archetype-note">計算上の目安で、実戦では未検証です。全種Lv80・★4・個体値100・ソウル攻撃+60%で計算しています。${id.startsWith("raid-") ? "拠点パルは15体で、同じ種族を何体でも置けるとしています。" : ""}${ex.rough ? "ムーンロードは手・頭・本体のHPの合計で、目安が粗いです。" : ""}</div></div>`;
 }
 const ELEMENT_JP = { Fire:"炎", Water:"水", Electricity:"雷", Earth:"地", Leaf:"草", Ice:"氷", Dragon:"竜", Dark:"闇", Normal:"無" };
 

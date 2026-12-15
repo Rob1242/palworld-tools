@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://palworkbench.com/palworld_combat.html">
 <link rel="canonical" href="https://palworkbench.com/palworld_combat.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="shared/design-system.css?v=20261215l">
+<link rel="stylesheet" href="shared/design-system.css?v=20261215m">
 <style>
   *{box-sizing:border-box;}
   body{margin:0;background: var(--bg);
@@ -192,10 +192,24 @@
   .tw-note{font-size:11.5px;color:var(--parchment-dim);margin-top:8px;line-height:1.7;}
   .tw-msg{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--brass);border-radius:6px;padding:10px 14px;font-size:12.5px;margin-bottom:14px;line-height:1.7;}
   .tw-msg a{color:var(--lime);}
+  .tw-num{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .tw-num input{background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--parchment);font-family:var(--font-mono);font-size:14px;padding:7px 10px;min-width:0;}
+  #twBase{width:84px;}
+  #twShareCode{width:150px;text-transform:uppercase;}
+  .tw-basebox{grid-column:1/-1;background:var(--panel2);border:1px solid var(--brass);border-radius:8px;padding:14px;min-width:0;}
+  .tw-big{font-family:var(--font-display);font-weight:900;font-size:18px;color:var(--brass);margin-bottom:6px;}
+  .tw-brow{display:flex;align-items:center;gap:10px;font-size:12.5px;padding:7px 0;border-top:1px solid var(--line);min-width:0;}
+  .tw-brow img{width:36px;height:36px;object-fit:contain;border-radius:50%;background:var(--panel);border:1px solid var(--brass);flex-shrink:0;}
+  .tw-brow .t{min-width:0;flex:1;overflow-wrap:anywhere;}
+  .tw-brow .t > span{display:block;color:var(--parchment-dim);font-size:11px;line-height:1.7;}
+  .tw-share{font-family:var(--font-mono);color:var(--lime);font-weight:700;font-size:15px;flex-shrink:0;}
+  .tw-vacant{margin-top:8px;font-size:12.5px;color:var(--danger);}
+  .tw-sub{grid-column:1/-1;font-size:12.5px;color:var(--brass);letter-spacing:.06em;margin-top:6px;}
+  .tw-small{padding:10px 12px;}
 </style>
-<script src="shared/analytics.js?v=20261215l"></script>
-<script src="shared/img-fallback.js?v=20261215l"></script>
-<script src="shared/global_search.js?v=20261215l" defer></script>
+<script src="shared/analytics.js?v=20261215m"></script>
+<script src="shared/img-fallback.js?v=20261215m"></script>
+<script src="shared/global_search.js?v=20261215m" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"戦闘最適化","url":"https://palworkbench.com/palworld_combat.html","description":"パルワールドの戦闘最適化ツール。理想ビルドでのDPSランキングで全パルを比較、1体で最強の火力を出せるパルが分かります。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
 </head>
 <body>
@@ -419,12 +433,13 @@
         <div class="dps-mode-tabs tw-tabs" id="twForm"></div></div>
       <div class="tw-row"><span class="lbl">人数(他の人も自分と同じ火力と仮定します)</span>
         <div class="dps-mode-tabs tw-tabs" id="twPlayers"></div></div>
-      <div class="tw-row slider-row"><div class="row-top"><span class="lbl">攻撃の魂の強化(セーブの読み込みには入らないので、手で選んでください)</span><span class="val" id="twSoulVal">+0%</span></div>
-        <input type="range" id="twSoul" min="0" max="60" step="3" value="0"></div>
-      <div class="tw-row slider-row" id="twBaseRow" style="display:none;"><div class="row-top"><span class="lbl">一緒に戦う拠点パルの数(レイドは拠点パルも戦います)</span><span class="val" id="twBaseVal">15体</span></div>
-        <input type="range" id="twBase" min="0" max="15" step="1" value="15"></div>
+      <div class="tw-row" id="twBaseRow" style="display:none;"><label class="lbl" for="twBase">拠点に出すパルの数(1〜50。レイドは拠点パルも戦います)</label>
+        <div class="tw-num"><input type="number" id="twBase" min="1" max="50" step="1" value="15" inputmode="numeric"><span>体</span></div>
+        <div class="tw-note" style="margin-top:6px;">ワールド設定「拠点の作業パル最大数」(初期設定は15)に合わせてください。拠点レベルが低いと、それより少ないことがあります。専用エリアで出せる数は、ゲームデータで確認できていません。</div></div>
       <div class="tw-row"><span class="lbl">使う手持ち</span>
         <div class="dps-mode-tabs tw-tabs" id="twSource"></div></div>
+      <div class="tw-row" id="twShareRow" style="display:none;"><label class="lbl" for="twShareCode">共有パルボックスの合言葉(英数字6桁。読むだけで、書き込みはしません)</label>
+        <div class="tw-num"><input type="text" id="twShareCode" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例: ABC234"><button class="auto-btn" id="twShareLoad" type="button">読み込む</button></div></div>
     </div>
     <div id="twMsg"></div>
     <div class="section">
@@ -434,7 +449,8 @@
     </div>
     <div class="caveat" id="twCaveat">
       パルの攻撃だけの計算です(プレイヤーの銃・弱点ヒットは入れていません)。人数を増やした分は「他の人も自分と同じ火力」と仮定しています。技は3秒に1回当たる想定で、ボスが避ける分・パルが倒れる分は入れていません。信頼度・覚醒・食事・アクセサリーも入れていません。
-      パッシブは手持ちの個体の物を使い、「最大育成の例」は全種 Lv80・★4・個体値100・おすすめパッシブ・攻撃の魂60%です。
+      パッシブ・ソウル強化は手持ちの個体の物を使い、「最大育成の例」は全種 Lv80・★4・個体値100・おすすめパッシブ・ソウル攻撃+60%(20段階)です。
+      レイドの拠点パルは、支援なし・パートナースキルなしの火力順に選び(同じ個体は火力役・支援と重ねません)、研究所の「拠点パルの攻撃力」は入れていません。毒・炎上中のダメージ増加などの支援は「プレイヤーとパル」に効くと書かれていますが、拠点パルにも届くかは確認できていないため、拠点パルには入れていません。
       支援の効果は、パートナースキルのうち手持ちのパルの与ダメージに効く物だけを入れています(同じ種類の効果は重ならない物として1つだけ)。
       最大育成の例(ハード8ボス、36〜60秒)は、実戦の記録(ハード8ボス中7体、20〜77秒)と同じ桁です。数字は目安として見てください。
       出典: <a href="https://locagl.com/palworld-79/" target="_blank" rel="noopener" style="color:var(--brass);">locagl.com</a> / <a href="https://www.gamersky.com/handbook/202608/2189608.shtml" target="_blank" rel="noopener" style="color:var(--brass);">gamersky.com</a>。
@@ -446,15 +462,19 @@
 </div>
 
 <script src="game_data/combat_data.js?v=6f2b1236"></script>
-<script src="shared/icons.js?v=20261215l"></script>
-<script src="shared/combat-formula.js?v=20261215l"></script>
-<script src="shared/util.js?v=20261215l"></script>
-<script src="pages/combat.js?v=20261215l"></script>
+<script src="shared/icons.js?v=20261215m"></script>
+<script src="shared/combat-formula.js?v=20261215m"></script>
+<script src="shared/util.js?v=20261215m"></script>
+<script src="pages/combat.js?v=20261215m"></script>
+<script src="game_data/firebase_config.js?v=f505fd0b"></script>
+<script async src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" integrity="sha384-AQ3POAMqIhwS81FrUH95ekxqBZHeP5tG2JfEL3+7GuTtfRLWnrRh32UxwzM+//A9" crossorigin="anonymous"></script>
+<script async src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" integrity="sha384-qn4Jh88HhJA8dplNQyGjOh9OGI4izVhrfj/qIFgaKcdgOE06pXqIKGlsCILZcLAC" crossorigin="anonymous"></script>
+<script src="shared/box-share.js?v=20261215m"></script>
 <script src="game_data/tower_team_data.js?v=6b30e23f"></script>
-<script src="shared/tower-team.js?v=20261215l"></script>
-<script src="pages/combat_tower.js?v=20261215l"></script>
-<script src="shared/caveat-collapse.js?v=20261215l" defer></script>
-<script src="shared/arcade.js?v=20261215l" defer></script>
-<script src="shared/sfx.js?v=20261215l" defer></script>
+<script src="shared/tower-team.js?v=20261215m"></script>
+<script src="pages/combat_tower.js?v=20261215m"></script>
+<script src="shared/caveat-collapse.js?v=20261215m" defer></script>
+<script src="shared/arcade.js?v=20261215m" defer></script>
+<script src="shared/sfx.js?v=20261215m" defer></script>
 </body>
 </html>

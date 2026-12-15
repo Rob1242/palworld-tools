@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://palworkbench.com/palworld_palbox.html">
 <link rel="canonical" href="https://palworkbench.com/palworld_palbox.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="shared/design-system.css?v=20261215l">
+<link rel="stylesheet" href="shared/design-system.css?v=20261215m">
 <link rel="preload" as="script" href="game_data/breeding_pals_data.js?v=993b0348">
 <style>
   *{box-sizing:border-box;}
@@ -330,6 +330,9 @@
   .iv-row label{font-size:12.5px;color:var(--parchment-dim);}
   .iv-row input[type=range]{accent-color:var(--brass);}
   .iv-row .iv-val{font-family:var(--font-mono);font-size:12.5px;text-align:right;color:var(--brass);}
+  .iv-row.soul-row{grid-template-columns:70px minmax(0,1fr) 98px;}
+  .iv-row.soul-row input[type=range]{min-width:0;width:100%;}
+  .iv-row.soul-row .iv-val{font-size:11.5px;white-space:nowrap;}
   .pform-hint{font-size:11px;color:var(--parchment-dim);margin-top:-2px;margin-bottom:10px;line-height:1.6;}
   .skill-search{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--parchment);border-radius:5px;padding:7px 11px;font-size:12.5px;font-family:var(--font-body);margin-bottom:8px;}
   .skill-search:focus{outline:none;border-color:var(--teal);}
@@ -368,10 +371,10 @@
   .global-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 
   </style>
-<script src="shared/frame-guard.js?v=20261215l"></script>
-<script src="shared/analytics.js?v=20261215l"></script>
-<script src="shared/img-fallback.js?v=20261215l"></script>
-<script src="shared/global_search.js?v=20261215l" defer></script>
+<script src="shared/frame-guard.js?v=20261215m"></script>
+<script src="shared/analytics.js?v=20261215m"></script>
+<script src="shared/img-fallback.js?v=20261215m"></script>
+<script src="shared/global_search.js?v=20261215m" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"パルボックス","url":"https://palworkbench.com/palworld_palbox.html","description":"パルワールドのパルボックス管理ツール。所持パルを個体値・技・パッシブごと記録して、目的パルへの配合ロードマップを自動で組みます。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
 </head>
 <body>
@@ -612,6 +615,30 @@
         </div>
       </div>
 
+      <div class="pform-section" id="pformSoulSection" style="display:none;">
+        <div class="pform-label">ソウル強化 <span style="color:var(--parchment-dim);font-weight:400;text-transform:none;letter-spacing:0;">(各0〜20段階、1段階で+3%・最大+60%。どれも動かさなければ未登録のままです)</span></div>
+        <div class="iv-row soul-row">
+          <label for="soulHp">HP</label>
+          <input type="range" id="soulHp" min="0" max="20" step="1" value="0">
+          <span class="iv-val" id="soulHpVal">0段階 +0%</span>
+        </div>
+        <div class="iv-row soul-row">
+          <label for="soulAttack">攻撃</label>
+          <input type="range" id="soulAttack" min="0" max="20" step="1" value="0">
+          <span class="iv-val" id="soulAttackVal">0段階 +0%</span>
+        </div>
+        <div class="iv-row soul-row">
+          <label for="soulDefense">防御</label>
+          <input type="range" id="soulDefense" min="0" max="20" step="1" value="0">
+          <span class="iv-val" id="soulDefenseVal">0段階 +0%</span>
+        </div>
+        <div class="iv-row soul-row">
+          <label for="soulCraft">作業速度</label>
+          <input type="range" id="soulCraft" min="0" max="20" step="1" value="0">
+          <span class="iv-val" id="soulCraftVal">0段階 +0%</span>
+        </div>
+      </div>
+
       <div class="pform-section" id="pformSkillSection" style="display:none;">
         <div class="pform-label">覚えている技(最大3つ)</div>
         <p class="pform-hint">この種族がレベルアップ・孵化で覚える技を上に表示しています。スキルフルーツで別の技を覚えさせた場合は検索して追加できます。</p>
@@ -745,17 +772,18 @@
 <script src="game_data/skill_names_data.js?v=aea13d3e"></script>
 <script src="game_data/breeding_pals_data.js?v=993b0348"></script>
 <script src="game_data/passives_data.js?v=4cdf6359"></script>
-<script src="shared/icons.js?v=20261215l"></script>
-<script type="module" src="shared/palsave-import.js?v=20261215l"></script>
+<script src="shared/icons.js?v=20261215m"></script>
+<script type="module" src="shared/palsave-import.js?v=20261215m"></script>
 <script src="game_data/firebase_config.js?v=f505fd0b"></script>
 <script async src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" integrity="sha384-AQ3POAMqIhwS81FrUH95ekxqBZHeP5tG2JfEL3+7GuTtfRLWnrRh32UxwzM+//A9" crossorigin="anonymous"></script>
 <script async src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" integrity="sha384-qn4Jh88HhJA8dplNQyGjOh9OGI4izVhrfj/qIFgaKcdgOE06pXqIKGlsCILZcLAC" crossorigin="anonymous"></script>
 
-<script src="shared/text-normalize.js?v=20261215l"></script>
-<script src="shared/util.js?v=20261215l"></script>
-<script src="shared/mutation-calc.js?v=20261215l"></script>
-<script src="pages/palbox.js?v=20261215l"></script>
-<script src="shared/arcade.js?v=20261215l" defer></script>
-<script src="shared/sfx.js?v=20261215l" defer></script>
+<script src="shared/text-normalize.js?v=20261215m"></script>
+<script src="shared/util.js?v=20261215m"></script>
+<script src="shared/box-share.js?v=20261215m"></script>
+<script src="shared/mutation-calc.js?v=20261215m"></script>
+<script src="pages/palbox.js?v=20261215m"></script>
+<script src="shared/arcade.js?v=20261215m" defer></script>
+<script src="shared/sfx.js?v=20261215m" defer></script>
 </body>
 </html>

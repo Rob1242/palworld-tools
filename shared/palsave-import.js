@@ -344,6 +344,14 @@ function simplifyCharacterEntry(entryValueProps, entryKeyProps) {
       shot: scalarNumber(val('Talent_Shot')),
       defense: scalarNumber(val('Talent_Defense')),
     },
+    // ソウル強化の段階(0〜20)。0の時は項目ごと無いので、項目が無ければ0と確定する
+    // (根拠: KrisCris/Palworld-Pal-Editor の pal_entity.py、MAX_SOUL_RANK=20)
+    souls: {
+      hp: scalarNumber(val('Rank_HP')),
+      attack: scalarNumber(val('Rank_Attack')),
+      defense: scalarNumber(val('Rank_Defence')),
+      craftSpeed: scalarNumber(val('Rank_CraftSpeed')),
+    },
     passiveNames,
     equipWaza,
     ownerPlayerUId: guidBytesToStringSafe(sp['OwnerPlayerUId']?.value),
