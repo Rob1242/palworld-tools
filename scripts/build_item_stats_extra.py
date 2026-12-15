@@ -1,3 +1,4 @@
+# 注意(2026-12-15): production / dropped_by / 数値は sync_items.py --post が上書きする。これを流したら必ず後で流す。
 import json
 
 from js_data_writer import write_js_consts
