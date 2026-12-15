@@ -97,7 +97,7 @@ const ALL_SKILLS_MAP = SKILL_NAMES_DATA;
 // 開いたときに読む。パル図鑑・技図鑑・アイテム図鑑と同じ形。
 const PALBOX_DETAIL_SCRIPTS = [
   "game_data/learnset_data.js?v=dff1d5be",
-  "game_data/paldb_extra_data.js?v=92434328",
+  "game_data/paldb_extra_data.js?v=cbaf6191",
 ];
 let palboxDetailPromise = null;
 function ensurePalboxDetail(){

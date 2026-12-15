@@ -31,9 +31,31 @@ function weakBadges(list){
   return list.map(t => `<span class="type-badge type-${t}">${t}</span>`).join(" ");
 }
 
+function dropChips(drops){
+  return (drops||[]).map(d => `
+    <span class="field-drop">${d.icon ? `<img src="${d.icon}" alt="">` : ""}${d.jp_name}<span class="fd-rate">×${d.qty}${d.rate !== "100%" ? " " + d.rate : ""}</span></span>
+  `).join("");
+}
+
+// 難易度ごとのレベル。1つ目(通常)は名前を省く
+function rewardLevels(key){
+  return BOSS_REWARD_DATA[key].map((r, i) => `${i ? " / " + r.label + " " : ""}Lv.${r.level}`).join("");
+}
+
+function rewardBox(key){
+  return `<div class="subhead">討伐報酬</div>` + BOSS_REWARD_DATA[key].map(r => `
+    <div class="archetype-box">
+      <div class="archetype-title">${r.label}(Lv.${r.level})</div>
+      <div class="field-drops">${dropChips(r.drops)}</div>
+      ${r.once && r.once.length ? `<div class="archetype-note">初回だけ</div><div class="field-drops">${dropChips(r.once)}</div>` : ""}
+      ${r.any && r.any.length ? `<div class="archetype-note">次のうちどれか1つ</div><div class="field-drops">${dropChips(r.any)}</div>` : ""}
+      ${r.egg_boss_rate ? `<div class="archetype-note">このボスのタマゴももらえる(${r.egg_boss_rate}でボス個体)</div>` : ""}
+    </div>`).join("");
+}
+
 // ---- 塔ボス(全10体、ストーリー進行の勢力リーダー戦) ----
 const TOWER_BOSSES = [
-  { order:1, names:"ゾーイ＆エレパンダ", tower:"レイン密猟団の塔", level:10, coord:"111,-431",
+  { order:1, names:"ゾーイ＆エレパンダ", tower:"レイン密猟団の塔", coord:"111,-431",
     element:"雷", weak:["地"], resist:["水","雷"],
     mechanic:"特別なフェーズ変化は無いが、レベルの割に種族値が高めに設定されているとされる。",
     moves:[],
@@ -43,7 +65,7 @@ const TOWER_BOSSES = [
       ], tip:"大技の予兆が見えたらパルを一旦スフィアに戻して回避。" }],
     note:"正式版以降、塔の出現レベルが下がって難易度は低め。Lv15前後から挑戦しやすい。" },
 
-  { order:2, names:"リリィ＆リリクイン", tower:"パル愛護団体の塔", level:20, coord:"36,-311",
+  { order:2, names:"リリィ＆リリクイン", tower:"パル愛護団体の塔", coord:"36,-311",
     element:"草", weak:["炎"], resist:["草","地"],
     mechanic:"リリクインが定期的に自己回復するため、時間制限内に押し切るスピードが重要。",
     moves:[
@@ -54,7 +76,7 @@ const TOWER_BOSSES = [
       ] }],
     note:"回復ギミックがあるので長引かせない立ち回りが大事。" },
 
-  { order:3, names:"アクセル＆ボルゼクス", tower:"永炎の同志の塔", level:30, coord:"-588,-519",
+  { order:3, names:"アクセル＆ボルゼクス", tower:"永炎の同志の塔", coord:"-588,-519",
     element:"竜/雷", weak:["氷","地"], resist:["水","雷","闇","竜"],
     mechanic:"二重弱点(氷・地)の複合属性。前のボスたちよりステータス・技威力が明確に上がる。",
     moves:[],
@@ -63,7 +85,7 @@ const TOWER_BOSSES = [
       ], tip:"プレイヤーは三連弓+毒矢で追加のダメージソースにできる。" }],
     note:"" },
 
-  { order:4, names:"マーカス＆ホルス", tower:"自警団の塔", level:40, coord:"556,335",
+  { order:4, names:"マーカス＆ホルス", tower:"自警団の塔", coord:"556,335",
     element:"炎", weak:["水"], resist:["炎","草","氷"],
     mechanic:"ボスが飛行するため、地上を狙う技だと当たらないことがある。空中の相手に安定して当てられる技を選ぶ。",
     moves:[
@@ -75,7 +97,7 @@ const TOWER_BOSSES = [
       ] }],
     note:"立ち回りが良ければLv30程度からでも狙えるとされる。" },
 
-  { order:5, names:"ヴィクター＆ゼノグリフ", tower:"遺伝子研究部隊の塔", level:50, coord:"-148,447",
+  { order:5, names:"ヴィクター＆ゼノグリフ", tower:"遺伝子研究部隊の塔", coord:"-148,447",
     element:"闇", weak:["竜"], resist:["闇"],
     mechanic:"HPが50%を切ると距離を詰めるテレポートを多用するようになり、機動力が急上昇する。",
     moves:[
@@ -87,7 +109,7 @@ const TOWER_BOSSES = [
       ], tip:"グライダー系のパル(エアムルグ等)を連れて行くと再配置がしやすい。" }],
     note:"" },
 
-  { order:6, names:"サヤ＆セレムーン", tower:"月下衆の塔", level:55, coord:"-597,205",
+  { order:6, names:"サヤ＆セレムーン", tower:"月下衆の塔", coord:"-597,205",
     element:"闇/無", weak:["竜"], resist:[],
     mechanic:"耐性が一切無い代わりに攻撃が速く避けにくい。HP50%を切ると足場のくぼみに毒の沼が発生し、パルが誤って踏み込みやすくなる。ここまでの塔ボスの中でも屈指の難関とされる。単純なレベル上げより、パッシブ厳選・ソウル強化などパルの底上げが要求される場面。",
     moves:[
@@ -101,7 +123,7 @@ const TOWER_BOSSES = [
       ], tip:"プレイヤー装備は耐寒プラスチールアーマー系+テラシールド、武器はブーストガン/三連弓+毒矢/ボルテックスビーター/テラプリズマ。食事はツノガミのロコモコ(攻撃+20%)が候補。どうしても厳しければグレイシャル等の伝説級パルを別途捕獲するのも一つの手。" }],
     note:"耐性ゼロ・高難度。焦らずパルの育成を先に済ませるのが近道。" },
 
-  { order:7, names:"ビョルン＆ヒョウガオー", tower:"天落の塔", level:60, coord:"-1294,-1668",
+  { order:7, names:"ビョルン＆ヒョウガオー", tower:"天落の塔", coord:"-1294,-1668",
     element:"氷", weak:["炎"], resist:["氷","竜"],
     mechanic:"隠れる遮蔽物が無い正面勝負のフィールド。極寒エリアのため耐寒装備かそれに準ずるアクセサリが無いと不利。",
     moves:[],
@@ -113,7 +135,7 @@ const TOWER_BOSSES = [
       ], tip:"装備は耐寒ヘクソライトアーマー系+アドバンスドシールド、武器はブーストガン/三連弓+毒矢/テラプリズマ、アクセサリにボルカイザーの守護札等。食事はグランモスカレーかツノガミのロコモコ。" }],
     note:"" },
 
-  { order:8, names:"アウリ＆シャオロン", tower:"盟約の塔", level:68, coord:"-423,-1425",
+  { order:8, names:"アウリ＆シャオロン", tower:"盟約の塔", coord:"-423,-1425",
     element:"竜/水", weak:["雷","氷"], resist:["炎","水","闇","竜"],
     mechanic:"HP50%前後でフィールドが水没するステージに変化し、その後さらに水位が下がるタイミングで固有技「天変之渦」(渦潮による大ダメージの広範囲攻撃)が来る。水没ステージでは足場の関係で、プレイヤーとパルが同じ攻撃をまとめて受けやすくなる点に注意。",
     moves:[
@@ -125,7 +147,7 @@ const TOWER_BOSSES = [
       ], tip:"ボスは水属性のため火傷は乗らないが、毒(三連弓+毒矢)は有効。グライダー(エアムルグ)で立ち位置の調整がしやすい。装備はヘクソライトアーマー系+アドバンスドシールド、食事はツノガミのロコモコ。" }],
     note:"" },
 
-  { order:9, names:"禁断の研究所", tower:"(4ウェーブのガントレット形式)", level:78, coord:"-1997,1627",
+  { order:9, names:"禁断の研究所", tower:"(4ウェーブのガントレット形式)", coord:"-1997,1627",
     element:"パルごとに異なる", weak:["パルごとに異なる"], resist:[],
     mechanic:"単一のボスペアではなく、魔改造(強化)された過去の塔ボスパル2体が1ウェーブに登場し、それが4ウェーブ連続で続く形式。捕獲不可。",
     moves:[],
@@ -145,7 +167,7 @@ const TOWER_BOSSES = [
     ],
     note:"倒したパルは世界樹エリアの特定の像(チョロゾウ像)で全回復できるとされ、挑戦の合間に回復できる。" },
 
-  { order:10, names:"ゼナーラ＆ゼロヴァース", tower:"？？？(最終ボス)", level:80, coord:"-1993,1350",
+  { order:10, names:"ゼナーラ＆ゼロヴァース", tower:"？？？(最終ボス)", coord:"-1993,1350",
     element:"属性なし", weak:["属性なし(全属性等倍、状態異常も無効)"], resist:[],
     mechanic:"2フェーズ制、10分の時間制限。弱点は属性ではなく「胸部」という部位で、ゼナーラが吸収された箇所を狙う必要があるが命中させるのが難しい(グランドラーのパートナースキルが狙いを補助する)。フェーズ2はHP50%で移行。",
     moves:[
@@ -163,7 +185,7 @@ const TOWER_BOSSES = [
         {name:"アイギルガ", note:"シールドでタンク役"},
         {name:"モモンパ", count:2, note:"蘇生パッシブ"}
       ], tip:"装備はエンシェントアーマー系一式、武器はメガブーストガン・ドローンランチャー・ビームランチャー(戦闘開始前に設置)。プラズマライフルを使うならゼノルーダやモノクローナを連れて行くとプレイヤーの与ダメージが伸びる。" }],
-    note:"ストーリー最終ボス。属性なし・状態異常無効という特殊仕様で、このパル自体もパル図鑑には正式登録されていない(このツール内でも未実装の存在として扱っています)。" }
+    note:"ストーリー最終ボス。属性なし・状態異常無効という特殊仕様で、戦闘中にスフィアで捕まえる事はできない。倒すと始まるミッションをクリアすると、ゼロヴァースのタマゴがもらえる(1.1で追加)。" }
 ];
 
 function renderTowerBosses(){
@@ -196,7 +218,7 @@ function renderTowerBosses(){
           <div class="boss-sub">${b.tower}${b.coord ? " ・座標 " + b.coord : ""}</div>
         </div>
         <div class="boss-meta">
-          <span class="boss-lv">Lv.${b.level}</span>
+          <span class="boss-lv">${rewardLevels("tower-" + b.order)}</span>
           ${weakBadges(b.weak)}
         </div>
         <span class="boss-chevron">▶</span>
@@ -211,6 +233,7 @@ function renderTowerBosses(){
         ${b.strategy ? `<p class="section-lead">${b.strategy}</p>` : ""}
         <div class="subhead">推奨パル編成</div>
         ${teams}${extraTeam}
+        ${rewardBox("tower-" + b.order)}
         ${b.note ? `<p class="section-lead" style="margin-top:10px;">${b.note}</p>` : ""}
       </div>
     </div>`;
@@ -219,16 +242,16 @@ function renderTowerBosses(){
 
 // ---- レイドボス(召喚の祭壇、5系統) ----
 const RAID_BOSSES = [
-  { id:"bellanoir", name:"ベラノワール", level:30, element:"闇", weak:["竜"], phase:"フェーズ変化なし。レイドボスの中では最もHPが低く難易度も低いとされ、最初に挑む入門枠。",
+  { id:"bellanoir", name:"ベラノワール", element:"闇", weak:["竜"], phase:"フェーズ変化なし。レイドボスの中では最もHPが低く難易度も低いとされ、最初に挑む入門枠。",
     caution:"固有技「ナイトメアレイ」は横方向への追尾性があるため、正面に立ち続けず後方に下がるように回避する。",
     archetypes:[
       { title:"竜統一編成(定番)", members:[
           {name:"アズルーナ", note:"竜属性の主力候補"},
           {name:"ボルゼクス", note:"竜/雷複合、汎用性が高い"}
-        ], passives:["伝説","脳筋","神龍"], note:"特別な厳選は不要とされ、Lv30前後の野生・アルファ個体でも十分戦える難易度。" }
+        ], passives:["伝説","脳筋","神龍"], note:"特別な厳選は不要とされる、入門向けの難易度。" }
     ] },
 
-  { id:"bellanoir_libero", name:"ベラルージュ(通常/極)", level:50, element:"闇 → 氷(HP10%以下でフェーズ移行、HPが一部回復)", weak:["竜(第1フェーズ)","炎(第2フェーズ)"],
+  { id:"bellanoir_libero", name:"ベラルージュ(通常/極)", element:"闇 → 氷(HP10%以下でフェーズ移行、HPが一部回復)", weak:["竜(第1フェーズ)","炎(第2フェーズ)"],
     phase:"フェーズ移行時に攻撃力が大幅上昇・防御力が低下する。前半は弱点の竜属性、後半は氷弱点への対応が必要。",
     caution:"固有技「ナイトメアブルーム」はベラノワールの技よりさらに高威力。発動を確認したら即座に後方へ退避する。",
     archetypes:[
@@ -240,25 +263,25 @@ const RAID_BOSSES = [
         ], passives:["伝説","魔女","脳筋"], note:"属性相性より生ステータスで押し切る戦法。「魔女」パッシブ(闇・氷ダメージ+30%)をベラノワール討伐個体などから継承させるのがコツとされる。複数のYouTube動画で実践例が確認できる、コミュニティで人気の力技。" }
     ] },
 
-  { id:"blazamut_ryu", name:"ボルドラゴ(通常/極)", level:55, element:"竜/炎 → 雷(第2フェーズ、防御力が大幅上昇)", weak:["地"],
+  { id:"blazamut_ryu", name:"ボルドラゴ(通常/極)", element:"竜/炎 → 雷(第2フェーズ、防御力が大幅上昇)", weak:["水(第1フェーズ)","地(第2フェーズ)"],
     phase:"状態異常耐性が高く設定されており(スタンが入りにくい)、長期戦になりやすい。",
     caution:"固有技「マグナクラッシュ」は回避が難しく、シールドでガードして受ける判断も有効とされる。",
     archetypes:[
       { title:"地属性統一編成", members:[
           {name:"ゴリガイア", note:""}
-        ], passives:["伝説","脳筋","地帝"], note:"弱点属性の扱いは情報源によって「水→地の2フェーズ制」「地属性オンリー」の2説あり断定できないため、両フェーズを通して安定する地属性を軸に組むのが安全。" }
+        ], passives:["伝説","脳筋","地帝"], note:"弱点は第1フェーズ(竜/炎)が水、第2フェーズ(雷)が地。地は第1フェーズにも等倍で通るので、防御力が上がる第2フェーズに合わせて地属性で統一すると戦いやすい。竜に強い氷は、炎に弱められて等倍になる。" }
     ] },
 
-  { id:"xenolord", name:"ゼノドラン(通常/極)", level:60, element:"竜/闇", weak:["氷(フェーズ変化なし、一貫して氷のみ)"],
+  { id:"xenolord", name:"ゼノドラン(通常/極)", element:"竜/闇", weak:["氷(フェーズ変化なし、一貫して氷のみ)"],
     phase:"HPが一定割合減ると雑魚パルを大量召喚し、隕石の広範囲攻撃も継続的に飛んでくるため拠点パルの被害が大きくなりやすい。他のレイドボスより難易度は高めと評価されている。",
     caution:"雑魚パルの召喚とセットで隕石が降るため、拠点パルが分散して各個撃破されないよう配置に注意。",
     archetypes:[
       { title:"氷統一物量編成(定番)", members:[
           {name:"ヒョウガオー", count:15, note:""}
-        ], passives:["伝説","脳筋","氷帝"], note:"弱点が氷のみと明確なため、氷属性を大量投入する物量戦がコミュニティの定番。YouTubeでは「ヒョウガオー50体」のような極端な物量編成の実践例もある。フロスタリオンという代替の氷パルの名前も挙がる(このツールの図鑑には未登録)。" }
+        ], passives:["伝説","脳筋","氷帝"], note:"弱点が氷のみと明確なため、氷属性を大量投入する物量戦がコミュニティの定番。YouTubeでは「ヒョウガオー50体」のような極端な物量編成の実践例もある。代わりの氷パルではグレイシャルの名前も挙がる。" }
     ] },
 
-  { id:"hartalis", name:"レジェンディア(通常/極)", level:65, element:"草/水 → 無(第2フェーズ)", weak:["雷","闇"],
+  { id:"hartalis", name:"レジェンディア(通常/極)", element:"草/水 → 無(第2フェーズ)", weak:["雷","闇"],
     phase:"2フェーズ制。戦闘中に2回バリアが展開され、1回目が炎属性なら2回目は雷属性(またはその逆)というように、破壊できる属性が交互に切り替わる。",
     caution:"バリアは対応する属性の攻撃でしか壊せず、放置すると一切ダメージが通らなくなる。炎と雷、両方の攻撃手段を用意しておく必要がある。",
     archetypes:[
@@ -278,7 +301,7 @@ function renderRaidBosses(){
           <div class="boss-name">${b.name}</div>
           <div class="boss-sub">敵属性: ${b.element}</div>
         </div>
-        <div class="boss-meta"><span class="boss-lv">Lv.${b.level}</span></div>
+        <div class="boss-meta"><span class="boss-lv">${rewardLevels("raid-" + b.id)}</span></div>
         <span class="boss-chevron">▶</span>
       </div>
       <div class="boss-body">
@@ -293,16 +316,17 @@ function renderRaidBosses(){
             ${a.note ? `<div class="archetype-note">${a.note}</div>` : ""}
           </div>
         `).join("")}
+        ${rewardBox("raid-" + b.id)}
       </div>
     </div>
   `).join("");
+  document.getElementById("moonlordLevel").textContent = rewardLevels("raid-moonlord");
+  document.getElementById("moonlordRewards").innerHTML = rewardBox("raid-moonlord");
 }
 
-// ---- フィールドボス(アルファ個体、全83体) ----
+// ---- フィールドボス(アルファ個体、全92体) ----
 function fieldCard(b){
-  const drops = (b.drops||[]).map(d => `
-    <span class="field-drop">${d.icon ? `<img src="${d.icon}" alt="">` : ""}${d.jp_name}<span class="fd-rate">×${d.qty}${d.rate !== "100%" ? " " + d.rate : ""}</span></span>
-  `).join("");
+  const drops = dropChips(b.drops);
   return `
     <div class="field-card">
       <div class="field-head">

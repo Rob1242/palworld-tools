@@ -7,7 +7,7 @@
 const DETAIL_SCRIPTS = [
   "game_data/item_icons_data.js?v=5d0effdd",   // ITEM_ICONS(ドロップ品のアイコン)
   "game_data/learnset_data.js?v=dff1d5be",
-  "game_data/paldb_extra_data.js?v=92434328",
+  "game_data/paldb_extra_data.js?v=cbaf6191",
   "game_data/capture_rate_data.js?v=a17371d5",
   "game_data/movement_data.js?v=8414a87e",
   "game_data/level80_stats_data.js?v=92da4ea0",

@@ -10,15 +10,15 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
 <title>ボス攻略 | Palworld攻略ツール</title>
-<meta name="description" content="パルワールドの塔ボス全10体・レイドボス・フィールドボス(アルファ個体83体)の弱点・攻略法・おすすめパル編成、ドロップ品をまとめて解説。">
+<meta name="description" content="パルワールドの塔ボス全10体・レイドボス・フィールドボス(アルファ個体92体)の弱点・攻略法・おすすめパル編成、ドロップ品をまとめて解説。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ボス攻略 | Palworld攻略ツール">
-<meta property="og:description" content="パルワールドの塔ボス全10体・レイドボス・フィールドボス(アルファ個体83体)の弱点・攻略法・おすすめパル編成、ドロップ品をまとめて解説。">
+<meta property="og:description" content="パルワールドの塔ボス全10体・レイドボス・フィールドボス(アルファ個体92体)の弱点・攻略法・おすすめパル編成、ドロップ品をまとめて解説。">
 <meta property="og:image" content="https://palworkbench.com/game_data/art/hero_sphere_2.webp">
 <meta property="og:url" content="https://palworkbench.com/palworld_bossguide.html">
 <link rel="canonical" href="https://palworkbench.com/palworld_bossguide.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="shared/design-system.css?v=20261215d">
+<link rel="stylesheet" href="shared/design-system.css?v=20261215e">
 <style>
   *{box-sizing:border-box;}
   body{margin:0;background: var(--bg);
@@ -124,10 +124,10 @@
   .field-drop .fd-rate{color:var(--brass);font-family:var(--font-mono);font-size:10px;}
   .field-empty{font-size:12px;color:var(--parchment-dim);text-align:center;padding:30px;grid-column:1/-1;}
 </style>
-<script src="shared/analytics.js?v=20261215d"></script>
-<script src="shared/img-fallback.js?v=20261215d"></script>
-<script src="shared/global_search.js?v=20261215d" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ボス攻略","url":"https://palworkbench.com/palworld_bossguide.html","description":"パルワールドの塔ボス全10体・レイドボス・フィールドボス(アルファ個体83体)の弱点・攻略法・おすすめパル編成、ドロップ品をまとめて解説。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
+<script src="shared/analytics.js?v=20261215e"></script>
+<script src="shared/img-fallback.js?v=20261215e"></script>
+<script src="shared/global_search.js?v=20261215e" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ボス攻略","url":"https://palworkbench.com/palworld_bossguide.html","description":"パルワールドの塔ボス全10体・レイドボス・フィールドボス(アルファ個体92体)の弱点・攻略法・おすすめパル編成、ドロップ品をまとめて解説。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
 </head>
 <body>
 <div class="wrap">
@@ -179,7 +179,7 @@
   <div class="mode-tabs">
     <button class="mode-tab active" data-mode="tower">塔ボス(全10体)</button>
     <button class="mode-tab" data-mode="raid">レイドボス</button>
-    <button class="mode-tab" data-mode="field">フィールドボス(全83体)</button>
+    <button class="mode-tab" data-mode="field">フィールドボス(全92体)</button>
   </div>
 
   <div id="towerView">
@@ -202,16 +202,18 @@
           <div class="boss-name">ムーンロード(コラボボス)</div>
           <div class="boss-sub">テラリアコラボ限定</div>
         </div>
+        <div class="boss-meta"><span class="boss-lv" id="moonlordLevel"></span></div>
         <span class="boss-chevron">▶</span>
       </div>
       <div class="boss-body">
-        <p class="section-lead" style="margin-top:12px;">テラリアコラボで追加された特殊なレイドボス。戦闘中に「クトゥルフの真の目」を3体召喚し、ダメージが通るのは目とハートの部位のみという独自ギミックを持ちます。<b style="color:var(--parchment);">最大の注意点はタマゴをドロップしないこと</b>— パルとして入手する手段が無いため、パル厳選という観点では他のレイドボスと違い攻略対象になりません。報酬はレジェンダリー武器などの装備が中心です。</p>
+        <p class="section-lead" style="margin-top:12px;">テラリアコラボで追加された特殊なレイドボス。戦闘中に「クトゥルフの真の目」を3体召喚し、ダメージが通るのは目とハートの部位のみという独自ギミックを持ちます。<b style="color:var(--parchment);">最大の注意点はタマゴをドロップしないこと</b>— パルとして入手する手段が無いため、パル厳選という観点では他のレイドボスと違い攻略対象になりません。報酬は武器の設計図が中心です。</p>
+        <div id="moonlordRewards"></div>
       </div>
     </div>
   </div>
 
   <div id="fieldView" style="display:none;">
-    <p class="section-lead">フィールド上に配置されている「アルファ個体」(通常個体より大幅に強化された特別な野生パル)83体の一覧です。討伐・捕獲どちらも可能で、討伐すると通常の野生個体より高確率で希少素材をドロップします。座標をタップでコピーできます。</p>
+    <p class="section-lead">フィールド上に配置されている「アルファ個体」(通常個体より大幅に強化された特別な野生パル)92体の一覧です。討伐・捕獲どちらも可能で、討伐すると通常の野生個体より高確率で希少素材をドロップします。座標をタップでコピーできます。</p>
     <div class="field-toolbar">
       <input type="text" id="fieldSearch" placeholder="パル名で検索...">
       <select id="fieldSort">
@@ -231,11 +233,12 @@
      配合ペア表まで含む breeding_data.js(3.3MB)ではなく軽量版(55KB)を読む。 -->
 <script src="game_data/breeding_pals_data.js?v=993b0348"></script>
 <script src="game_data/combat_data.js?v=38d672a6"></script>
-<script src="game_data/field_boss_data.js?v=1397d744"></script>
-<script src="shared/util.js?v=20261215d"></script>
-<script src="shared/icons.js?v=20261215d"></script>
-<script src="pages/bossguide.js?v=20261215d"></script>
-<script src="shared/arcade.js?v=20261215d" defer></script>
-<script src="shared/sfx.js?v=20261215d" defer></script>
+<script src="game_data/field_boss_data.js?v=0ee1a8f1"></script>
+<script src="game_data/boss_reward_data.js?v=ce780981"></script>
+<script src="shared/util.js?v=20261215e"></script>
+<script src="shared/icons.js?v=20261215e"></script>
+<script src="pages/bossguide.js?v=20261215e"></script>
+<script src="shared/arcade.js?v=20261215e" defer></script>
+<script src="shared/sfx.js?v=20261215e" defer></script>
 </body>
 </html>

@@ -120,7 +120,7 @@ def icon_url(p):
     return f"{SITE_URL}/{quote(p['icon'], safe='/')}"
 
 
-def pal_body(p, prev, nxt, has_map):
+def pal_body(p, prev, nxt, has_map, note):
     pid, name, en = esc(p["id"]), esc(p["name"]), esc(p.get("en_name") or "")
     st = p.get("stats") or {}
     work = sorted((p.get("work") or {}).items(), key=lambda kv: -kv[1])
@@ -153,6 +153,9 @@ def pal_body(p, prev, nxt, has_map):
         caveat = '\n      <div class="caveat">このパルは1.0で追加された属性違い個体のため、種族値の実測データがありません。近縁種(通常種)の種族値を参考値として表示しています。実際の値と異なる可能性があります。</div>'
     sections.append(f'<div class="section"><h2>ステータス・ライド</h2>{caveat}\n      <table class="pal-table">\n{stat_tbl}\n      </table></div>')
 
+    if note:
+        sections.append(f'<div class="section"><h2>入手方法</h2>\n      <p>{esc(note)}</p></div>')
+
     links = [f'<a href="palworld_dex.html?id={pid}">パル図鑑で詳しく見る</a>']
     if has_map:
         links.append(f'<a href="palworld_map.html?id={pid}">出現マップ</a>')
@@ -179,7 +182,7 @@ def pal_body(p, prev, nxt, has_map):
 def description(p):
     works = "・".join(f"{k}Lv{v}" for k, v in sorted((p.get("work") or {}).items(), key=lambda kv: -kv[1]))
     ps = (p.get("partner_skill") or {}).get("name")
-    s = f"パルワールドの{p['name']}({p.get('en_name') or ''})は{'・'.join(p.get('types') or [])}属性のパル。"
+    s = f"パルワールドの{p['name']}({p.get('en_name') or ''})は{'・'.join(p['types']) + '属性の' if p.get('types') else '属性なしの'}パル。"
     s += f"作業適性は{works}。" if works else "作業適性はありません。"
     if ps:
         s += f"パートナースキルは「{ps}」。"
@@ -189,6 +192,7 @@ def description(p):
 def main():
     pals = sorted(load_js_const(ROOT / "game_data" / "dex_data.js"), key=zukan_key)
     spawn = load_js_const(ROOT / "game_data" / "spawn_flags_data.js")
+    extra = load_js_const(ROOT / "game_data" / "paldb_extra_data.js")
     sh = shell()
     out = {}
     for i, p in enumerate(pals):
@@ -196,7 +200,8 @@ def main():
         out[f"palworld_pal_{p['id']}.html"] = page(
             sh, title=f"{p['name']}({p.get('en_name') or ''})の作業適性・パートナースキル・ステータス | {SITE_NAME}",
             desc=description(p), path=f"palworld_pal_{p['id']}.html", og_image=icon_url(p),
-            body=pal_body(p, prev, nxt, bool(spawn.get(p["id"]))))
+            body=pal_body(p, prev, nxt, bool(spawn.get(p["id"])),
+                          extra["299"]["obtain"]["notes"] if p["id"] == "299" else ""))
 
     items = "\n".join(
         f'    <li><a href="palworld_pal_{esc(p["id"])}.html"><img src="{esc(p["icon"])}" alt="" width="36" height="36" loading="lazy">'

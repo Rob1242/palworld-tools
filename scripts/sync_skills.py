@@ -440,6 +440,8 @@ def sync_post():
         if names != e["innate_passives"]:
             chg("innate_passives", pid, name, "innate_passives", e["innate_passives"], names)
             e["innate_passives"] = names
+    # 根拠: クエスト BP_SubQuest_BossRejoin_WorldTreeDragon の報酬 PalEgg_WorldTreeDragon_01
+    doc.data["299"]["obtain"]["notes"] = "スフィアでは捕まえられません。世界樹のボスを倒すと始まるミッションをクリアすると、報酬でゼロヴァースのタマゴがもらえます(孵化するとLv1)。"
     doc.save()
     write_js_consts("game_data/paldb_extra_data.js", [("PALDB_EXTRA_DATA", doc.data)])
     say(f"ドロップ: 名前が取れない・載せない品として除いた行 {stats['除外']} 件")
@@ -447,6 +449,8 @@ def sync_post():
     if no_pass:
         say("固有パッシブの名前が取れず更新しなかったパル: " + "・".join(no_pass))
     sync_passive_page()
+    sync_field_bosses()
+    sync_boss_rewards()
 
 
 def sync_passive_page():
@@ -494,6 +498,69 @@ def sync_passive_page():
             chg("passive_page", a["asset"], a["name_jp"], "new", None, a["effect_jp"])
     if skipped:
         say(f"一覧用パッシブに足せなかった {len(skipped)} 件: " + " / ".join(skipped))
+
+
+def sync_field_bosses():
+    """ボス攻略のフィールドボスのドロップ。ボスのレベル以下で一番高い段の行だけが使われ、世界樹エリアのボスには追加分も付く"""
+    table = G.drops()
+    items = {i["asset"].lower(): i for i in G.load_js("game_data/items_dex_data.js")}
+    bosses = G.load_js("game_data/field_boss_data.js")
+    for b in bosses:
+        rows = [r for r in table["boss_" + b["asset"].lower()] if r["level"] <= b["level"]]
+        top = max(r["level"] for r in rows)
+        drops = [{"asset": i["asset"], "jp_name": i["name_jp"], "icon": i["icon"], "qty": r["qty"], "rate": r["rate"]}
+                 for r in rows if r["level"] == top and (b["region"] == "worldtree" or not r["worldtree"])
+                 for i in [items[r["item"].lower()]]]
+        # 確率の低い順(目玉の品が先)。中身が同じなら前の並びを残す
+        drops.sort(key=lambda d: float(d["rate"][:-1]))
+        key = lambda ds: sorted((d["asset"].lower(), d["jp_name"], d["icon"], d["qty"].replace("–", "-"), d["rate"]) for d in ds)
+        if key(drops) != key(b["drops"]):
+            chg("field_boss", b["asset"], b["jp_name"], "drops", [d["jp_name"] for d in b["drops"]], [d["jp_name"] for d in drops])
+            b["drops"] = drops
+    write_js_consts("game_data/field_boss_data.js", [("FIELD_BOSS_DATA", bosses)])
+
+
+# ボス攻略ページのカード(pages/bossguide.js の order / id)とゲームの表の行の対応
+TOWER_ROWS = {"GrassBoss": 1, "ForestBoss": 2, "ElectricBoss": 3, "DesertBoss": 4, "SnowBoss": 5, "SakurajimaBoss": 6,
+              "VikingBoss": 7, "SorajimaBoss": 8, "WorldTreeMiddleBoss3": 9, "WorldTreeBoss": 10}
+RAID_ROWS = {"NightLady": "bellanoir", "NightLady_Dark": "bellanoir_libero", "KingBahamut_Dragon": "blazamut_ryu",
+             "DarkMechaDragon": "xenolord", "LegendDeer": "hartalis", "YakushimaBoss002": "moonlord"}
+
+
+def sync_boss_rewards():
+    """塔ボス・レイドボスの難易度ごとのレベルと報酬"""
+    items = {i["asset"].lower(): i for i in G.load_js("game_data/items_dex_data.js")}
+
+    def chip(asset, lo=1, hi=1, rate=100.0):
+        i = items.get(asset.lower()) or {}
+        return {"asset": asset, "jp_name": G.item_name(asset), "icon": i.get("icon"), "qty": G.qty(lo, hi), "rate": f"{rate:g}%"}
+
+    def success(row):  # 確率0%の行は表にあるだけで出ない
+        return [chip(i["ItemName"]["Key"], i["Min"], i["Max"], i["Rate"]) for i in row["SuccessItemList"] if i["Rate"] > 0]
+
+    out = {}
+    objs = json.load(open(G.TABLES / "Pal/Content/Pal/Blueprint/System/BP_PalBossBattleManager.json", encoding="utf-8"))
+    info = next(o["Properties"]["BossInfoMap"] for o in objs if "BossInfoMap" in (o.get("Properties") or {}))
+    for e in info:
+        order = TOWER_ROWS.get(e["Key"].split("::")[1])
+        if not order:
+            continue
+        rows = out[f"tower-{order}"] = []
+        for d in e["Value"]["DifficultyParameter"]:
+            mode = d["Key"].split("::")[1]
+            rows.append({"label": {"Normal": "通常", "Hard": "Hard", "Ultra": "Extreme"}[mode], "level": d["Value"]["Level"], "drops": success(d["Value"])})
+        rows[0]["once"] = [chip(i["Key"]) for i in e["Value"]["OneTimeRewards"]]
+    for key, r in rows_of(G.TABLES / "Pal/Content/Pal/Blueprint/RaidBoss/DT_PalRaidBoss.json").items():
+        base, hard = re.fullmatch(r"PalSummon_(.+?)(_2)?", key).groups()
+        row = {"label": "通常" if not hard else "マスター" if base == "YakushimaBoss002" else "極", "level": r["InfoList"][0]["Level"],
+               "drops": success(r), "any": [chip(i["ItemName"]["Key"], i["Num"], i["Num"]) for i in r["SuccessAnyOneItemList"]]}
+        eggs = {w["Key"]["Key"]: w["Value"] for w in r["EggPalIDAndWeight"]}
+        if eggs:
+            row["egg_boss_rate"] = f"{100 * sum(v for k, v in eggs.items() if k.startswith('BOSS_')) / sum(eggs.values()):g}%"
+        out.setdefault("raid-" + RAID_ROWS[base], []).append(row)
+    assert len(out) == len(TOWER_ROWS) + len(RAID_ROWS), "ボスの行が足りない"
+    assert all(usable(d["jp_name"]) for rows in out.values() for r in rows for k in ("drops", "once", "any") for d in r.get(k, [])), "品名が取れない"
+    write_js_consts("game_data/boss_reward_data.js", [("BOSS_REWARD_DATA", out)])
 
 
 # ===================================================================== 主処理
