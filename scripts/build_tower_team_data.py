@@ -11,12 +11,14 @@ game_data/boss_reward_data.js(塔ボスのレベル。bossguide と同じ値を�
   「手持ちの〜属性パルの数×%」のような手持ちの顔ぶれで変わる自己強化(マグマンダー・レイバーン等)も入れない。
 - bosses[].resist: StatusResistUpRate。状態異常をかけ直すたびに必要量が (1+この値) 倍になる(塔は1=倍々、レイドはほぼ100)
 - selfBuffs: 図鑑番号→{values:[★0〜4], time, cooldown}。発動すると一定時間だけ自分の攻撃が上がるパートナースキル(秒数は DT_PartnerSkill)
+- gear: お供のパルに付けるアクセサリー(bLegalInGame、パルの攻撃+%・属性+%)。{asset, name, icon, atk, el:{属性:%}}。
+  同じ「パルの攻撃+%」を2つ付けた時に両方効くかは未確認(画面では足し算)
 - ultimates: 図鑑番号→{name, element, power, cooldown, mult:[★0〜4]}。威力とクールタイムがある固有のパートナースキル技
 """
 import json
 import re
 
-from game_tables import COMPANION_ROWS, TABLES, load_js, low, partner_values, short, table
+from game_tables import COMPANION_ROWS, TABLES, load_js, low, partner_values, short, table, text
 from js_data_writer import write_js_consts
 
 # bossguide.js の表記(order 1〜8 の順)。RAW は生の表の行名 GYM_<X>(通常)と GYM_<X>_2(ハード)
@@ -168,12 +170,36 @@ def main():
             ultimates[p["dex_id"]] = {"name": p["partner_skill"]["name"], "element": short(w["Element"]), "power": w["Power"],
                                       "cooldown": w["CoolTime"], "mult": mult[:5]}
 
+    # アクセサリー: 付けた先のお供(ToOtomo)の攻撃%・属性%だけ。順番は生の表の並び
+    icons = {x["asset"]: x["icon"] for x in load_js("game_data/items_dex_data.js")}
+    names = text("DT_ItemNameText_Common")
+    gear = []
+    for asset, it in table("Item/DT_ItemDataTable_Common").items():
+        if short(it["TypeA"]) != "Accessory" or not it["bLegalInGame"]:
+            continue
+        atk, el = 0, {}
+        for f in ("PassiveSkillName", "PassiveSkillName2", "PassiveSkillName3", "PassiveSkillName4"):
+            ps = passives.get(it[f].lower())
+            for i in "1234" if ps else "":
+                t = short(ps["EffectType" + i])
+                if short(ps["TargetType" + i]) != "ToOtomo":
+                    continue
+                v = ps["EffectValue" + i]
+                v = int(v) if float(v).is_integer() else v
+                if t == "ShotAttack":
+                    atk += v
+                elif t.startswith("ElementBoost_"):
+                    el[t.split("_", 1)[1]] = el.get(t.split("_", 1)[1], 0) + v
+        if atk or el:
+            gear.append({"asset": asset, "name": names["item_name_" + asset.lower()], "icon": icons[asset], "atk": atk, "el": el})
+    assert len(gear) == 38, len(gear)
+
     write_js_consts("game_data/tower_team_data.js",
-                    [("TOWER_TEAM_DATA", {"hpMult": hp_mult, "bosses": bosses, "supports": supports, "ultimates": ultimates, "selfBuffs": self_buffs})])
+                    [("TOWER_TEAM_DATA", {"hpMult": hp_mult, "bosses": bosses, "supports": supports, "ultimates": ultimates, "selfBuffs": self_buffs, "gear": gear})])
     kinds = {}
     for e in supports.values():
         kinds[e["kind"]] = kinds.get(e["kind"], 0) + 1
-    print(f"bosses {len(bosses)} / supports {len(supports)} {kinds} / ultimates {len(ultimates)} / selfBuffs {len(self_buffs)}")
+    print(f"bosses {len(bosses)} / supports {len(supports)} {kinds} / ultimates {len(ultimates)} / selfBuffs {len(self_buffs)} / gear {len(gear)}")
     print("入れなかった手持ち数で変わる自己強化:", " ".join(sorted(set(skipped))))
 
 

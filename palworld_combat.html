@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://palworkbench.com/palworld_combat.html">
 <link rel="canonical" href="https://palworkbench.com/palworld_combat.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="shared/design-system.css?v=20261216a">
+<link rel="stylesheet" href="shared/design-system.css?v=20261217a">
 <style>
   *{box-sizing:border-box;}
   body{margin:0;background: var(--bg);
@@ -187,6 +187,7 @@
   .tw-sup .t{min-width:0;overflow-wrap:anywhere;}
   .tw-sup .t span{display:block;color:var(--parchment-dim);font-size:11px;}
   .tw-sup.empty{opacity:.45;}
+  .tw-sup .t .tw-list span{display:inline;font-size:inherit;}
   .tw-list{font-size:12px;color:var(--parchment-dim);line-height:1.8;overflow-wrap:anywhere;}
   .tw-list .type-badge{margin-left:4px;}
   .tw-note{font-size:11.5px;color:var(--parchment-dim);margin-top:8px;line-height:1.7;}
@@ -204,12 +205,46 @@
   .tw-brow .t > span{display:block;color:var(--parchment-dim);font-size:11px;line-height:1.7;}
   .tw-share{font-family:var(--font-mono);color:var(--lime);font-weight:700;font-size:15px;flex-shrink:0;}
   .tw-vacant{margin-top:8px;font-size:12.5px;color:var(--danger);}
+  /* 自分の編成を診断 */
+  .ck-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-bottom:8px;}
+  .ck-slot{display:flex;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:6px;}
+  .ck-slot .main{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:transparent;border:0;color:var(--parchment);font-size:12.5px;text-align:left;padding:7px 10px;cursor:pointer;font-family:var(--font-body);}
+  .ck-slot .main img{width:30px;height:30px;object-fit:contain;border-radius:50%;flex-shrink:0;}
+  .ck-slot .main .t{min-width:0;overflow-wrap:anywhere;}
+  .ck-slot .main .t span{display:block;color:var(--parchment-dim);font-size:11px;}
+  .ck-slot.empty .main{color:var(--parchment-dim);}
+  .ck-slot.open{border-color:var(--lime);}
+  .ck-x{flex-shrink:0;width:36px;background:transparent;border:0;border-left:1px solid var(--line);color:var(--parchment-dim);font-size:16px;cursor:pointer;}
+  .ck-x:hover{color:var(--danger);}
+  .ck-grow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-bottom:6px;}
+  .ck-grow label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--parchment-dim);}
+  .ck-grow input,.ck-grow select{background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--parchment);font-family:var(--font-mono);font-size:13px;padding:6px 8px;width:92px;}
+  .ck-grow select.wide{width:130px;}
+  .ck-picker{background:var(--panel2);border:1px solid var(--lime-dim);border-radius:8px;padding:10px 12px;margin-top:10px;}
+  .ck-picker .head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;}
+  .ck-picker input[type=text]{flex:1;min-width:140px;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--parchment);font-size:13px;padding:7px 10px;}
+  .ck-list{max-height:300px;overflow-y:auto;}
+  .ck-list .grp{font-size:11px;color:var(--brass);margin:8px 0 2px;}
+  .ck-pick{display:flex;align-items:center;gap:8px;width:100%;background:transparent;border:0;border-top:1px solid var(--line);color:var(--parchment);font-size:12.5px;padding:6px 4px;text-align:left;cursor:pointer;font-family:var(--font-body);}
+  .ck-pick:hover:not(:disabled){background:var(--panel);color:var(--lime);}
+  .ck-pick:disabled{opacity:.4;cursor:not-allowed;}
+  .ck-pick img{width:26px;height:26px;object-fit:contain;border-radius:50%;flex-shrink:0;}
+  .ck-pick .t{min-width:0;overflow-wrap:anywhere;}
+  .ck-pick .t span{display:block;color:var(--parchment-dim);font-size:11px;}
+  .ck-top{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px;}
+  .ck-verdict{font-family:var(--font-display);font-weight:900;font-size:24px;padding:8px 16px;border-radius:8px;border:2px solid var(--lime);color:var(--lime);}
+  .ck-verdict.tight{border-color:var(--brass);color:var(--brass);}
+  .ck-verdict.hard,.ck-verdict.ng{border-color:var(--danger);color:var(--danger);}
+  .ck-step{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line);}
+  .ck-step .t{flex:1;min-width:200px;font-size:12.5px;overflow-wrap:anywhere;}
+  .ck-step .t span{display:block;color:var(--parchment-dim);font-size:11.5px;line-height:1.6;}
+  .ck-step .t .tm{font-family:var(--font-mono);color:var(--lime);font-size:13px;}
   .tw-sub{grid-column:1/-1;font-size:12.5px;color:var(--brass);letter-spacing:.06em;margin-top:6px;}
   .tw-small{padding:10px 12px;}
 </style>
-<script src="shared/analytics.js?v=20261216a"></script>
-<script src="shared/img-fallback.js?v=20261216a"></script>
-<script src="shared/global_search.js?v=20261216a" defer></script>
+<script src="shared/analytics.js?v=20261217a"></script>
+<script src="shared/img-fallback.js?v=20261217a"></script>
+<script src="shared/global_search.js?v=20261217a" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"パルワールド ダメージ計算・ボス編成ツール","url":"https://palworkbench.com/palworld_combat.html","description":"パルワールドの戦闘最適化ツール。理想ビルドでのDPSランキングで全パルを比較、1体で最強の火力を出せるパルが分かります。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
 </head>
 <body>
@@ -424,6 +459,8 @@
   <div id="towerMode" style="display:none;">
     <div class="section">
       <h2>条件</h2>
+      <div class="tw-row"><span class="lbl">やりたいこと</span>
+        <div class="dps-mode-tabs tw-tabs" id="twMode"></div></div>
       <div class="tw-row"><span class="lbl">ボスの種類</span>
         <div class="dps-mode-tabs tw-tabs" id="twKind"></div></div>
       <div class="tw-row"><span class="lbl">ボス</span><div class="tw-bosses" id="twBosses"></div></div>
@@ -441,44 +478,52 @@
       <div class="tw-row" id="twShareRow" style="display:none;"><label class="lbl" for="twShareCode">共有パルボックスの合言葉(英数字6桁。読むだけで、書き込みはしません)</label>
         <div class="tw-num"><input type="text" id="twShareCode" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例: ABC234"><button class="auto-btn" id="twShareLoad" type="button">読み込む</button></div></div>
     </div>
+    <div id="twPickView">
     <div id="twMsg"></div>
     <div class="section">
       <h2>おすすめ編成(上位5件)</h2>
       <div class="tw-target" id="twTarget"></div>
       <div class="party-grid" id="twResults"></div>
     </div>
+    </div>
+    <div id="twCheckView" style="display:none;">
+      <div id="ckMsg"></div>
+      <div class="section" id="ckInput"></div>
+      <div id="ckResult"></div>
+    </div>
     <div class="caveat" id="twCaveat">
       <b>秒数は、全部がうまく決まった時の理論値です。実戦ではこれより長くかかります。</b>技は3秒に1回、必ず当たる想定で、ボスが避ける分・パルが倒れる分は入れていません。
       足しているのはパルのダメージだけですが、<b>プレイヤーが火矢・毒矢・銃を当て続けて、パルを強化する事が前提です</b>(支援にアグニドラ・ブッサソリ・ボルゼクスがいる時)。プレイヤー自身の矢・銃のダメージと、弱点ヒットは入れていません。
       技とパートナースキルの待ち時間は入れています。炎上は15秒、毒は17秒で切れ、かけ直すたびに要る矢が倍になります(レイドはさらに付きにくく、炎・水属性のボスは炎上しません)。矢は1本で1回目が付き、1本に2秒(装填・持ち替え込み)かかると仮定しています。ここはゲームデータで確認できていません。銃は1秒に3発当てる想定で、リロード中は強化が減らないため(5秒当てないと減ります)、リロード時間は引いていません。
       テラナイト・マグナイト・ゴリレイジの時間制の攻撃アップは、攻撃+%のパッシブと足し算し、待ち時間は効果が切れてから進むとして計算しています(どちらも実機では未確認)。
-      人数を増やした分は「他の人も自分と同じ火力」と仮定しています。信頼度・覚醒・食事・アクセサリーも入れていません。
+      人数を増やした分は「他の人も自分と同じ火力」と仮定しています。信頼度・覚醒・食事は入れていません。アクセサリーは、おすすめ編成では入れていません(「自分の編成を診断」では、選んだ物を火力役の攻撃に足します)。
       パッシブ・ソウル強化は手持ちの個体の物を使い、「最大育成の例」は全種 Lv80・★4・個体値100・おすすめパッシブ・ソウル攻撃+60%(20段階)です。
       レイドの拠点パルは、支援なし・パートナースキルなしの火力順に選び(同じ個体は火力役・支援と重ねません)、研究所の「拠点パルの攻撃力」は入れていません。毒・炎上中のダメージ増加などの支援は「プレイヤーとパル」に効くと書かれていますが、拠点パルにも届くかは確認できていないため、拠点パルには入れていません。
       支援の効果は、パートナースキルのうち手持ちのパルの与ダメージに効く物だけを入れています(同じ種類の効果は重ならない物として1つだけ)。
       最大育成の例(ハード8ボス、39〜78秒)は、実戦の記録(ハード8ボス中7体、20〜77秒)と同じ桁です。数字は目安として見てください。
       出典: 炎上・毒の秒数は <a href="https://palworld.wiki.gg/wiki/Status_Effects" target="_blank" rel="noopener" style="color:var(--brass);">palworld.wiki.gg</a>、実戦の記録とダメージ式は <a href="https://locagl.com/palworld-79/" target="_blank" rel="noopener" style="color:var(--brass);">locagl.com</a> / <a href="https://www.gamersky.com/handbook/202608/2189608.shtml" target="_blank" rel="noopener" style="color:var(--brass);">gamersky.com</a>。
+      <span id="ckCaveat" style="display:none;">【自分の編成を診断】アクセサリーの「パルの攻撃+%」「属性+%」は、火力役にだけ足し算しています。同じ「パルの攻撃+%」のアクセサリーを2つ付けた時に両方効くかは実機で未確認で、足し算にしています。「余裕あり・ギリギリ」などの区切りは目安です。パルが倒れる分は入っていません。レイバーンのように手持ちの顔ぶれで自分だけ強くなる効果と、モノクローナのようなプレイヤー自身の強化は入れていません。手持ちにない種族は、個体値100・選んだ育ちで計算します。<br></span>
       レイドは、第2形態への切替HP・回復量・制限時間・人数によるHP増加がゲームデータで確認できていないため、回復分は入れておらず、時間の判定も付けていません(形態ごとに、全HPを削る秒数を別々に出しています)。
     </div>
   </div>
 
-  <p class="footer-note">当ツールは『パルワールド(Palworld)』の非公式ファンメイド攻略ツールです。ゲーム内の名称・画像等の権利は © Pocketpair, Inc. および各権利者に帰属します。<br><a href="palworld_official.html">公式サイト・各プラットフォームのリンクはこちら</a><br><span class="data-version">収録データ: パルワールド 正式版 v1.1(商人の品ぞろえ・濃縮・ソウル・拠点レベル・建築素材・実績などは未確認)(2026-12-15 取得) / サイト最終更新: 2026-12-16</span></p>
+  <p class="footer-note">当ツールは『パルワールド(Palworld)』の非公式ファンメイド攻略ツールです。ゲーム内の名称・画像等の権利は © Pocketpair, Inc. および各権利者に帰属します。<br><a href="palworld_official.html">公式サイト・各プラットフォームのリンクはこちら</a><br><span class="data-version">収録データ: パルワールド 正式版 v1.1(商人の品ぞろえ・濃縮・ソウル・拠点レベル・建築素材・実績などは未確認)(2026-12-15 取得) / サイト最終更新: 2026-12-17</span></p>
 </div>
 
 <script src="game_data/combat_data.js?v=6f2b1236"></script>
-<script src="shared/icons.js?v=20261216a"></script>
-<script src="shared/combat-formula.js?v=20261216a"></script>
-<script src="shared/util.js?v=20261216a"></script>
-<script src="pages/combat.js?v=20261216a"></script>
+<script src="shared/icons.js?v=20261217a"></script>
+<script src="shared/combat-formula.js?v=20261217a"></script>
+<script src="shared/util.js?v=20261217a"></script>
+<script src="pages/combat.js?v=20261217a"></script>
 <script src="game_data/firebase_config.js?v=f505fd0b"></script>
 <script async src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" integrity="sha384-AQ3POAMqIhwS81FrUH95ekxqBZHeP5tG2JfEL3+7GuTtfRLWnrRh32UxwzM+//A9" crossorigin="anonymous"></script>
 <script async src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" integrity="sha384-qn4Jh88HhJA8dplNQyGjOh9OGI4izVhrfj/qIFgaKcdgOE06pXqIKGlsCILZcLAC" crossorigin="anonymous"></script>
-<script src="shared/box-share.js?v=20261216a"></script>
-<script src="game_data/tower_team_data.js?v=47a0fa06"></script>
-<script src="shared/tower-team.js?v=20261216a"></script>
-<script src="pages/combat_tower.js?v=20261216a"></script>
-<script src="shared/caveat-collapse.js?v=20261216a" defer></script>
-<script src="shared/arcade.js?v=20261216a" defer></script>
-<script src="shared/sfx.js?v=20261216a" defer></script>
+<script src="shared/box-share.js?v=20261217a"></script>
+<script src="game_data/tower_team_data.js?v=acd11bda"></script>
+<script src="shared/tower-team.js?v=20261217a"></script>
+<script src="pages/combat_tower.js?v=20261217a"></script>
+<script src="shared/caveat-collapse.js?v=20261217a" defer></script>
+<script src="shared/arcade.js?v=20261217a" defer></script>
+<script src="shared/sfx.js?v=20261217a" defer></script>
 </body>
 </html>

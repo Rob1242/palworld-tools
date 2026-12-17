@@ -9,6 +9,7 @@
 //  - 炎上・毒・弾丸スタックはプレイヤー1人が矢と銃を持ち替えて出す(towerPlayer)。全部当たる前提
 //  - 支援の効果は火力役にだけ効く(他の手持ちの火力は数えない)。拠点パルには効かない
 //    (説明文は「手持ちにいる間、プレイヤーとパルが…」。出しているパルには効くが、拠点パルに届くかは未確認なので入れない)
+//  - アクセサリー(opt.gear)の「パルの攻撃+%」「属性+%」は火力役にだけ足し算。同じ攻撃+%を2つ付けた時に両方効くかは実機で未確認
 //  - ソウル強化は個体ごとの攻撃の段階(0〜20、1段階+3%)。未登録(soul=null)は0%
 
 const TOWER_INTERVAL = 3;      // 秒。1回撃つ間隔
@@ -88,7 +89,8 @@ function towerTypeMult(element, bossTypesEn){
 }
 
 // 個体の攻撃ステータス・パッシブ・使える技をまとめる
-function towerPrep(cand){
+// g = towerGearSum の結果(火力役だけに足す。拠点パルには渡さない)
+function towerPrep(cand, g){
   const pal = towerPal(cand.dexId);
   const chosen = cand.passives.map(n => COMBAT_PASSIVES_DATA.find(p => p.name === n)).filter(Boolean);
   const sum = type => chosen.reduce((s, ps) => s + passiveEffectValue(ps, type), 0);
@@ -106,12 +108,26 @@ function towerPrep(cand){
   return {
     cand, pal, lv: cand.lv,
     atk: computeStat(pal.stats.shot_attack, 100, 0.075, cand.lv, cand.iv, cand.star * 5, (cand.soul || 0) * TOWER_SOUL_PCT),
-    generic: sum("ShotAttack"), ctPct: sum("ActiveSkillCoolTime_Decrease"),
-    boost: el => sum("ElementBoost_" + el),
+    generic: sum("ShotAttack") + (g ? g.atk : 0), ctPct: sum("ActiveSkillCoolTime_Decrease"),
+    boost: el => sum("ElementBoost_" + el) + (g && g.el[el] || 0),
     moves, ult: ult ? { ...ult, power: ult.power * ult.mult[cand.star] } : null,
     ownSupport: TOWER_TEAM_DATA.supports[pal.dex_id] || null,
     selfBuff: buff ? { kind: "selfAtk", value: buff.values[cand.star], time: buff.time, cooldown: buff.cooldown } : null,
   };
+}
+
+// アクセサリー(asset の配列)の効果の合計 {atk, el:{属性:%}}。知らない asset・同じ asset の2つ目は数えない
+function towerGearSum(assets){
+  const out = { atk: 0, el: {} };
+  if(!Array.isArray(assets)) return out;
+  const by = new Map((TOWER_TEAM_DATA.gear || []).map(g => [g.asset, g]));
+  new Set(assets).forEach(a => {
+    const g = by.get(a);
+    if(!g) return;
+    out.atk += g.atk;
+    Object.keys(g.el).forEach(k => { out.el[k] = (out.el[k] || 0) + g.el[k]; });
+  });
+  return out;
 }
 
 // 支援の効果をまとめた物 → 1個の入れ物
@@ -259,11 +275,13 @@ function towerSupportText(s){
 }
 
 // 手持ち → 上位5件。target = {types_en, def, hp, resist(状態異常の耐性の上がり方), name...}。
-// opt = {players(与ダメージの倍率), baseCount(拠点パルの数。レイドだけ), limit}。ソウル強化は個体(cand.soul)ごと
+// opt = {players(与ダメージの倍率), baseCount(拠点パルの数。レイドだけ), limit, gear(アクセサリーの asset の配列。火力役だけに効く)}。ソウル強化は個体(cand.soul)ごと
 function towerSearch(cands, target, opt){
   const mul = opt.players || 1, baseCount = opt.baseCount || 0;
   const ticks = Math.floor((opt.limit || TOWER_LIMIT) / TOWER_INTERVAL);
-  const preps = cands.map(c => towerPrep(c)).filter(p => p.moves.length);
+  const gs = opt.gear && opt.gear.length ? towerGearSum(opt.gear) : null;
+  const preps = cands.map(c => towerPrep(c, gs)).filter(p => p.moves.length);
+  const basePreps = gs && baseCount ? cands.map(c => towerPrep(c)).filter(p => p.moves.length) : preps; // 拠点パルにはアクセサリーを足さない
 
   // 1. 支援なしの総ダメージで並べる
   // 同じ育ち(種族・Lv・★・個体値・ソウル・パッシブ・技)の個体は同じ結果なので、1回だけ計算する(「最大育成の例」の拠点パルは同じ個体を何十体も置くため)
@@ -287,7 +305,7 @@ function towerSearch(cands, target, opt){
   // 拠点パル(レイド): 支援なし・パートナースキルなしの火力順(拠点のパルはパートナースキルを撃てない)。
   // 同じ種族の複数体も可。火力役・支援に使った個体は除く
   const baseMemo = new Map();
-  const baseScreened = baseCount ? preps.map(p => {
+  const baseScreened = baseCount ? basePreps.map(p => {
     const c = p.cand, key = JSON.stringify([c.dexId, c.lv, c.star, c.iv, c.soul, c.passives, c.activeSkills]);
     let s = baseMemo.get(key);
     if(!s){
@@ -377,4 +395,96 @@ function towerSearch(cands, target, opt){
   // 同じ種族は一番良い1体だけ残して上位5件
   const seen = new Set();
   return results.sort((a, b) => b.score - a.score).filter(r => !seen.has(r.pal.dex_id) && seen.add(r.pal.dex_id)).slice(0, TOWER_RESULTS);
+}
+
+// 自分の編成(5体以下)の診断。誰を火力役にするかも towerSearch が決める。
+// 戻り値 {r(towerSearch の1位), total600(支援込みで600秒に出せる合計), needHit(10分以内に倒すのに要る命中率。1以下なら余裕)}。パルが技を持たない・0体なら null
+function towerDiagnose(pals, gear, target, opt){
+  const o = { players: opt && opt.players || 1, gear };
+  const r = towerSearch(pals, target, o)[0];
+  if(!r) return null;
+  const total600 = towerSearch(pals, { ...target, hp: 1e15 }, o)[0].res.total;
+  return { r, total600, needHit: target.hp / total600 };
+}
+
+// 次に変えるなら: 貪欲に最大4手。1手ごとに全候補を試して一番良くなる1つを採る。
+// pool = 候補の個体(手持ち or 全種)。戻り値 [{type:"pal"|"gear", add, remove|null, after, pals, gear}]
+// add/remove は、pal なら個体(cand)、gear なら TOWER_TEAM_DATA.gear の1件。pals/gear はその手まで反映した編成
+const TOWER_SUGGEST_STEPS = 4, TOWER_SUGGEST_NOSUP = 8, TOWER_PALS_MAX = 5, TOWER_GEAR_MAX = 4;
+function towerSuggest(pals, gear, pool, target, opt){
+  const o = { players: opt && opt.players || 1 };
+  const ticks = Math.floor(TOWER_LIMIT / TOWER_INTERVAL);
+  const quick = (ps, gs) => ps.length ? towerSearch(ps, target, { ...o, gear: gs })[0] || null : null;
+  const total = (ps, gs) => { const r = towerSearch(ps, { ...target, hp: 1e15 }, { ...o, gear: gs })[0]; return r ? r.res.total : 0; };
+  // 候補どうしの比べ方: 秒数・割合(score)、同点なら600秒の合計が多い方。total は同点の時だけ計算する
+  const mk = (ps, gs) => ({ pals: ps, gear: gs, r: quick(ps, gs), _t: null, total600(){ return this._t == null ? (this._t = total(ps, gs)) : this._t; } });
+  const sc = e => e.r ? e.r.score : -1;
+  const better = (a, b) => !b || (sc(a) > sc(b) + 1e-12) || (Math.abs(sc(a) - sc(b)) <= 1e-12 && a.total600() > b.total600() + 1e-9);
+
+  // パル候補(最初に1回): 支援のある種族は★最大の1体、支援なしは火力(支援・アクセサリーなし)の上位8種族
+  const bestStar = new Map(), noSup = new Map();
+  const noSupMemo = new Map();
+  pool.forEach(c => {
+    const pal = towerPal(c.dexId);
+    if(!pal) return;
+    if(TOWER_TEAM_DATA.supports[c.dexId]){
+      const cur = bestStar.get(c.dexId);
+      if(!cur || c.star > cur.star) bestStar.set(c.dexId, c);
+      return;
+    }
+    const prep = towerPrep(c);
+    if(!prep.moves.length) return;
+    const key = JSON.stringify([c.dexId, c.lv, c.star, c.iv, c.soul, c.passives, c.activeSkills]);
+    let t = noSupMemo.get(key);
+    if(t == null){ t = towerScreen(prep, target, ticks).res.total; noSupMemo.set(key, t); }
+    const cur = noSup.get(c.dexId);
+    if(!cur || t > cur.t) noSup.set(c.dexId, { c, t });
+  });
+  const palCands = [...bestStar.values(), ...[...noSup.values()].sort((a, b) => b.t - a.t).slice(0, TOWER_SUGGEST_NOSUP).map(x => x.c)];
+
+  const steps = [];
+  let cur = mk(pals, gear);
+  for(let n = 0; n < TOWER_SUGGEST_STEPS; n++){
+    let best = null, bestStep = null;
+    const take = (e, step) => { if(better(e, best)){ best = e; bestStep = step; } };
+    // パル: 5体未満は追加。5体なら、抜いても一番損が少ない1体と入れ替え
+    const used = new Set(cur.pals.map(c => c.uid)), species = new Set(cur.pals.map(c => c.dexId));
+    let drop = null, base = cur.pals;
+    if(cur.pals.length >= TOWER_PALS_MAX){
+      let bd = null;
+      cur.pals.forEach(c => {
+        const e = mk(cur.pals.filter(x => x !== c), cur.gear);
+        if(better(e, bd)){ bd = e; drop = c; }
+      });
+      base = bd.pals;
+    }
+    palCands.forEach(c => {
+      if(used.has(c.uid) || species.has(c.dexId)) return;
+      take(mk(base.concat(c), cur.gear), { type: "pal", add: c, remove: drop });
+    });
+    // アクセサリー: 付けていない物。火力役の技に関係ない属性だけの物と、効果が同じ物の2個目以降は除く
+    if(cur.r){
+      const prep = towerPrep(cur.r.cand);
+      const els = new Set(prep.moves.map(m => m.element));
+      if(prep.ult) els.add(prep.ult.element);
+      const seen = new Set(), gcands = [];
+      (TOWER_TEAM_DATA.gear || []).forEach(g => {
+        if(cur.gear.includes(g.asset)) return;
+        if(!(g.atk > 0 || Object.keys(g.el).some(k => els.has(k)))) return;
+        const key = JSON.stringify([g.atk, g.el]);
+        if(seen.has(key)) return;
+        seen.add(key); gcands.push(g);
+      });
+      const gearOf = a => TOWER_TEAM_DATA.gear.find(g => g.asset === a);
+      gcands.forEach(g => {
+        if(cur.gear.length < TOWER_GEAR_MAX) take(mk(cur.pals, cur.gear.concat(g.asset)), { type: "gear", add: g, remove: null });
+        else cur.gear.forEach(a => take(mk(cur.pals, cur.gear.filter(x => x !== a).concat(g.asset)), { type: "gear", add: g, remove: gearOf(a) }));
+      });
+    }
+    if(!best || !(sc(best) > sc(cur) + 1e-12)) break;
+    const d = best;
+    steps.push({ ...bestStep, after: { r: d.r, total600: d.total600(), needHit: target.hp / d.total600() }, pals: d.pals, gear: d.gear });
+    cur = d;
+  }
+  return steps;
 }

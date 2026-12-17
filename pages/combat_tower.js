@@ -12,7 +12,7 @@ function twLoadBase(){
   try { n = Math.floor(Number(localStorage.getItem(TW_BASE_KEY))); } catch(e){ /* 無視 */ }
   return n >= 1 && n <= TW_BASE_MAX ? n : 15;
 }
-const twState = { kind: "tower", bossId: "tower-1", diff: "hard", form: 0, players: 1, base: twLoadBase(), source: "box" };
+const twState = { kind: "tower", bossId: "tower-1", diff: "hard", form: 0, players: 1, base: twLoadBase(), source: "box", mode: "pick" }; // mode: pick=おすすめ編成を出す / check=自分の編成を診断
 let twTimer = null, twComputed = false;
 const twExamples = new Map(); // 同じ種族を何体置くか → 最大育成の例
 function twExample(copies){
@@ -42,6 +42,10 @@ function twTabs(el, items, current, onPick){
 
 function twRenderControls(){
   const boss = twBoss();
+  twTabs(document.getElementById("twMode"), [{ value: "pick", label: "おすすめ編成を出す" }, { value: "check", label: "自分の編成を診断" }], twState.mode, v => { if(v !== twState.mode) twSelect({ mode: v }); });
+  document.getElementById("twPickView").style.display = twState.mode === "pick" ? "block" : "none";
+  document.getElementById("twCheckView").style.display = twState.mode === "check" ? "block" : "none";
+  document.getElementById("ckCaveat").style.display = twState.mode === "check" ? "inline" : "none";
   twTabs(document.getElementById("twKind"), [{ value: "tower", label: "塔ボス" }, { value: "raid", label: "レイドボス" }], twState.kind, v => {
     if(v === twState.kind) return;
     twSelect({ kind: v, bossId: TW_BOSSES.find(b => b.kind === v).id });
@@ -56,7 +60,7 @@ function twRenderControls(){
   twTabs(document.getElementById("twForm"), forms.map((f, i) => ({ value: String(i), label: `第${i + 1}形態(${f.types_en.map(t => ELEMENT_EN_TO_JP[t]).join("・") || "属性なし"})` })), String(twState.form), v => twSelect({ form: Number(v) }));
   const players = Object.keys(TOWER_TEAM_DATA.hpMult);
   twTabs(document.getElementById("twPlayers"), players.map(n => ({ value: n, label: n === "1" ? "ソロ" : `${n}人` })), String(twState.players), v => twSelect({ players: Number(v) }));
-  document.getElementById("twBaseRow").style.display = boss.kind === "raid" ? "block" : "none";
+  document.getElementById("twBaseRow").style.display = boss.kind === "raid" && twState.mode === "pick" ? "block" : "none";
   document.getElementById("twBase").value = twState.base;
   const box = twLoadBox();
   twTabs(document.getElementById("twSource"), [
@@ -107,6 +111,7 @@ function twSelect(patch){
   if(twState.form >= twDiff().forms.length) twState.form = 0;
   twRenderControls();
   clearTimeout(twTimer);
+  if(twState.mode === "check"){ twComputed = true; ckRender(); return; }
   document.getElementById("twResults").innerHTML = `<div class="tw-note">計算中…</div>`;
   twTimer = setTimeout(twCompute, 30);
 }
@@ -271,22 +276,325 @@ document.getElementById("twBase").addEventListener("change", e => {
   twSelect({ base: v });
 });
 
+// ===== 自分の編成を診断(塔ボスだけ) =====
+// 入力は localStorage "palworldTowerTeam" に保存する。個体は {uid, src:"box"|"shared"}、手持ちにない種族は {dex}(育ちは全部共通で growth)。
+// 壊れた保存内容・知らない種族やアクセサリー・いなくなった個体は、落とさずにその枠を空にする。
+const CK_KEY = "palworldTowerTeam";
+const CK_PALS = 5, CK_GEAR = TOWER_GEAR_MAX;
+const TW_GEAR = TOWER_TEAM_DATA.gear || [];
+const CK_VERDICTS = [[0.45, "余裕あり", "ok"], [0.75, "ギリギリ", "tight"], [1, "厳しい", "hard"], [Infinity, "火力が足りない", "ng"]];
+let ck = ckLoad(), ckPick = null, ckSeq = 0, ckScope = "own", ckAllMemo = { key: "", list: [] };
+
+function ckLoad(){
+  const out = { pals: Array(CK_PALS).fill(null), gear: Array(CK_GEAR).fill(null), growth: { lv: 80, star: 4, soul: 0, pas: "rec" } };
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(CK_KEY)); } catch(e){ return out; }
+  if(!o || typeof o !== "object") return out;
+  const num = (v, lo, hi, d) => { const n = v == null ? NaN : Math.round(Number(v)); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
+  if(Array.isArray(o.pals)) o.pals.slice(0, CK_PALS).forEach((s, i) => {
+    if(!s || typeof s !== "object") return;
+    if(typeof s.uid === "string" && (s.src === "box" || s.src === "shared")) out.pals[i] = { uid: s.uid.slice(0, 100), src: s.src };
+    else if(typeof s.dex === "string" && towerPal(s.dex)) out.pals[i] = { dex: s.dex };
+  });
+  if(Array.isArray(o.gear)) o.gear.slice(0, CK_GEAR).forEach((a, i) => {
+    if(typeof a === "string" && TW_GEAR.some(g => g.asset === a) && !out.gear.includes(a)) out.gear[i] = a;
+  });
+  const g = o.growth && typeof o.growth === "object" ? o.growth : {};
+  out.growth = { lv: num(g.lv, 1, 80, 80), star: num(g.star, 0, 4, 4), soul: num(g.soul, 0, 20, 0), pas: g.pas === "none" ? "none" : "rec" };
+  return out;
+}
+function ckSave(){ try { localStorage.setItem(CK_KEY, JSON.stringify(ck)); } catch(e){ /* 保存できなくても計算は続ける */ } }
+
+// 手持ちにない種族: 個体値100固定・共通の育ち
+function ckSpeciesCand(dex){
+  const pal = towerPal(dex), g = ck.growth;
+  return { uid: "pk" + pal.dex_id, dexId: pal.dex_id, lv: g.lv, star: g.star, iv: 100, soul: g.soul,
+    passives: g.pas === "rec" ? pickBestPresetForTypes(pal.types_en) : [], activeSkills: [], nickname: "" };
+}
+// 今の「使う手持ち」の個体(診断の選ぶ欄と、次に変えるなら の候補に使う)
+function ckSourceCands(){
+  if(twState.source === "box") return twLoadBox().cands;
+  if(twState.source === "shared" && twShare.status === "ok") return twShare.box.cands;
+  return [];
+}
+// 枠 → 個体。共有がまだ読み込めていない枠は残す(null を返すだけ)。見つからない個体の枠は空にする
+function ckResolve(){
+  const own = twLoadBox().cands, sh = twShare.status === "ok" ? twShare.box.cands : null;
+  let changed = false;
+  const pals = ck.pals.map((s, i) => {
+    if(!s) return null;
+    if(s.dex) return ckSpeciesCand(s.dex);
+    const list = s.src === "box" ? own : sh;
+    if(!list) return null;
+    const c = list.find(x => x.uid === s.uid);
+    if(!c){ ck.pals[i] = null; changed = true; }
+    return c || null;
+  });
+  if(changed) ckSave();
+  return pals;
+}
+function ckAllCands(){
+  const key = JSON.stringify(ck.growth);
+  if(ckAllMemo.key !== key) ckAllMemo = { key, list: COMBAT_PAL_DATA.filter(p => !RANKING_EXCLUDE_DEX_IDS.has(p.dex_id)).map(p => ckSpeciesCand(p.dex_id)) };
+  return ckAllMemo.list;
+}
+
+function ckGearText(g){
+  const parts = [];
+  if(g.atk) parts.push(`パルの攻撃+${g.atk}%`);
+  Object.keys(g.el).forEach(k => parts.push(`${ELEMENT_EN_TO_JP[k] || k}+${g.el[k]}%`));
+  return parts.join("・");
+}
+function ckGear(asset){ return TW_GEAR.find(g => g.asset === asset); }
+function ckTimeText(r){ return r.res.killed ? `${Math.round(r.res.t)}秒` : `届かない(600秒で約${Math.min(99, Math.floor(r.res.frac * 100))}%)`; }
+
+// 例: ベラルージュ・レイバーン・ナイトロット・モノクローナ + 冥王の指揮棒・ワンフーのエンブレム
+function ckExample(){
+  const dex = n => (COMBAT_PAL_DATA.find(p => p.name === n) || {}).dex_id;
+  ck.pals = ["ベラルージュ", "レイバーン", "ナイトロット", "モノクローナ"].map(n => dex(n) ? { dex: dex(n) } : null);
+  while(ck.pals.length < CK_PALS) ck.pals.push(null);
+  ck.gear = ["Otomo_ATDark_ElementBoost_1", "Accessory_PPAT_1"].filter(a => ckGear(a));
+  while(ck.gear.length < CK_GEAR) ck.gear.push(null);
+}
+
+function ckSlotHtml(i, c, s){
+  if(!s) return `<div class="ck-slot empty ${ckPick && ckPick.kind === "pal" && ckPick.i === i ? "open" : ""}"><button class="main" data-a="open-pal" data-i="${i}" type="button">+ パル${i + 1}を選ぶ</button></div>`;
+  if(!c) return `<div class="ck-slot empty"><button class="main" data-a="open-pal" data-i="${i}" type="button">共有パルボックスの読み込み待ち</button><button class="ck-x" data-a="clear-pal" data-i="${i}" type="button" aria-label="パル${i + 1}を外す">×</button></div>`;
+  const pal = towerPal(c.dexId);
+  const nick = c.nickname ? `(${escapeHtml(c.nickname)})` : "";
+  return `<div class="ck-slot ${ckPick && ckPick.kind === "pal" && ckPick.i === i ? "open" : ""}"><button class="main" data-a="open-pal" data-i="${i}" type="button">${twPalIcon(pal)}<div class="t">${escapeHtml(pal.name)}${nick}<span>Lv${c.lv} ★${c.star} ${s.dex ? "個体値100" : twSoulText(c)}</span></div></button><button class="ck-x" data-a="clear-pal" data-i="${i}" type="button" aria-label="${escapeHtml(pal.name)}を外す">×</button></div>`;
+}
+function ckGearSlotHtml(i, a){
+  const g = a && ckGear(a);
+  if(!g) return `<div class="ck-slot empty ${ckPick && ckPick.kind === "gear" && ckPick.i === i ? "open" : ""}"><button class="main" data-a="open-gear" data-i="${i}" type="button">+ アクセサリー${i + 1}を選ぶ</button></div>`;
+  return `<div class="ck-slot ${ckPick && ckPick.kind === "gear" && ckPick.i === i ? "open" : ""}"><button class="main" data-a="open-gear" data-i="${i}" type="button"><img src="${g.icon}" alt=""><div class="t">${escapeHtml(g.name)}<span>${ckGearText(g)}</span></div></button><button class="ck-x" data-a="clear-gear" data-i="${i}" type="button" aria-label="${escapeHtml(g.name)}を外す">×</button></div>`;
+}
+
+function ckRenderInput(cands){
+  const el = document.getElementById("ckInput"), gr = ck.growth;
+  const empty = !ck.pals.some(Boolean) && !ck.gear.some(Boolean);
+  const opts = (n, cur, f) => Array.from({ length: n }, (_, k) => `<option value="${k}" ${k === cur ? "selected" : ""}>${f(k)}</option>`).join("");
+  el.innerHTML = `<h2>自分の編成</h2>
+    ${empty ? `<div class="tw-msg">使っているパルを入れてください。<button class="auto-btn" data-a="example" type="button" style="margin-left:8px;">例を入れる</button></div>` : ""}
+    <div class="tw-h">パル(最大5体。枠を押すと選べます)</div>
+    <div class="ck-slots">${cands.map((c, i) => ckSlotHtml(i, c, ck.pals[i])).join("")}</div>
+    <div class="tw-h">アクセサリー(最大4個。同じ物は2つ選べません)</div>
+    <div class="ck-slots">${ck.gear.map((a, i) => ckGearSlotHtml(i, a)).join("")}</div>
+    <div class="tw-h">手持ちにない種族を選んだ時の育ち(全部に共通。個体値は100で固定です)</div>
+    <div class="ck-grow">
+      <label>Lv<input type="number" id="ckLv" min="1" max="80" step="1" value="${gr.lv}" inputmode="numeric"></label>
+      <label>★(濃縮)<select id="ckStar">${opts(5, gr.star, k => "★" + k)}</select></label>
+      <label>ソウル攻撃の段階<select id="ckSoul" class="wide">${opts(21, gr.soul, k => k + "段階 +" + k * TOWER_SOUL_PCT + "%")}</select></label>
+      <label>パッシブ<select id="ckPas" class="wide"><option value="rec" ${gr.pas === "rec" ? "selected" : ""}>おすすめ4つ</option><option value="none" ${gr.pas === "none" ? "selected" : ""}>なし</option></select></label>
+    </div>
+    <div id="ckPicker"></div>`;
+  ckRenderPicker();
+}
+
+// 選ぶ欄。パルは手持ちの個体を先に、その下に全種。名前で絞り込める
+function ckRenderPicker(){
+  const el = document.getElementById("ckPicker");
+  if(!ckPick){ el.innerHTML = ""; return; }
+  const gearMode = ckPick.kind === "gear";
+  el.innerHTML = `<div class="ck-picker"><div class="head">
+      <label for="ckQ" style="font-size:12px;color:var(--parchment-dim);">${gearMode ? `アクセサリー${ckPick.i + 1}を選ぶ` : `パル${ckPick.i + 1}を選ぶ`}(名前で絞り込み)</label>
+      <input type="text" id="ckQ" value="${escapeHtml(ckPick.q)}" autocomplete="off" placeholder="${gearMode ? "例: 指揮棒" : "例: ネモフィ"}">
+      <button class="auto-btn" data-a="close-pick" type="button">閉じる</button></div>
+    <div class="ck-list" id="ckList"></div></div>`;
+  const q = document.getElementById("ckQ");
+  q.addEventListener("input", () => { ckPick.q = q.value; ckRenderList(); });
+  ckRenderList();
+}
+function ckRenderList(){
+  const q = ckPick.q.trim().toLowerCase(), list = document.getElementById("ckList");
+  if(ckPick.kind === "gear"){
+    const hit = TW_GEAR.filter(g => !q || g.name.toLowerCase().includes(q));
+    list.innerHTML = hit.map(g => `<button class="ck-pick" data-a="pick-gear" data-asset="${g.asset}" type="button" ${ck.gear.includes(g.asset) ? "disabled" : ""}><img src="${g.icon}" alt=""><div class="t">${escapeHtml(g.name)}<span>${ckGearText(g)}${ck.gear.includes(g.asset) ? "(選択済み)" : ""}</span></div></button>`).join("") || `<div class="tw-note">見つかりません</div>`;
+    return;
+  }
+  const used = new Set(ck.pals.filter(s => s && s.uid).map(s => s.src + ":" + s.uid));
+  const mine = ckSourceCands().filter(c => { const p = towerPal(c.dexId); return !q || p.name.toLowerCase().includes(q) || c.nickname.toLowerCase().includes(q); });
+  const species = COMBAT_PAL_DATA.filter(p => !q || p.name.toLowerCase().includes(q) || (p.en_name || "").toLowerCase().includes(q));
+  const MAX_MINE = 40, MAX_SP = 60;
+  const src = twState.source === "shared" ? "shared" : "box";
+  let html = "";
+  if(mine.length) html += `<div class="grp">手持ちの個体(${mine.length}体)</div>` + mine.slice(0, MAX_MINE).map(c => {
+    const pal = towerPal(c.dexId);
+    return `<button class="ck-pick" data-a="pick-uid" data-uid="${escapeHtml(c.uid)}" data-src="${src}" type="button" ${used.has(src + ":" + c.uid) ? "disabled" : ""}>${twPalIcon(pal)}<div class="t">${escapeHtml(pal.name)}${c.nickname ? `(${escapeHtml(c.nickname)})` : ""}<span>Lv${c.lv} ★${c.star} ${twSoulText(c)}</span></div></button>`;
+  }).join("") + (mine.length > MAX_MINE ? `<div class="tw-note">ほか${mine.length - MAX_MINE}体。名前で絞り込んでください。</div>` : "");
+  html += `<div class="grp">全種(育ちは上の共通の設定)</div>` + species.slice(0, MAX_SP).map(p =>
+    `<button class="ck-pick" data-a="pick-dex" data-dex="${p.dex_id}" type="button">${twPalIcon(p)}<div class="t">${escapeHtml(p.name)}</div></button>`).join("")
+    + (species.length > MAX_SP ? `<div class="tw-note">ほか${species.length - MAX_SP}種。名前で絞り込んでください。</div>` : "") + (!species.length ? `<div class="tw-note">見つかりません</div>` : "");
+  list.innerHTML = html;
+}
+
+function ckStepText(st){
+  const nm = x => st.type === "pal" ? towerPal(x.dexId).name : x.name;
+  return st.type === "pal"
+    ? (st.remove ? `${nm(st.remove)} → ${nm(st.add)}` : `空きに ${nm(st.add)} を入れる`)
+    : (st.remove ? `アクセサリー: ${nm(st.remove)} → ${nm(st.add)}` : `アクセサリーの空きに ${nm(st.add)}`);
+}
+function ckStepEffect(st){
+  if(st.type === "gear") return ckGearText(st.add);
+  const r = st.after.r;
+  if(r.cand.uid === st.add.uid) return "このパルが火力役になります";
+  const sl = r.slots.find(x => x.cand.uid === st.add.uid);
+  return sl ? towerSupportText(sl) : "";
+}
+
+function ckRender(){
+  const seq = ++ckSeq;
+  const raid = twBoss().kind === "raid";
+  const input = document.getElementById("ckInput"), out = document.getElementById("ckResult"), msg = document.getElementById("ckMsg");
+  if(raid){
+    input.style.display = "none"; msg.innerHTML = ""; out.innerHTML = `<div class="tw-msg">診断は塔ボスだけです。レイドは拠点のパルが主役なので、「おすすめ編成を出す」を使ってください。</div>`;
+    return;
+  }
+  input.style.display = "block";
+  let note = "";
+  if(twState.source === "shared"){
+    if(twShare.status === "loading") note = "共有パルボックスを読み込み中…";
+    else if(twShare.status === "error") note = escapeHtml(twShare.error);
+    else if(twShare.status !== "ok") note = "共有パルボックスの合言葉(英数字6桁)を入れて「読み込む」を押すと、共有の個体を選べます。";
+  } else if(twState.source === "box" && !ckSourceCands().length) note = `パルボックスに登録すると、手持ちの個体を選べます。<a href="palworld_palbox.html">パルボックスを開く</a>`;
+  msg.innerHTML = note ? `<div class="tw-msg">${note}</div>` : "";
+  const cands = ckResolve();
+  ckRenderInput(cands);
+  const pals = cands.filter(Boolean), gear = ck.gear.filter(Boolean);
+  if(!pals.length){ out.innerHTML = ""; return; }
+
+  const boss = twBoss(), diff = twDiff(), form = diff.forms[twState.form];
+  const hpMult = TOWER_TEAM_DATA.hpMult[twState.players];
+  const target = { types_en: form.types_en, def: form.def, hp: Math.round(diff.hp * hpMult), resist: boss.resist };
+  const opt = { players: twState.players };
+  const d = towerDiagnose(pals, gear, target, opt);
+  if(!d){ out.innerHTML = `<div class="tw-msg">技を使えるパルがいないため、計算できません。</div>`; return; }
+  const r = d.r, hit = d.needHit;
+  const v = CK_VERDICTS.find(x => hit <= x[0]);
+  const hitText = hit <= 1 ? `10分以内に倒すには、技の約${Math.ceil(hit * 100)}%を当てる必要があります。`
+    : `技を全部当てても、10分では約${Math.floor(100 / hit)}%しか削れない計算です。`;
+  const supUid = new Set(r.slots.map(s => s.cand.uid));
+  const sup = r.own.map(o => `<div class="tw-sup"><div class="t">自分自身の効果<span>${towerSupportText(o)}</span></div></div>`)
+    .concat(r.slots.map(s => `<div class="tw-sup">${twPalIcon(s.pal)}<div class="t">${escapeHtml(s.pal.name)} ★${s.cand.star}<span>${towerSupportText(s)}</span></div></div>`))
+    .concat(pals.filter(c => c.uid !== r.cand.uid && !supUid.has(c.uid)).map(c => `<div class="tw-sup empty">${twPalIcon(towerPal(c.dexId))}<div class="t">${escapeHtml(towerPal(c.dexId).name)}<span>このボスでは、火力役の攻撃を上げません</span></div></div>`));
+  const steps = twActions(r);
+  const moves = r.moves.map(m => `${escapeHtml(m.name)}${typeBadge(ELEMENT_EN_TO_JP[m.element] || "無")}`).join(" / ");
+  const types = form.types_en.map(t => typeBadge(ELEMENT_EN_TO_JP[t])).join("") || "属性なし";
+  out.innerHTML = `<div class="section"><h2>診断</h2>
+      <div class="tw-target">${escapeHtml(boss.name)}(${TW_DIFF_LABEL.tower[twState.diff]} Lv${diff.level}) ・ 属性 ${types} ・ 実質HP <b>${target.hp.toLocaleString()}</b>${hpMult !== 1 ? `(ソロの×${hpMult})` : ""} ・ 防御 <b>${form.def}</b></div>
+      <div class="ck-top"><div class="ck-verdict ${v[2]}">${v[1]}</div>
+        <div><div class="tw-time">${r.res.killed ? `理論値 約${Math.round(r.res.t)}秒` : "計算上 600秒では届かない"}</div><div class="tw-list">${hitText}</div></div></div>
+      <div class="tw-h">火力役</div>
+      <div class="tw-sup">${twPalIcon(r.pal)}<div class="t">${escapeHtml(r.pal.name)} Lv${r.cand.lv} ★${r.cand.star}<div class="tw-list">${moves}${r.ult ? `<br>パートナースキル: ${escapeHtml(r.ult.name)}` : ""}</div></div></div>
+      <div class="tw-h">今の編成で効いている支援</div>${sup.join("") || `<div class="tw-list">なし</div>`}
+      ${steps.length ? `<div class="tw-h">動き方</div><div class="tw-list">${steps.map((s, k) => `${k + 1}. ${s}`).join("<br>")}</div>` : ""}
+    </div>
+    <div class="section" id="ckSuggest"><h2>次に変えるなら</h2><div class="tw-note">計算中…</div></div>`;
+  // 候補の計算は少し重いので、診断を先に出してから
+  setTimeout(() => { if(seq === ckSeq) ckRenderSuggest(d, pals, gear, target, opt, seq); }, 30);
+}
+
+function ckRenderSuggest(d, pals, gear, target, opt, seq){
+  const own = ckSourceCands(), useOwn = ckScope === "own" && own.length > 0;
+  const pool = useOwn ? own : ckAllCands();
+  const t0 = performance.now();
+  const steps = towerSuggest(pals, gear, pool, target, opt);
+  const ms = Math.round(performance.now() - t0);
+  if(seq !== ckSeq) return;
+  const el = document.getElementById("ckSuggest");
+  if(!el) return;
+  const tabs = own.length ? `<div class="dps-mode-tabs tw-tabs"><button class="dps-mode-tab ${useOwn ? "active" : ""}" data-a="scope" data-v="own" type="button">持っているパルから</button><button class="dps-mode-tab ${useOwn ? "" : "active"}" data-a="scope" data-v="all" type="button">全部のパルから</button></div>` : "";
+  let prev = d.r;
+  const list = steps.map((st, n) => {
+    const html = `<div class="ck-step"><span class="tw-rank">${n + 1}</span><div class="t"><b>${escapeHtml(ckStepText(st))}</b>
+        ${ckStepEffect(st) ? `<span>${ckStepEffect(st)}</span>` : ""}<span class="tm">${ckTimeText(prev)} → ${ckTimeText(st.after.r)}</span></div>
+        <button class="auto-btn" data-a="apply" data-n="${n}" type="button">ここまで入れる</button></div>`;
+    prev = st.after.r;
+    return html;
+  }).join("");
+  el.innerHTML = `<h2>次に変えるなら</h2>${tabs}
+    <div class="tw-note" style="margin:0 0 6px;">${useOwn ? "パルボックスの個体" : "全種(育ちは上の共通の設定)"}とアクセサリー全部から、1つずつ一番良くなる変更を選んでいます。アクセサリーは持っているか分からないので、いつも全部が候補です。 <span style="font-size:10.5px;">計算 ${ms}ms</span></div>
+    ${list || `<div class="tw-list">この条件では、これ以上良くなる変更は見つかりませんでした。</div>`}`;
+  window.ckLastSteps = steps; // 「ここまで入れる」用
+  window.ckLastPool = pool;
+}
+
+// 「ここまで入れる」: その手までの編成を枠に戻す。残る物は今の枠のまま、増える物は空いた枠へ
+function ckApply(n){
+  const st = (window.ckLastSteps || [])[n];
+  if(!st) return;
+  const srcOf = new Map();
+  window.ckLastPool.forEach(c => srcOf.set(c.uid, c.uid.startsWith("pk") ? { dex: c.dexId } : { uid: c.uid, src: twState.source === "shared" ? "shared" : "box" }));
+  ckResolve().forEach((c, i) => { if(c && ck.pals[i]) srcOf.set(c.uid, ck.pals[i]); });
+  const keep = new Set(st.pals.map(c => c.uid)), had = new Set();
+  const cur = ckResolve();
+  const next = ck.pals.map((s, i) => {
+    if(s && cur[i] && keep.has(cur[i].uid)){ had.add(cur[i].uid); return s; }
+    return null;
+  });
+  st.pals.forEach(c => { if(had.has(c.uid)) return; const k = next.indexOf(null); if(k >= 0 && srcOf.get(c.uid)) next[k] = srcOf.get(c.uid); });
+  ck.pals = next;
+  const g = ck.gear.map(a => a && st.gear.includes(a) ? a : null);
+  st.gear.forEach(a => { if(!g.includes(a)) g[g.indexOf(null)] = a; });
+  ck.gear = g;
+  ckPick = null;
+  ckSave(); ckRender();
+}
+
+function ckInit(){
+  const root = document.getElementById("twCheckView");
+  root.addEventListener("click", e => {
+    const b = e.target.closest("[data-a]");
+    if(!b || !root.contains(b)) return;
+    const a = b.dataset.a, i = Number(b.dataset.i);
+    if(a === "open-pal" || a === "open-gear"){
+      const kind = a === "open-pal" ? "pal" : "gear";
+      ckPick = ckPick && ckPick.kind === kind && ckPick.i === i ? null : { kind, i, q: "" };
+      ckRenderInput(ckResolve()); const q = document.getElementById("ckQ"); if(q) q.focus();
+      return;
+    }
+    if(a === "close-pick"){ ckPick = null; ckRenderInput(ckResolve()); return; }
+    if(a === "clear-pal"){ ck.pals[i] = null; ckSave(); ckRender(); return; }
+    if(a === "clear-gear"){ ck.gear[i] = null; ckSave(); ckRender(); return; }
+    if(a === "example"){ ckExample(); ckSave(); ckRender(); return; }
+    if(a === "scope"){ ckScope = b.dataset.v; ckRender(); return; }
+    if(a === "apply"){ ckApply(Number(b.dataset.n)); return; }
+    if(!ckPick) return;
+    if(a === "pick-uid") ck.pals[ckPick.i] = { uid: b.dataset.uid, src: b.dataset.src };
+    else if(a === "pick-dex") ck.pals[ckPick.i] = { dex: b.dataset.dex };
+    else if(a === "pick-gear" && !ck.gear.includes(b.dataset.asset)) ck.gear[ckPick.i] = b.dataset.asset;
+    else return;
+    ckPick = null; ckSave(); ckRender();
+  });
+  root.addEventListener("change", e => {
+    const t = e.target, gr = ck.growth;
+    if(t.id === "ckLv"){ const n = Math.round(Number(t.value)); if(!Number.isFinite(n) || t.value === ""){ t.value = gr.lv; return; } gr.lv = Math.min(80, Math.max(1, n)); }
+    else if(t.id === "ckStar") gr.star = Number(t.value);
+    else if(t.id === "ckSoul") gr.soul = Number(t.value);
+    else if(t.id === "ckPas") gr.pas = t.value === "none" ? "none" : "rec";
+    else return;
+    ckSave(); ckRender();
+  });
+}
+
 // #tower / #boss=<id>&diff=<normal|hard>。変な値でも落ちない
 function twApplyHash(){
   const h = location.hash.replace(/^#/, "");
   if(!h) return;
-  let patch = null;
+  let patch = null, check = false;
   try {
     const q = new URLSearchParams(h);
     const id = q.get("boss"), diff = q.get("diff");
     const b = TW_BOSSES.find(x => x.id === id);
     if(b) patch = { kind: b.kind, bossId: b.id, ...(diff === "normal" || diff === "hard" ? { diff } : {}) };
+    check = q.has("check"); // #check / #check&boss=tower-1&diff=hard
   } catch(e){ /* 無視 */ }
-  if(!patch && h !== "tower") return;
+  if(!patch && !check && h !== "tower") return;
   document.querySelector('.mode-tab[data-mode="tower"]').click();
-  twSelect(patch || {});
+  twSelect({ ...(patch || {}), mode: check ? "check" : "pick" });
 }
 document.querySelector('.mode-tab[data-mode="tower"]').addEventListener("click", () => { if(!twComputed) twSelect({}); });
 window.addEventListener("hashchange", twApplyHash);
+ckInit();
 twRenderControls();
 twApplyHash();

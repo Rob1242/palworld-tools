@@ -135,3 +135,59 @@ assert.ok(secs[0] >= secs[1] && secs[1] >= secs[2], `拠点を増やして遅く
 const few = E.towerSearch(ex.slice(0, 6), tgt, { baseCount: 50 })[0];
 assert.ok(few.base.length < 50);
 console.log(`6. ソウル(0→20: ${r0.killed ? Math.round(r0.t) + "秒" : Math.round(r0.frac * 100) + "%"}→${r20.killed ? Math.round(r20.t) + "秒" : Math.round(r20.frac * 100) + "%"}) / 拠点 1→15→50体 ${secs.map(Math.round).join("→")}秒 (${raid.name}) / uid重なり無し OK`);
+
+// 7. 自分の編成を診断(アクセサリー・towerDiagnose・towerSuggest)
+// 7a. アクセサリー: 38個。効果の合計は足し算。gear なしは今までと完全に同じ(上の2の8ボスが保証)
+const gearAll = E.TOWER_TEAM_DATA.gear;
+assert.equal(gearAll.length, 38);
+const js = x => JSON.stringify(x); // vm の中で作った物なので deepEqual は使えない
+assert.equal(js(E.towerGearSum(["Otomo_ATDark_ElementBoost_1", "Accessory_PPAT_1", "Accessory_PPAT_1", "zzz"])), js({ atk: 32, el: { Dark: 20 } }));
+assert.equal(js(E.towerGearSum(null)), js({ atk: 0, el: {} }));
+{
+  const ex1 = E.towerExampleCands(3), g = ["Otomo_ATDark_ElementBoost_1", "Accessory_PPAT_1"];
+  const a = E.towerSearch(ex1, tgt, { baseCount: 5 })[0], b = E.towerSearch(ex1, tgt, { baseCount: 5, gear: g })[0];
+  assert.ok(b.res.killed && (!a.res.killed || b.res.t <= a.res.t), "アクセサリーで遅くなった");
+}
+// 7b. ゾーイ・ハード・ソロ。全員 Lv80 ★4 個体値100 ソウル0 おすすめパッシブ
+const zex = E.towerExampleCands().map(c => ({ ...c, soul: 0 }));
+const named = n => zex.find(c => E.towerPal(c.dexId).name === n);
+const zt = { types_en: zoe.forms[0].types_en, def: zoe.forms[0].def, hp: zoe.hp, resist: towers[0].resist };
+const team = ["ベラルージュ", "レイバーン", "ナイトロット", "モノクローナ"].map(named);
+const gearA = ["Otomo_ATDark_ElementBoost_1", "Accessory_PPAT_1"];
+const dg = (ps, g) => E.towerDiagnose(ps, g, zt, {});
+const stages = [
+  ["アクセサリーなし", dg(team, []), Infinity], ["+冥王の指揮棒・ワンフーのエンブレム", dg(team, gearA), 483],
+  ["+ネモフィ", dg([...team, named("ネモフィ")], gearA), 330],
+  ["ナイトロット→ボルゼクス", dg([team[0], team[1], team[3], named("ネモフィ"), named("ボルゼクス")], gearA), 198],
+];
+for (const [label, d, want] of stages) {
+  assert.strictEqual(d.r.res.killed ? d.r.res.t : Infinity, want, `${label}の秒数`);
+}
+// 足すたびに必ず速くなる(needHit も下がる)
+for (let i = 1; i < stages.length; i++) assert.ok(stages[i][1].needHit < stages[i - 1][1].needHit, `${stages[i][0]}: needHit が下がっていない`);
+assert.ok(Math.abs(stages[1][1].needHit - zoe.hp / stages[1][1].total600) < 1e-12);
+// 7c. towerSuggest: 手ごとに良くなり続ける/同じ種族を重ねない/5体・4個を超えない
+const st = E.towerSuggest(team, gearA, zex, zt, {});
+assert.ok(st.length >= 1 && st.length <= 4, `手の数 ${st.length}`);
+let prevR = dg(team, gearA).r;
+for (const s of st) {
+  const sc = r => r.res.killed ? 2 - r.res.t / E.TOWER_LIMIT : r.res.frac;
+  assert.ok(sc(s.after.r) > sc(prevR), "手が良くなっていない");
+  assert.ok(s.pals.length <= 5 && s.gear.length <= 4 && new Set(s.gear).size === s.gear.length, "5体・4個を超えた");
+  assert.equal(new Set(s.pals.map(c => c.dexId)).size, s.pals.length, "同じ種族が重なった");
+  assert.ok(s.type === "pal" || s.type === "gear");
+  assert.ok((s.type === "pal" && s.remove) ? s.pals.length === 5 : true);
+  prevR = s.after.r;
+}
+// 変える所が無い編成(全部入りの強い編成)でも落ちない
+assert.ok(Array.isArray(E.towerSuggest(st.length ? st[st.length - 1].pals : team, st.length ? st[st.length - 1].gear : gearA, zex, zt, {})));
+assert.ok(Array.isArray(E.towerSuggest([], [], zex, zt, {})));
+// 7d. 壊れた入力でも落ちない: 技を持たない・0体
+assert.equal(E.towerDiagnose([], [], zt, {}), null);
+// 7e. 1000体の手持ちから、合計2秒以内(診断 + 次に変えるなら)
+const t1 = Date.now();
+E.towerDiagnose(team, gearA, zt, {});
+E.towerSuggest(team, gearA, big, zt, {});
+const ms2 = Date.now() - t1;
+console.log(`7. 診断・次に変えるなら(手持ち1000体) ${ms2}ms / 手${st.length}つ ${st.map(s => s.type + ":" + s.after.r.res.t).join(",")}`);
+assert.ok(ms2 < 2000, `1000体で${ms2}ms`);
